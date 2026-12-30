@@ -17,7 +17,7 @@ from the kit. From a POSIX shell run
 
 ```sh
 python -m pip install --no-index --no-deps wheels/*.whl
-python -I -m protocol_index knowledge 639c2eb264c78b0bc0c836a7393d083777064cdf03b0d287b4e824074bf2ff4f < examples/fallback.json
+python -I -m protocol_index knowledge cb28e2e6c55ad5c6ce46b8a2e12ec08f1c5c2ec03523ba2942e1ada7fc189193 < examples/fallback.json
 ```
 
 PowerShell users can pipe `Get-Content -Raw examples/fallback.json` into
@@ -78,7 +78,7 @@ ack (require protocol response) and M5 max_qos (0, 1 or "omitted" for
 inspected absence). W1/W2 require invoice-subprotocol and W2 additionally
 requires extended-connect. A missing feature stays unresolved. Mark
 first true to choose the first satisfied alternative by caller order.
-No other ranking is applied. Optional response and accept together
+No other ranking is applied. Optional response and accept are siblings of alternatives in inputs. Together they
 specify an HTTP response preference. Use a concrete response media
 value and ranges of the form {"media":"text/*","q":500}, with integer
 thousandths 0 through 1000. Exact parameterized range precedes plain
@@ -108,8 +108,8 @@ S.last. S.*.end is a complete response. S.refusedBeforeProcessing is
 REFUSED_STREAM. S.resetNoError preserves an early complete response.
 
 WebSocket opening events assume verified preconditions including version
-13. W2 S.enable records receipt of the setting on the given stream's
-connection. extension must be false, selected must be an offered invoice.
+13. W2 S.enable applies to the entire connection. Its optional stream is an
+observation label and does not consume a stream. New streams share the setting. extension must be false, selected must be an offered invoice.
 Frames require masked. Final text requires utf8 for the entire message.
 Control events carry fin and literal data measured as UTF-8 octets.
 Close examples use an empty payload. Ping obligations use the most recent
@@ -121,7 +121,7 @@ effective expiry in seconds for M5. Accept and resumed CONNACK observations
 include present and M5 maximum. Use omitted for verified absence of the
 maximum property. Publish or retransmit with dup and packet 1..65535
 except QoS 0, which omits packet. M5 acknowledgement events must declare
-success. Only successful delivery paths are inspected. A loss can lead
+success. Only successful delivery paths are inspected. A refused CONNACK requires present false. A loss can lead
 to reconnect under the same session on a new connection. Session
 retention including elapsed expiry and external overrides is an input
 premise. S.present asserts independently confirmed continuity.
@@ -137,7 +137,7 @@ applicable to the operation. Declare clean, retained and present when
 known. Acknowledgement is scoped to the broker.
 
 Optional --peer DATASET DIRECTORY arguments point at independently
-obtained packages. Use specification-index with RFC 9110, or format-index
+obtained packages. Only the 2026-12-29 snapshot is bound. Use specification-index with RFC 9110, or format-index
 with CSV (header present). See domain.json peers for the complete
 inventory, pins and record IDs. Uninstalled packages withhold only
 peer answers. These lookups cannot confer current trust.

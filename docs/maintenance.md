@@ -14,7 +14,7 @@ python -m pip install --no-index --no-deps --no-build-isolation ../commons-engin
 python -B tools/build.py ../rebuilt
 python -B -m unittest discover -s tests -v
 python -I -B ../policy/tools/sces/validate.py --repo . --base 6620bf6972726920b5f757c0943d9270450ff38d
-python -I -B ../organization/tools/qualification/knowledge.py knowledge knowledge/cases.json --index . --report-sha256 a9ff9c4e737b5816cb8467c80d049aa5cab3d81aadbe1f46d1f9a3734e986189
+python -I -B ../organization/tools/qualification/knowledge.py knowledge knowledge/cases.json --index . --report-sha256 89b5ca9eedd6da012f98cfc889d40d1a876b0a30a1b77df41017900fc60725e7
 ```
 
 The compiler emits domain.json and knowledge.json. Keep cases.json

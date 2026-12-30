@@ -13,6 +13,8 @@ def lookup(pins, paths, name, label, date, withdrawn):
     if not row:
         return dict(result, status="out-of-scope")
     result.update(id=row["id"])
+    if date != day("2026-12-29"):
+        return dict(result, reason="outside the peer inspection snapshot")
     if name in withdrawn or name not in paths:
         return dict(result, reason="withdrawn or not installed")
     if any(date >= day(c["due"][:10]) for c in row["claims"].values()):

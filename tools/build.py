@@ -42,6 +42,37 @@ def check_profile(row, path):
         row[field].sort(key=encode)
 
 
+CELLS = dict(zip(("P" + str(n) for n in range(1, 9)),
+                 "identity roles negotiation transition envelope authentication recovery lineage".split()))
+
+
+def reviewed_records(root, publication):
+    if not publication:
+        return {}
+    folder = root / "sces/releases" / publication["release"]
+    report = read(folder / "qualification.json")
+    if (not all(report.get(k) == v for k, v in publication.items())
+            or report["selection_sha256"] != digest((root / "sces/publication.json").read_bytes())
+            or report["synthetic"] or report["outcome"] != "structure-and-recorded-review-qualified"
+            or (root / "sces/advisories" / (publication["release"] + ".json")).exists()):
+        raise ValueError("inactive evidence selection")
+    bundle = (folder / "claims.json").read_bytes()
+    if report["artifacts"] != [{"path": (folder / "claims.json").relative_to(root).as_posix(),
+                                "sha256": digest(bundle)}]:
+        raise ValueError("claim attachment")
+    decisions = {}
+    for path in sorted((root / "sces/records/disposition").glob("*.json")):
+        row = read(path)
+        key = encode(row["target"])
+        if key not in decisions or row["revision"] > decisions[key]["revision"]:
+            decisions[key] = row
+    for ref in publication["claims"]:
+        decision = decisions[encode(ref)]
+        if (decision["verification"], decision["evidence"]) != ("independently-reviewed", "supported"):
+            raise ValueError("unsupported verdict")
+    return {entry["claim"]["id"]: entry for entry in parse(bundle)}
+
+
 def compile_index(root=ROOT):
     entities = {}
     for path in sorted((root / "registry/entities").rglob("*.json")):
@@ -57,6 +88,7 @@ def compile_index(root=ROOT):
     selection = root / "sces/publication.json"
     selected = read(selection) if selection.exists() else {}
     chosen = {c["id"]: c["revision"] for c in selected.get("claims", [])}
+    reviewed = reviewed_records(root, selected)
     records = []
     ledger = {}
     folder = root / "sces/records"
@@ -71,6 +103,13 @@ def compile_index(root=ROOT):
         for binding in row["bindings"]:
             key, rev = binding["claim"], binding["revision"]
             claim = read(folder / f"claim/{key}--{rev}.json")
+            if (claim["predicate"] != CELLS[binding["cell"]] or claim["id"] != key
+                    or claim["revision"] != rev or type(rev) is not int):
+                raise ValueError("incorrect binding")
+            if chosen and (claim != reviewed[key]["claim"] or
+                           sorted(dependencies[key, rev], key=encode) !=
+                           sorted(reviewed[key]["dependencies"], key=encode)):
+                raise ValueError("selection differs from ledger")
             if (claim["subject"] != "p-" + row["id"] or claim["scope"]["profile"] != row["profile"]
                     or key in ledger or (chosen and chosen.get(key) != rev)):
                 raise ValueError(f"unbound claim {key}")
@@ -79,6 +118,8 @@ def compile_index(root=ROOT):
                 source = edge["basis"]
                 name = source["id"] + "--" + str(source["revision"])
                 sources[name] = read(folder / f"source/{name}.json")
+                if any(sources[name][field] != value for field, value in source.items()):
+                    raise ValueError("citation source mismatch")
                 citations.append(dict(source=name, **edge["citation"]))
             cells.setdefault(binding["cell"], []).append(key)
             ledger[key] = dict(claim=claim, citations=citations)

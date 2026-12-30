@@ -95,11 +95,15 @@ def mqtt(code, state, name, e):
         require(code != "M3" or user or not password, "password requires username in 3.1.1")
         if code == "M5":
             state["expiry"] = integer(observed(e, "expiry"), 0, 4294967295)
+    if name == "S.refuse":
+        if state["state"].startswith("early"):
+            state["acknowledged"] = "connection refused before publish processing"
+        require(not boolean(observed(e, "present")), "refused CONNACK cannot resume a session")
     if name in ("S.accept", "S.present", "S.cleanNew"):
         present = boolean(observed(e, "present"))
         require(not (state["clean"] and present), "clean session cannot resume")
         if name == "S.present":
-            require(present and state.pop("resumable"), "session cannot resume")
+            require(present and state.pop("resumable", False), "session cannot resume")
         if name == "S.cleanNew":
             require(not present, "unexpected resumed session")
             if code == "M3" and not state["clean"] and state.get("resumable"):
@@ -132,13 +136,25 @@ def evaluate(row, events):
     guard = {"H": http, "W": websocket, "M": mqtt}[code[0]]
     table = {(a, b): c for a, b, c in row["transitions"]}
     states, log, connections = {}, [], {}
+    enabled = set()
     result = dict(steps=log, scopes=[], status="incomplete", business="unknown")
     for i, e in enumerate(sequence(events, 1024)):
         try:
-            fields(e, "event connection stream session length size connection_fields te challenge created offers protocol accept selected extension masked data fin utf8 outcome clean user password expiry present maximum dup packet success".split())
+            fields(e, ("event actor connection stream session length size connection_fields te "
+                       "challenge created offers protocol accept selected extension masked data "
+                       "fin utf8 outcome clean user password expiry present maximum dup packet success").split())
             name = token(observed(e, "event"))
+            if name.startswith(("S.", "C.")) and "actor" in e:
+                role = row["roles"][int(name.startswith("S."))]
+                require(token(e["actor"]) == role, "wrong event actor")
             conn = token(observed(e, "connection"))
             key = (conn,)
+            if code == "W2" and name == "S.enable":
+                if "stream" in e:
+                    integer(e["stream"], 0, 2147483647)
+                enabled.add(conn)
+                log.append(dict(index=i, scope=key, event=name, before="idle", after="enabled"))
+                continue
             if code in ("H2", "W2"):
                 stream = integer(observed(e, "stream"), 1, 2147483647)
                 require(stream % 2 == 1, "client stream must be odd")
@@ -150,7 +166,8 @@ def evaluate(row, events):
                 session = token(observed(e, "session"))
                 key = (session,)
                 require(connections.setdefault(conn, session) == session, "connection/session mismatch")
-            current = states.get(key, dict(state="idle", connection=conn, acknowledged=None))
+            initial = "enabled" if conn in enabled else "idle"
+            current = states.get(key, dict(state=initial, connection=conn, acknowledged=None))
             state = deepcopy(current)
             before = state["state"]
             if name == "C.reconnect":
@@ -168,9 +185,9 @@ def evaluate(row, events):
             state["state"] = table[before, name]
             states[key] = state
             log.append(dict(index=i, scope=key, event=name, before=before, after=state["state"]))
-        except (Missing, Violation, Limited) as exc:
-            result.update(status="invalid" if isinstance(exc, Violation) else
-                          "unsupported" if isinstance(exc, Limited) else "incomplete",
+        except (Missing, Violation, Limited, ValueError) as exc:
+            result.update(status="incomplete" if isinstance(exc, Missing) else
+                          "unsupported" if isinstance(exc, Limited) else "invalid",
                           first=i, reason=str(exc))
             break
     for key, state in states.items():

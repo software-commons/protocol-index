@@ -1,406 +1,426 @@
 {
-  "release": "invoice-v1",
+  "release": "invoice-v1-rc2",
   "dataset": "protocol-index",
   "dataset_version": "1.0.0",
   "schema_version": "1.0.0",
-  "source_commit": "2771f2fcfa827d9076f709cd911a78d34806ffa7",
+  "source_commit": "2b15ce3e3012e987d84111cc9208f7f98749f0ff",
   "scope": "PI-001 bounded protocol clauses for six invoice profiles. Internal candidate only.",
   "research_cutoff": "2026-12-29T23:59:59Z",
-  "evaluated_at": "2026-12-30T06:29:11Z",
+  "evaluated_at": "2026-12-30T06:45:50Z",
   "claims": [
     {
+      "kind": "claim",
       "id": "h1-1",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "h1-10",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "h1-11",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "h1-12",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "h1-13",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "h1-2",
-      "kind": "claim",
       "revision": 2
     },
     {
+      "kind": "claim",
       "id": "h1-3",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "h1-4",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "h1-5",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "h1-6",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "h1-7",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "h1-8",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "h1-9",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "h2-1",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "h2-10",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "h2-11",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "h2-12",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "h2-13",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "h2-14",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "h2-15",
-      "kind": "claim",
       "revision": 2
     },
     {
+      "kind": "claim",
       "id": "h2-16",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "h2-2",
-      "kind": "claim",
       "revision": 2
     },
     {
+      "kind": "claim",
       "id": "h2-3",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "h2-4",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "h2-5",
-      "kind": "claim",
       "revision": 2
     },
     {
+      "kind": "claim",
       "id": "h2-6",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "h2-7",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "h2-8",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "h2-9",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "m3-1",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "m3-10",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "m3-11",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "m3-12",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "m3-13",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "m3-2",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "m3-3",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "m3-4",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "m3-5",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "m3-6",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "m3-7",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "m3-8",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "m3-9",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
+      "id": "m3-early",
+      "revision": 1
+    },
+    {
+      "kind": "claim",
+      "id": "m3-refusal",
+      "revision": 1
+    },
+    {
+      "kind": "claim",
       "id": "m5-1",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "m5-10",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "m5-11",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "m5-12",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "m5-13",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "m5-14",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "m5-15",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "m5-2",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "m5-3",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "m5-4",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "m5-5",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "m5-6",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "m5-7",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "m5-8",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "m5-9",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
+      "id": "m5-early",
+      "revision": 1
+    },
+    {
+      "kind": "claim",
+      "id": "m5-refusal",
+      "revision": 1
+    },
+    {
+      "kind": "claim",
       "id": "w1-1",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "w1-10",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "w1-11",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "w1-2",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "w1-3",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "w1-4",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "w1-5",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "w1-6",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "w1-7",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "w1-8",
-      "kind": "claim",
       "revision": 2
     },
     {
+      "kind": "claim",
       "id": "w1-9",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "w2-1",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "w2-10",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "w2-11",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "w2-2",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "w2-3",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "w2-4",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "w2-5",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "w2-6",
-      "kind": "claim",
       "revision": 1
     },
     {
+      "kind": "claim",
       "id": "w2-7",
-      "kind": "claim",
       "revision": 1
     },
     {
-      "id": "w2-8",
       "kind": "claim",
+      "id": "w2-8",
       "revision": 2
     },
     {
-      "id": "w2-9",
       "kind": "claim",
+      "id": "w2-9",
       "revision": 1
     }
   ],

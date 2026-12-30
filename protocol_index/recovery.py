@@ -29,6 +29,8 @@ def assess(row, data):
         check(phase == "abnormal-close", "WebSocket loss phase")
         action = "backoff-recommended-replay-unknown"
     else:
+        if data.get("clean") and data.get("present"):
+            return dict(result, action="conflicting-session-premises")
         phases = {"QoS0": ["publish"], "QoS1": ["publish", "puback"],
                   "QoS2": ["publish", "pubrec", "pubrel", "pubcomp"]}
         check(phase in phases[op], "MQTT loss phase")

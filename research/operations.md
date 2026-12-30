@@ -9,14 +9,14 @@ does not claim every lawful sequence is represented.
 
 | Review field | All operation editions |
 |---|---|
-| Owner and selection | software-commons/protocol-index, invoice-v1, frozen 2771f2fcfa827d9076f709cd911a78d34806ffa7 |
+| Owner and selection | software-commons/protocol-index, invoice-v1-rc2, frozen 2b15ce3e3012e987d84111cc9208f7f98749f0ff |
 | Versions | Dataset, schema, rules and adapter independently 1.0.0. Engine 1.1.1. See AGENTS.md and README.md for pins |
 | Scope and typed result | See the operation entry and [offline contract](../docs/offline.md). Only declared profiles, normalized events and selected clauses |
 | Context and priorities | Caller order only when explicitly requested. A known mandatory failure defeats a path. One proven complete tuple suffices. No inferred fallback |
 | Mapping | Resolve each registered claim ID through domain.json ledger and sources. Link type compare-with is an editorial navigation aid. P1 names profile inventory, P8 supplies comparison context. Protocol facts retain issuer authority |
 | Peers | registry/peer-pins.json is a lookup inventory. No bundled peer material or rights grant. Peer failure withholds the lookup. No transitive authority |
 | Controls | Register A1–A16 and tests. Four common fixtures per operation cover selected queries. Conflict fixtures include competing alternatives or mismatched attributes, without asserting an issuer dispute. The adapter additionally tests direct declaration conflicts |
-| Evidence | 79 selected revisions, six rejected predecessors. Independent scientific findings in sces/records. Machine report in sces/releases/invoice-v1. Private holdout receipts outside Git |
+| Evidence | 83 selected revisions, six rejected predecessors. Independent scientific findings in sces/records. Machine report in sces/releases/invoice-v1-rc2. Private holdout receipts outside Git |
 | Limitations | Same-model independent Codex runs. No human endorsement, universal completeness, product support, live trust or owner licensing decision |
 | Decision | Structural qualification only. Installed and technical review decisions are separate and apply only to their recorded bytes. Any defect suspends affected conclusions |
 | Reproduction | See offline guide, qualification report and checksums in delivery. Repeat affected verification on changed inputs, terms, dates, corrections, new reader or adapter |
@@ -61,3 +61,30 @@ registration. No representation preservation or validation is inferred.
 - The Specification reader has resolve without get. Use the exact
   five-field query and require the one expected ID. All five documentary
   lookups and three Format lookups replayed against the pinned packages.
+
+## Correction round after the first installed audit
+
+The first candidate at 406d27cd78ad2dac41edafd37fc289fde888d59d
+was never accepted or published. Its selection, report, complete
+tree and six prior rejected claim revisions remain reproducible from
+Git history. The new source adds four claims to the 79 supported
+revisions. The disposition for an earlier review cannot authorize
+the revised product.
+
+| Adverse observation | Correction and check |
+|---|---|
+| S.enable on stream 1 did not enable stream 3 on X | Track the setting by connection per RFC 8441 §§3–5. Reuse it on 3 and 5, withhold it on Y |
+| A refusal could assert session present | Add P3 early-publish and refusal clauses, reject present on refusal and leave unobserved present incomplete |
+| Removing the QoS 2 path still allowed PUBCOMP recovery | Include matching P4 dependencies. Withdraw m5-7 to suppress completion |
+| CSV response preferences survived withdrawal when the request was JSON | Include RFC 7111 for either direction and reject malformed preference pairs |
+| Peer identity available before the edition existed | Require the single reviewed snapshot date on both joins |
+| Swapping P1 and P2 labels passed compilation | Match predicate, exact claim, selected dependencies, reviewed disposition and checked report |
+| Placement of response preferences was unclear | Place response and accept directly inside inputs |
+
+Reproductions live in test_review_regressions, test_array_boundaries,
+test_reject_binding_swaps, test_compiler_review_gate,
+test_installed_contract_limits and test_pinned_peer_boundaries.
+The 316 structural rows from the preimplementation reviewer formed the
+basis of the tables. Two application outcome rows are editorial. The
+reachability test covers every row's source through depth 12. This does
+not establish guard feasibility or enumerate every possible event value.

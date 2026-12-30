@@ -1,5 +1,3 @@
-import copy
-import json
 import shutil
 import tempfile
 import unittest
@@ -73,10 +71,87 @@ class Registry(unittest.TestCase):
     def test_graph_population(self):
         doc = parse(Path("knowledge/domain.json").read_bytes())
         self.assertEqual(len(doc["profiles"]), 6)
-        self.assertEqual(len(doc["ledger"]), 79)
+        self.assertEqual(len(doc["ledger"]), 83)
         self.assertEqual(sum(len(r["transitions"]) for r in doc["profiles"].values()), 318)
         for key, row in doc["profiles"].items():
             seen = {"idle"}
             for _ in range(12):
                 seen.update({dst for src, _, dst in row["transitions"] if src in seen})
             self.assertEqual(seen, {s for src, _, dst in row["transitions"] for s in (src, dst)})
+
+    def test_reject_binding_swaps(self):
+        from unittest.mock import patch
+        from tools.build import read
+
+        def mutate(path):
+            row = read(path)
+            if path.parent.parent.name == "entities":
+                for binding in row["bindings"]:
+                    binding["cell"] = {"P1": "P2", "P2": "P1"}.get(binding["cell"], binding["cell"])
+            return row
+
+        with patch("tools.build.read", side_effect=mutate):
+            with self.assertRaisesRegex(ValueError, "incorrect binding"):
+                compile_index()
+
+    def test_compiler_review_gate(self):
+        from unittest.mock import patch
+        from tools.build import read
+
+        def mutate(path):
+            row = read(path)
+            if path.parent.name == "disposition":
+                row["verification"] = "invalidated"
+            return row
+
+        with patch("tools.build.read", side_effect=mutate):
+            with self.assertRaisesRegex(ValueError, "unsupported verdict"):
+                compile_index()
+
+    def test_installed_contract_limits(self):
+        import subprocess
+        import sys
+        from commons_engine import digest
+        from protocol_index import LIMIT
+        pin = digest(Path("knowledge/knowledge.json").read_bytes())
+        args = [sys.executable, "-B", "-m", "protocol_index", "knowledge", pin]
+        payload = encode(dict(as_of="2026-12-29", operation="discover")).ljust(LIMIT)
+        for raw, expected in [(payload, "evaluated"), (payload+b" ", "unsupported"),
+                              (b'{"inputs":{},"inputs":{}}', "invalid")]:
+            call = subprocess.run(args, input=raw, capture_output=True)
+            self.assertEqual(parse(call.stdout)["status"], expected)
+            self.assertEqual(call.returncode, 0 if expected == "evaluated" else 2)
+
+    def test_pinned_peer_boundaries(self):
+        from protocol_index.peer import lookup
+        from datetime import date
+        peers = parse(Path("registry/peer-pins.json").read_bytes())
+        for name, spec in peers.items():
+            for label in spec["records"]:
+                for instant in ("1900-01-01", "2026-12-28", "2026-12-30"):
+                    response = lookup(peers, {}, name, label, date.fromisoformat(instant), set())
+                    self.assertEqual(response["status"], "unavailable")
+                    self.assertIn("outside", response["reason"])
+                snapshot = date(2026, 12, 29)
+                self.assertEqual(lookup(peers, {}, name, label, snapshot, set())["status"], "unavailable")
+                self.assertEqual(lookup(peers, {name: Path("knowledge")}, name, label, snapshot,
+                                        set())["status"], "unavailable")
+
+    def test_public_examples(self):
+        spec = parse(Path("schemas/domain/request.json").read_bytes())
+        Draft202012Validator.check_schema(spec)
+        validator = Draft202012Validator(spec, format_checker=FormatChecker())
+        for path in Path("examples").glob("*.json"):
+            validator.validate(parse(path.read_bytes()))
+
+    def test_expression_capacity(self):
+        from commons_engine.expressions import infer, evaluate
+        for n in (255, 256, 257, 1024):
+            expr = {"all": [{"any": [{"const": True}, {"const": False}]}] * (n - 1)
+                            + [{"const": False}]}
+            if n > 256:
+                with self.assertRaises(ValueError):
+                    infer(expr, {}, {})
+            else:
+                self.assertEqual(infer(expr, {}, {}), "boolean")
+                self.assertIs(evaluate(expr, lambda _: None, {}), False)

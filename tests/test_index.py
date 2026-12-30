@@ -191,3 +191,102 @@ class Candidate(unittest.TestCase):
         self.assertEqual(len(self.run_op("negotiate", data)["value"]["admissible"]), 64)
         with self.assertRaises(Limited):
             self.run_op("negotiate", dict(data, alternatives=[PATH]*65))
+
+    def test_review_regressions(self):
+        from commons_engine import parse
+        events = parse(Path("examples/W2.json").read_bytes())["inputs"]["events"]
+        streams = [events[0]] + [dict(e, stream=s) for s in (3, 5) for e in events[1:]]
+        self.assertEqual(self.trace("W2", streams)["status"], "complete")
+        self.assertEqual(self.trace("W2", [events[0], dict(events[1], connection="Y")])["status"],
+                         "invalid")
+        for code in ("M3", "M5"):
+            events = parse(Path(f"examples/{code}.json").read_bytes())["inputs"]["events"]
+            for present, expected in [(True, "invalid"), (False, "complete")]:
+                refusal = dict(event="S.refuse", connection="X", session="S", present=present)
+                self.assertEqual(self.trace(code, [events[0], events[2], refusal])["status"], expected)
+        answer = self.run_op("recover", dict(profile="M5", operation="QoS2", phase="pubcomp"),
+                             withdrawn=["m5-7"])
+        self.assertEqual(answer["value"]["status"], "unavailable")
+        data = declarations(dict(PATH, payload="application/json"))
+        data.update(response=PATH["payload"], accept=[dict(media="text/csv")])
+        self.assertFalse(self.run_op("negotiate", data, withdrawn=["rfc7111--1"])["value"]["admissible"])
+        with self.assertRaises(ValueError):
+            self.run_op("negotiate", dict(data, response=None, accept="bad"))
+
+    def test_array_boundaries(self):
+        from protocol_index.validation import sequence
+        from protocol_index.negotiate import endpoint
+        for key in ("offers", "denies"):
+            endpoint({key: [PATH]*64})
+            with self.assertRaises(Limited):
+                endpoint({key: [PATH]*65})
+        for key in ("requires", "accept"):
+            data = declarations(PATH)
+            if key == "accept":
+                data.update(response=PATH["payload"], accept=[dict(media="*/*")]*64)
+                target = data[key]
+            else:
+                data["alternatives"] = [dict(PATH, requires=["optional"]*64)]
+                target = data["alternatives"][0][key]
+            self.run_op("negotiate", data)
+            target.append(target[0])
+            with self.assertRaises(Limited):
+                self.run_op("negotiate", data)
+        for n, want in [(64, "incomplete"), (65, "unsupported")]:
+            self.assertEqual(self.trace("W1", [event("C.upgrade", offers=list(map(str, range(n))))])
+                             ["status"], want)
+        self.run_op("inspect", dict(id="M3"), withdrawn=["h1-1"]*256)
+        with self.assertRaises(Limited):
+            self.run_op("inspect", dict(id="M3"), withdrawn=["h1-1"]*257)
+        for n in [255, 256, 257, 1024]:
+            if n > 256:
+                with self.assertRaises(Limited):
+                    sequence([0]*n, 256)
+            else:
+                self.assertEqual(len(sequence([0]*n, 256)), n)
+
+    def test_rehearsals(self):
+        from commons_engine import parse
+        for path in Path("examples").glob("*.json"):
+            request = parse(path.read_bytes())
+            outcome = self.index.query(request)
+            self.assertTrue(outcome["evidence"])
+            if request["operation"] == "trace":
+                self.assertEqual(outcome["value"]["status"], "complete")
+                self.assertTrue(all(s["evidence"] for s in outcome["value"]["steps"]))
+        # Same caller requirement with and without an acknowledgement.
+        options = [dict(PATH, profile="M3", operation=f"QoS{q}") for q in range(3)]
+        inputs = declarations(*options)
+        inputs["sender"]["role"] = "publisher"
+        inputs["receiver"]["role"] = "broker"
+        for flag, expected in [(False, [0, 1, 2]), (True, [1, 2])]:
+            inputs["alternatives"] = [dict(p, ack=flag) for p in options]
+            self.assertEqual(self.run_op("negotiate", inputs)["value"]["admissible"], expected)
+        self.assertEqual(len(self.run_op("filter", dict(operation="PUT"))["value"]["matched"]), 2)
+        self.assertFalse(self.run_op("compare", dict(left="M3", right="M5"))
+                         ["value"]["profile"]["equal"])
+        self.assertEqual(self.run_op("related", dict(id="H2"))["value"][0]["label"], "HTTP/1.1")
+
+    def test_missing_never_matches(self):
+        for k in PATH:
+            for value in (None, "", " ", "unknown", "inapplicable", "n/a", False, 0, [], {}):
+                with self.subTest(key=k, value=value):
+                    data = declarations(dict(PATH, **{k: value}))
+                    if value is None:
+                        self.assertFalse(self.run_op("negotiate", data)["value"]["admissible"])
+                    else:
+                        with self.assertRaises(ValueError):
+                            self.run_op("negotiate", data)
+            missing = dict(PATH)
+            del missing[k]
+            self.assertFalse(self.run_op("negotiate", declarations(missing))["value"]["admissible"])
+
+    def test_feature_capacity(self):
+        for n in (64, 65):
+            data = declarations(PATH)
+            data["sender"]["features"] = {str(i): True for i in range(n)}
+            if n == 64:
+                self.assertEqual(self.run_op("negotiate", data)["value"]["result"], "satisfied")
+            else:
+                with self.assertRaises(Limited):
+                    self.run_op("negotiate", data)

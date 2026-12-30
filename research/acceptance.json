@@ -805,6 +805,36 @@
           "when": [
             "No enhanced authentication, successful connection"
           ]
+        },
+        "m3-early": {
+          "revision": 1,
+          "disposition": "decision-m3-early--1.json",
+          "clauses": [
+            {
+              "locator": "§3.1.4 paragraph ending [MQTT-3.1.4-5] and §3.3 opening sentence",
+              "modality": "conditional",
+              "source": "m3doc--1"
+            }
+          ],
+          "expect": "The publisher may send PUBLISH immediately after CONNECT. If the broker rejects CONNECT, it must not process that PUBLISH.",
+          "when": [
+            "After sending CONNECT, before receiving CONNACK, with an otherwise valid PUBLISH and no enhanced authentication."
+          ]
+        },
+        "m3-refusal": {
+          "revision": 1,
+          "disposition": "decision-m3-refusal--1.json",
+          "clauses": [
+            {
+              "locator": "§3.2.2 Session Present [MQTT-3.2.2-4]",
+              "modality": "conditional",
+              "source": "m3doc--1"
+            }
+          ],
+          "expect": "The broker must set Session Present to 0 in a refusal CONNACK.",
+          "when": [
+            "Broker sends a refusal CONNACK with a nonzero Connect Return Code."
+          ]
         }
       },
       "challenges": [
@@ -1109,6 +1139,36 @@
           "expect": "Maximum QoS defaults to 2. An advertised value of 0 or 1 limits outgoing PUBLISH QoS.",
           "when": [
             "Successful CONNACK"
+          ]
+        },
+        "m5-early": {
+          "revision": 1,
+          "disposition": "decision-m5-early--1.json",
+          "clauses": [
+            {
+              "locator": "§3.1.4 paragraph ending [MQTT-3.1.4-6] and §3.3 opening sentence and §2.1.2 PUBLISH row",
+              "modality": "conditional",
+              "source": "m5doc--1"
+            }
+          ],
+          "expect": "The publisher may send PUBLISH immediately after CONNECT. If the broker rejects CONNECT, it must not process that PUBLISH.",
+          "when": [
+            "After sending CONNECT, before receiving CONNACK, with an otherwise valid PUBLISH and no enhanced authentication."
+          ]
+        },
+        "m5-refusal": {
+          "revision": 1,
+          "disposition": "decision-m5-refusal--1.json",
+          "clauses": [
+            {
+              "locator": "§3.2.2 Session Present [MQTT-3.2.2-6]",
+              "modality": "conditional",
+              "source": "m5doc--1"
+            }
+          ],
+          "expect": "The broker must set Session Present to 0 in a refusal CONNACK.",
+          "when": [
+            "Broker sends a refusal CONNACK with a nonzero Reason Code."
           ]
         }
       },

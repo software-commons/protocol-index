@@ -18,7 +18,8 @@ def endpoint(data):
     token(data.get("role"), optional=True)
     boolean(data.get("exhaustive"), optional=True)
     features = data.get("features", {})
-    check(type(features) is dict and len(features) <= 64, "features")
+    check(type(features) is dict, "features")
+    sequence(list(features), 64)
     for k, v in features.items():
         token(k)
         boolean(v, optional=True)
@@ -65,6 +66,11 @@ def quality(ranges, media):
 def negotiate(data, profiles, available):
     fields(data, ("sender", "receiver", "alternatives", "first", "accept", "response"))
     check(("accept" in data) == ("response" in data), "pair accept with response")
+    response = None
+    if "accept" in data:
+        response = token(data["response"])
+        check(response in MEDIA, "response")
+        weight = quality(data["accept"], response)
     endpoints = [endpoint(data.get(side, {})) for side in ("sender", "receiver")]
     choices = sequence(data.get("alternatives"), 64)
     check(choices, "empty alternatives")
@@ -94,10 +100,10 @@ def negotiate(data, profiles, available):
         if row:
             note("operation scope", operation, row["operations"],
                  "satisfied" if operation in row["operations"] else "unavailable")
-            if choice.get("ack") is not None:
-                if boolean(choice["ack"]):
-                    match("protocol acknowledgement", operation != "QoS0" if operation and
-                          not code.startswith("W") else False, True)
+            if choice.get("ack"):
+                known = operation in row["operations"]
+                has_ack = not code.startswith("W") and operation != "QoS0"
+                match("protocol acknowledgement", has_ack if known else None, True)
             if code == "M5" and "max_qos" not in choice:
                 note("broker maximum", None, operation, "missing")
             if "max_qos" in choice:
@@ -110,9 +116,6 @@ def negotiate(data, profiles, available):
                 note("broker maximum", maximum, operation, "missing" if maximum is None else
                      "failed" if int(operation[-1]) > maximum else "satisfied")
             if code.startswith("H") and "accept" in data:
-                response = token(data.get("response"), optional=True)
-                check(response in MEDIA or response is None, "response")
-                weight = quality(data["accept"], response) if response else None
                 note("honor response preference", weight, "positive q in thousandths",
                      "missing" if weight is None else "failed" if weight == 0 else "satisfied")
         note("representation", payload, list(MEDIA), "satisfied" if payload in MEDIA else "missing")
@@ -125,13 +128,18 @@ def negotiate(data, profiles, available):
             side = ("sender", "receiver")[i]
             if row:
                 match(side + " role", ep.get("role"), row["roles"][i])
-            note(side + " complete tuple", dict(offers=ep.get("offers"), denies=ep.get("denies"),
-                 exhaustive=ep.get("exhaustive")), key, inventory(ep, key))
+            note(side + " complete tuple",
+                 dict(offered=key in ep.get("offers", []) if "offers" in ep else None,
+                      denied=key in ep.get("denies", []) if "denies" in ep else None,
+                      exhaustive=ep.get("exhaustive")), key, inventory(ep, key))
             for feature in sorted(set(features)):
                 match(side + " " + feature, ep.get("features", {}).get(feature), True)
             if i == 0 and auth and auth != "none":
                 match("inert authentication prerequisite", ep.get("features", {}).get("ready"), True)
-        proof = available(row, "1234568", operation, payload) if row else []
+        media = payload
+        if code in ("H1", "H2") and response and response.startswith("text/csv"):
+            media = response
+        proof = available(row, "1234568", operation, media) if row else []
         if row and not proof:
             note("evidence", None, "eligible premises", "unavailable")
         states = {p["result"] for p in parts}

@@ -95,12 +95,26 @@ class Index:
             row = self.profiles.get(code)
             if not row:
                 value = dict(status="out-of-scope")
-            elif not available(row, "1234567" if op == "trace" else "1278",
+            elif not available(row, "1234567" if op == "trace" else
+                               ("123478" if code.startswith("M") else "1278"),
                                args.get("operation"), tracing=op == "trace"):
                 value = dict(status="unavailable")
             elif op == "trace":
                 fields(args, ("events",))
                 value = evaluate(row, args.get("events"))
+                for step in value["steps"]:
+                    name = step["event"]
+                    if name in ("S.enable", "C.upgrade", "C.extConnect", "C.connect",
+                                "C.reconnect", "S.present", "S.cleanNew", "S.accept", "S.refuse") or name.endswith(".select"):
+                        cells = "2367"
+                    elif name.startswith("S.401"):
+                        cells = "46"
+                    elif name in ("loss", "S.refusedBeforeProcessing", "S.resetNoError"):
+                        cells = "47"
+                    else:
+                        cells = "245"
+                    step["evidence"] = [b["claim"] for b in row["bindings"]
+                                        if b["cell"][1:] in cells and b["claim"] in used]
             else:
                 value = assess(row, args)
         else:
