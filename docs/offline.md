@@ -17,7 +17,7 @@ from the kit. From a POSIX shell run
 
 ```sh
 python -m pip install --no-index --no-deps wheels/*.whl
-python -I -m protocol_index knowledge d8af2da4c857686b8f6a779e45e110a77e1f696c93a52f9990197883a30198b6 < examples/fallback.json
+python -I -m protocol_index knowledge 0dd881fe3e8352aa08f7b9a4730fae53617470e037f2c3b0a0bbee10d4d1b57e < examples/fallback.json
 ```
 
 PowerShell users can pipe `Get-Content -Raw examples/fallback.json` into
@@ -32,16 +32,45 @@ status and the operation value. Every interpretation remains unqualified.
 
 Use an object with operation, as_of (Gregorian YYYY-MM-DD), inputs and
 optional withdrawn, a list of exact claim, source or peer keys. The
-inspection windows in domain.json are editorial, half-open, start after
-the RFC publication month or on the OASIS edition date and end on
-2026-12-30 exclusive. Separately, that date selects one PI-002 snapshot
-at 07:13:38.576503 UTC after rechecking the nine issuer editions. See
-snapshot_at and coverage.snapshot for the exact observation and receipts.
-There is no full-day guarantee, peer extension or implicit fallback.
-December 31 and later require new review. Both claim and source deadlines
-apply independently. The dates do not assert legal effect. A later claim
-cannot establish an earlier rule. Replaying the original bytes without
-a simulated withdrawal restores only the original historical result.
+adapter treats as_of as the requested UTC day, never the local clock.
+For example, this request uses the most recent reviewed editions in
+this package to evaluate an inquiry 30 days after observation.
+
+```json
+{"operation":"discover","as_of":"2027-01-29","inputs":{}}
+```
+
+The result lists six profiles and reports conditional-reuse. Check
+both status and temporal on every request, including partial results.
+
+* historical evaluates a past day within the recorded historical window.
+  The prior discovery cutoff was December 29, 2026. Retrospective
+  analysis does not establish what was known at the time.
+* observation selects the December 30 observation at 07:13:38.576503 UTC.
+  This describes one inspection and makes no whole-day guarantee.
+* conditional-reuse answers a later inquiry assuming the same editions,
+  conditions and evidence still apply. observed_at and snapshot_at keep
+  the original observation instant. The selection reports its own
+  evaluation date and evidence report digest. current_verification is
+  always not-verified. A consumer requiring live confirmation must defer.
+
+Each temporal.premises entry gives the inclusive applicability start
+and any exclusive end. A null end means no end is recorded. Exclude
+the RFC publication month and use the exact OASIS publication day.
+Intersect applicable profile, claim and source limits. revalidate_by
+is a separate maintenance deadline. usable_until_exclusive is the
+earliest applicable end or deadline across evidence returned. A null
+aggregate means no usable premises. Check individual withheld reasons
+and partial results before relying on a specific conclusion.
+
+Local inputs in this candidate are due June 30, 2027 at midnight UTC.
+June 29 is therefore the last eligible day absent an earlier trigger.
+Later queries withhold affected conclusions. No automatic renewal,
+fallback to historical facts or claim of continuous validity occurs.
+Supply known corrections, changed terms or other adverse events using
+withdrawn on every affected request until reviewed. Offline use cannot
+detect external events. Re-evaluate dependencies before reusing cached
+answers. For exact prior behavior use the corresponding archived kit.
 
 | Operation | Inputs | Value |
 |---|---|---|
@@ -154,11 +183,15 @@ applicable to the operation. Declare clean, retained and present when
 known. Acknowledgement is scoped to the broker.
 
 Optional --peer DATASET DIRECTORY arguments point at independently
-obtained packages. Only the 2026-12-29 snapshot is bound. Use specification-index with RFC 9110, or format-index
+obtained packages. The 2026-12-29 historical snapshot remains
+available. Later conditional-attribution answers identify only that
+pinned record, with its separate acquisition timestamp. Specification
+and Format claims and their sources are due March 29 and June 29,
+2027 respectively, both exclusive. Use specification-index with RFC 9110, or format-index
 with CSV (header present). See domain.json peers for the complete
 inventory, pins and record IDs. Uninstalled packages withhold only
 peer answers. Withdraw one peer record or claim with its exact dataset
-name followed by / and the record ID or claim key. These lookups cannot confer current trust.
+name followed by / and the record ID, claim key or source key. These lookups cannot confer current trust.
 
 Bound requests to 1 MiB including whitespace, 1024 events, 64
 alternatives, offers, denials, ranges, protocol offers, feature names or

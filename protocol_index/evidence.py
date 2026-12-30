@@ -1,41 +1,90 @@
-"""Per-inquiry selection over the pinned ledger, never a predicate-wide gate."""
-from .validation import day
+"""Evaluate pinned editions independently of the observation calendar."""
+from datetime import datetime, timedelta
 
-# RFC publication precision is one month. Exclude the entire publication month.
-START = dict(rfc6455="2012-01-01", rfc7111="2014-02-01", rfc7231="2014-07-01",
-             rfc8441="2018-10-01", rfc9110="2022-07-01", rfc9112="2022-07-01",
-             rfc9113="2022-07-01")
+from .validation import check, day
+
+
+def instant(value):
+    moment = datetime.fromisoformat(value)
+    check("T" in value and moment.utcoffset() == timedelta(0), "UTC timestamp required")
+    return moment
+
+
+def deadline(value):
+    # Dates represent full UTC days. Never round a partial last day upwards.
+    return instant(value).date()
 
 
 class Evidence:
     def __init__(self, data, date, blocked):
         self.data, self.date, self.blocked = data, date, blocked
         self.used, self.withheld, self.reasons = set(), {}, {}
-        self.snapshot = data["coverage"]["snapshot"]
-        self.current = date == day(self.snapshot["at"][:10])
+        self.bounds = {}
+        coverage = data["coverage"]
+        self.policy = coverage["temporal_policy"]
+        self.snapshot = coverage["snapshot"]
+        self.observation = instant(self.snapshot["at"])
+        self.selection = coverage["selection"]
+        check(self.policy["id"] == "pinned-edition/1" and
+              self.selection["outcome"] == "structure-and-recorded-review-qualified" and
+              instant(self.selection["evaluated_at"]) >= self.observation, "unsupported selection")
+
+    def describe(self):
+        observed = self.observation.date()
+        mode = ("historical" if self.date < observed else
+                "observation" if self.date == observed else "conditional-reuse")
+        active = [self.bounds[k] for k in sorted(self.used)]
+        return dict(mode=mode, basis="pinned-editions", observed_at=self.snapshot["at"],
+                    discovery_cutoff=self.selection["research_cutoff"],
+                    selection=self.selection.copy(), current_verification="not-verified",
+                    uncertainty="Later changes are unknown. Applies only to the recorded editions and conditions.",
+                    revalidate_by=min((b["revalidate_by"] for b in active), default=None),
+                    usable_until_exclusive=min((b["usable_until_exclusive"] for b in active), default=None),
+                    premises=dict(sorted(self.bounds.items())))
 
     def reason(self, row, key):
+        if key in self.used or key in self.reasons:
+            return self.reasons.get(key)
         try:
-            start, stop = map(day, row["window"])
-            if self.date < start or (not self.current and self.date >= stop):
-                return "outside inspection window"
+            profile = row["profile"]
+            start, historical_stop = map(day, row["window"])
+            if self.date < self.observation.date() and self.date >= historical_stop:
+                return "outside historical coverage"
             item = self.data["ledger"][key]
-            for name in [key] + [c["source"] for c in item["citations"]]:
+            sources = sorted({c["source"] for c in item["citations"]})
+            check(sources, "no cited edition")
+            ends = [self.policy["profile_ends"].get(profile), self.policy["claim_ends"].get(key)]
+            deadlines = {}
+            for name in [key, *sources]:
                 if name in self.blocked:
                     return "withdrawn " + name
                 record = item["claim"] if name == key else self.data["sources"][name]
-                if self.date >= day(record["revalidation"]["due"][:10]):
-                    return "expired " + name
-                if name != key:
-                    if self.date < day(START.get(record["id"], record["published"])):
-                        return "predates " + name
-                    if self.current:
-                        receipt = self.snapshot["sources"][name]
-                        if (receipt["sha256"] != record["captured_sha256"] or
-                                receipt["locator"] != record["locator"] or
-                                day(receipt["retrieved_at"][:10]) != self.date):
-                            return "unconfirmed " + name
-        except (TypeError, ValueError, KeyError):
+                deadlines[name] = deadline(record["revalidation"]["due"])
+                if name == key:
+                    continue
+                scope = self.policy["sources"][name]
+                start = max(start, day(scope["start"]))
+                ends.append(scope["end_exclusive"])
+                receipt = self.snapshot["sources"][name]
+                if (receipt["sha256"] != record["captured_sha256"] or
+                        receipt["locator"] != record["locator"] or
+                        deadline(receipt["retrieved_at"]) != self.observation.date() or
+                        instant(receipt["retrieved_at"]) > self.observation):
+                    return "unconfirmed " + name
+            end = min((day(v) for v in ends if v is not None), default=None)
+            first = min(deadlines, key=deadlines.get)
+            due = deadlines[first]
+            stop = min(due, end) if end else due
+            self.bounds[key] = dict(applicable_from=start.isoformat(),
+                                    applicable_until_exclusive=end.isoformat() if end else None,
+                                    revalidate_by=due.isoformat(), usable_until_exclusive=stop.isoformat())
+            if self.date < start:
+                return "predates edition"
+            if end and self.date >= end:
+                return "outside edition applicability"
+            if self.date >= due:
+                return "expired " + first
+        except (TypeError, ValueError, KeyError, AttributeError):
             return "unverified premise"
 
     def select(self, row, *numbers):

@@ -55,7 +55,7 @@ class Corrective(unittest.TestCase):
         for code, row in self.index.profiles.items():
             self.assertTrue(self.ask("inspect", dict(id=code), date=row["window"][0])["value"])
             for day, status in [("2026-12-29", "complete"), ("2026-12-30", "complete"),
-                                ("2026-12-31", "unavailable")]:
+                                ("2026-12-31", "complete"), ("2027-06-30", "unavailable")]:
                 self.assertEqual(self.ask("trace", sample(code), date=day)["value"]["status"], status)
         self.assertNotIn("w1-10", self.ask("inspect", dict(id="W1"), date="2018-09-30")["evidence"])
         self.assertIn("w1-10", self.ask("inspect", dict(id="W1"), date="2018-10-01")["evidence"])

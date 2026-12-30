@@ -13,8 +13,8 @@ python -m pip install -r ../policy/tools/sces/requirements.txt setuptools==80.9.
 python -m pip install --no-index --no-deps --no-build-isolation ../commons-engine
 python -B tools/build.py ../rebuilt
 python -B -m unittest discover -s tests -v
-python -I -B ../policy/tools/sces/validate.py --repo . --base 0f47e8dbbd84c4a9d86c674711a7686a2a0b39ff
-python -I -B ../organization/tools/qualification/knowledge.py knowledge knowledge/cases.json --index . --report-sha256 0ba0e110536567810a5950a708261dd602399c82622c55515da4d57de6c3b0fa
+python -I -B ../policy/tools/sces/validate.py --repo . --base 633d63077f248300f9b7ad0d10e46ce8cbc8c4da
+python -I -B ../organization/tools/qualification/knowledge.py knowledge knowledge/cases.json --index . --report-sha256 86d8123945c8122c5b37771ddb7151c32b54b70ecb00a3e9dc096ab8bbfc25f0
 ```
 
 The compiler emits domain.json and knowledge.json. Keep cases.json

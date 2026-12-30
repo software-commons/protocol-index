@@ -101,7 +101,7 @@ class Candidate(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.run_op("find", dict(query="H"), bad)
         for date, ok in [("2022-06-30", False), ("2022-07-01", True), ("2026-12-29", True),
-                         ("2026-12-30", True), ("2026-12-31", False)]:
+                         ("2026-12-30", True), ("2026-12-31", True), ("2027-06-30", False)]:
             self.assertEqual(bool(self.run_op("inspect", dict(id="H1"), date)["value"]), ok)
         original = self.run_op("inspect", dict(id="H1"))
         for key in [*original["evidence"], *original["sources"]]:

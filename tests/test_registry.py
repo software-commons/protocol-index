@@ -128,7 +128,7 @@ class Registry(unittest.TestCase):
         peers = parse(Path("registry/peer-pins.json").read_bytes())
         for name, spec in peers.items():
             for label in spec["records"]:
-                for instant in ("1900-01-01", "2026-12-28", "2026-12-30"):
+                for instant in ("1900-01-01", "2026-12-28"):
                     response = lookup(peers, {}, name, label, date.fromisoformat(instant), set())
                     self.assertEqual(response["status"], "unavailable")
                     self.assertIn("outside", response["reason"])
