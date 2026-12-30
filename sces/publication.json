@@ -1,12 +1,12 @@
 {
-  "release": "invoice-v1-rc2",
+  "release": "invoice-v1-rc3",
   "dataset": "protocol-index",
-  "dataset_version": "1.0.0",
+  "dataset_version": "1.0.1",
   "schema_version": "1.0.0",
-  "source_commit": "2b15ce3e3012e987d84111cc9208f7f98749f0ff",
-  "scope": "PI-001 bounded protocol clauses for six invoice profiles. Internal candidate only.",
+  "source_commit": "dcff5407567793dd7b8956dd34e6382fdec1f84c",
+  "scope": "PI-001 selected clauses with PI-002 dated offline inspection. Internal candidate only.",
   "research_cutoff": "2026-12-29T23:59:59Z",
-  "evaluated_at": "2026-12-30T06:45:50Z",
+  "evaluated_at": "2026-12-30T07:16:56Z",
   "claims": [
     {
       "kind": "claim",
@@ -429,5 +429,9 @@
   ],
   "exclusions": [
     "Unlisted operations, live endpoints, product behavior, rankings and authorization"
-  ]
+  ],
+  "previous_report": {
+    "path": "sces/releases/invoice-v1-rc2/qualification.json",
+    "sha256": "89b5ca9eedd6da012f98cfc889d40d1a876b0a30a1b77df41017900fc60725e7"
+  }
 }

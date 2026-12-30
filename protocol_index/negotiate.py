@@ -28,6 +28,10 @@ def endpoint(data):
 
 def inventory(ep, key):
     if None in key:
+        if ep.get("exhaustive") and "offers" in ep and not any(
+                all(a is None or b is None or a == b for a, b in zip(row, key))
+                for row in ep["offers"]):
+            return "failed"
         return "missing"
     offered = key in ep.get("offers", [])
     excluded = key in ep.get("denies", [])
@@ -63,14 +67,16 @@ def quality(ranges, media):
     return 0
 
 
-def negotiate(data, profiles, available):
+def negotiate(data, profiles, evidence):
     fields(data, ("sender", "receiver", "alternatives", "first", "accept", "response"))
-    check(("accept" in data) == ("response" in data), "pair accept with response")
-    response = None
-    if "accept" in data:
-        response = token(data["response"])
+    response = token(data.get("response"), optional=True)
+    if response is not None:
         check(response in MEDIA, "response")
-        weight = quality(data["accept"], response)
+    weight = None
+    if data.get("accept") is not None:
+        computed = quality(data["accept"], response or MEDIA[0])
+        if response:
+            weight = computed
     endpoints = [endpoint(data.get(side, {})) for side in ("sender", "receiver")]
     choices = sequence(data.get("alternatives"), 64)
     check(choices, "empty alternatives")
@@ -83,12 +89,20 @@ def negotiate(data, profiles, available):
         row = profiles.get(code)
         parts = []
 
-        def note(rule, supplied, required, result):
-            parts.append(dict(rule=rule, supplied=supplied, required=required, result=result))
+        proof = set()
 
-        def match(rule, actual, expected):
+        def note(rule, supplied, required, result, *deps):
+            refs = evidence.select(row, *deps) if deps else []
+            proof.update(refs)
+            if len(refs) != len(deps):
+                result = "unavailable"
+                supplied = required = None
+            parts.append(dict(rule=rule, supplied=supplied, required=required,
+                              result=result, evidence=refs))
+
+        def match(rule, actual, expected, *deps):
             note(rule, actual, expected, "missing" if actual is None else
-                 "satisfied" if actual == expected else "failed")
+                 "satisfied" if actual == expected else "failed", *deps)
 
         for k, value in zip(KEYS, key):
             note(k, value, "explicit declaration", "missing" if value is None else "satisfied")
@@ -97,32 +111,41 @@ def negotiate(data, profiles, available):
             boolean(choice["ack"])
         if "max_qos" in choice:
             check(code == "M5", "maximum QoS context")
+        if row and not evidence.select(row, 1):
+            note("profile evidence", None, "eligible identity", "unavailable")
+            row = None
         if row:
+            proof.add(code.lower() + "-1")
             note("operation scope", operation, row["operations"],
                  "satisfied" if operation in row["operations"] else "unavailable")
             if choice.get("ack"):
                 known = operation in row["operations"]
                 has_ack = not code.startswith("W") and operation != "QoS0"
-                match("protocol acknowledgement", has_ack if known else None, True)
+                deps = []
+                if known and code.startswith("M"):
+                    deps = [(5 if code == "M5" else 4) + int(operation[-1])]
+                elif known and code.startswith("H"):
+                    deps = [3]
+                match("protocol acknowledgement", has_ack if known else None, True, *deps)
             if code == "M5" and "max_qos" not in choice:
                 note("broker maximum", None, operation, "missing")
             if "max_qos" in choice:
-                check(code == "M5" and operation in row["operations"], "maximum QoS context")
+                check(operation is None or operation in row["operations"], "maximum QoS context")
                 maximum = choice["max_qos"]
                 if maximum != "omitted":
                     maximum = integer(maximum, 0, 1, optional=True)
                 else:
                     maximum = 2
-                note("broker maximum", maximum, operation, "missing" if maximum is None else
-                     "failed" if int(operation[-1]) > maximum else "satisfied")
-            if code.startswith("H") and "accept" in data:
+                note("broker maximum", maximum, operation, "missing" if maximum is None or operation is None else
+                     "failed" if int(operation[-1]) > maximum else "satisfied", 4)
+            if code.startswith("H") and ("accept" in data or "response" in data):
                 note("honor response preference", weight, "positive q in thousandths",
-                     "missing" if weight is None else "failed" if weight == 0 else "satisfied")
+                     "missing" if weight is None else "failed" if weight == 0 else "satisfied", 2)
         note("representation", payload, list(MEDIA), "satisfied" if payload in MEDIA else "missing")
         features = [token(v) for v in sequence(choice.get("requires", []), 64)]
-        if code == "W2":
+        if row and code == "W2":
             features.append("extended-connect")
-        if code in ("W1", "W2"):
+        if row and code in ("W1", "W2"):
             features.append("invoice-subprotocol")
         for i, ep in enumerate(endpoints):
             side = ("sender", "receiver")[i]
@@ -133,19 +156,21 @@ def negotiate(data, profiles, available):
                       denied=key in ep.get("denies", []) if "denies" in ep else None,
                       exhaustive=ep.get("exhaustive")), key, inventory(ep, key))
             for feature in sorted(set(features)):
-                match(side + " " + feature, ep.get("features", {}).get(feature), True)
+                deps = []
+                if row and code == "W2" and feature == "extended-connect":
+                    deps = [3]
+                if row and code.startswith("W") and feature == "invoice-subprotocol":
+                    deps = [4]
+                match(side + " " + feature, ep.get("features", {}).get(feature), True, *deps)
             if i == 0 and auth and auth != "none":
                 match("inert authentication prerequisite", ep.get("features", {}).get("ready"), True)
-        media = payload
-        if code in ("H1", "H2") and response and response.startswith("text/csv"):
-            media = response
-        proof = available(row, "1234568", operation, media) if row else []
-        if row and not proof:
-            note("evidence", None, "eligible premises", "unavailable")
+        if row and (payload in MEDIA[:2] or (code.startswith("H") and response in MEDIA[:2])):
+            csv = dict(H1=10, H2=10, W1=11, W2=11, M3=11, M5=12)
+            note("CSV header parameter", True, True, "satisfied", csv[code])
         states = {p["result"] for p in parts}
         result = next((s for s in ("failed", "conflict", "unavailable", "missing") if s in states),
                       "satisfied")
-        results.append(dict(path=key, result=result, components=parts, evidence=proof))
+        results.append(dict(path=key, result=result, components=parts, evidence=sorted(proof)))
     viable = [i for i, r in enumerate(results) if r["result"] == "satisfied"]
     return dict(alternatives=results, admissible=viable,
                 selected=viable[0] if viable and first else None,

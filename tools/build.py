@@ -138,11 +138,26 @@ def compile_index(root=ROOT):
                             evidence=cells["P1"], facts=facts, links=links))
     if chosen and set(ledger) != set(chosen):
         raise ValueError("selection coverage")
-    data = dict(peers=read(root / "registry/peer-pins.json"), profiles=entities, ledger=ledger, sources=sources, adapter="1.0.0",
+    data = dict(peers=read(root / "registry/peer-pins.json"), profiles=entities, ledger=ledger, sources=sources, adapter="1.1.0",
                 coverage=read(root / "registry/coverage/current.json"))
+    if chosen:
+        snapshot = data["coverage"]["snapshot"]
+        raw = (root / "research/pi-002-receipts.json").read_bytes()
+        receipts = parse(raw)
+        if (digest(raw) != snapshot["receipts_sha256"] or
+                snapshot["at"] != max(e["retrieved_at"] for e in receipts) or
+                set(snapshot["sources"]) != set(sources)):
+            raise ValueError("unverified snapshot")
+        for name, source in sources.items():
+            receipt = snapshot["sources"][name]
+            if (receipt["sha256"] != source["captured_sha256"] or
+                    receipt["locator"] != source["locator"] or
+                    receipt["retrieved_at"][:10] != snapshot["at"][:10] or
+                    not any(all(event[k] == v for k, v in receipt.items()) for event in receipts)):
+                raise ValueError("unverified issuer " + name)
     content = encode(data)
     operations = {k: dict(v, evidence=[policy]) for k, v in OPS.items()}
-    doc = dict(contract="software-commons/1.0", dataset="protocol-index", edition="1.0.0",
+    doc = dict(contract="software-commons/1.0", dataset="protocol-index", edition="1.0.1",
                source=selected.get("source_commit", digest(content)),
                requires=sorted({op["kind"] for op in operations.values()}),
                coverage=dict(scope="PI-001 declared invoice alternatives",
@@ -150,7 +165,7 @@ def compile_index(root=ROOT):
                              exclusions={"rank": "No empirical costs or preference weights",
                                          "compose": "No payload translation"}),
                schema=dict(id="protocol-index/profile", edition="1.0.0", fields=FIELDS),
-               rules=dict(edition="1.0.0", operations=operations), evidence=evidence,
+               rules=dict(edition="1.1.0", operations=operations), evidence=evidence,
                attachments={"domain.json": digest(content)}, records=records)
     Engine(doc)
     return {"knowledge.json": encode(doc), "domain.json": content}

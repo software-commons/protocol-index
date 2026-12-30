@@ -1,4 +1,4 @@
-# PI-001 operation review briefs
+# PI-002 operation review briefs
 
 Each named entry in [the register](acceptance.json) is a separate
 operation brief. Apply this common context to each entry and join its
@@ -9,14 +9,14 @@ does not claim every lawful sequence is represented.
 
 | Review field | All operation editions |
 |---|---|
-| Owner and selection | software-commons/protocol-index, invoice-v1-rc2, frozen 2b15ce3e3012e987d84111cc9208f7f98749f0ff |
-| Versions | Dataset, schema, rules and adapter independently 1.0.0. Engine 1.1.1. See AGENTS.md and README.md for pins |
+| Owner and selection | software-commons/protocol-index, invoice-v1-rc3, frozen dcff5407567793dd7b8956dd34e6382fdec1f84c |
+| Versions | Dataset 1.0.1, schema 1.0.0, rules and adapter 1.1.0. Engine 1.1.1. See AGENTS.md and README.md for pins |
 | Scope and typed result | See the operation entry and [offline contract](../docs/offline.md). Only declared profiles, normalized events and selected clauses |
 | Context and priorities | Caller order only when explicitly requested. A known mandatory failure defeats a path. One proven complete tuple suffices. No inferred fallback |
 | Mapping | Resolve each registered claim ID through domain.json ledger and sources. Link type compare-with is an editorial navigation aid. P1 names profile inventory, P8 supplies comparison context. Protocol facts retain issuer authority |
 | Peers | registry/peer-pins.json is a lookup inventory. No bundled peer material or rights grant. Peer failure withholds the lookup. No transitive authority |
 | Controls | Register A1–A16 and tests. Four common fixtures per operation cover selected queries. Conflict fixtures include competing alternatives or mismatched attributes, without asserting an issuer dispute. The adapter additionally tests direct declaration conflicts |
-| Evidence | 83 selected revisions, six rejected predecessors. Independent scientific findings in sces/records. Machine report in sces/releases/invoice-v1-rc2. Private holdout receipts outside Git |
+| Evidence | 83 selected revisions, six rejected predecessors. Independent scientific findings in sces/records. Machine report in sces/releases/invoice-v1-rc3. Private holdout receipts outside Git |
 | Limitations | Same-model independent Codex runs. No human endorsement, universal completeness, product support, live trust or owner licensing decision |
 | Decision | Structural qualification only. Installed and technical review decisions are separate and apply only to their recorded bytes. Any defect suspends affected conclusions |
 | Reproduction | See offline guide, qualification report and checksums in delivery. Repeat affected verification on changed inputs, terms, dates, corrections, new reader or adapter |

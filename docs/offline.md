@@ -17,7 +17,7 @@ from the kit. From a POSIX shell run
 
 ```sh
 python -m pip install --no-index --no-deps wheels/*.whl
-python -I -m protocol_index knowledge cb28e2e6c55ad5c6ce46b8a2e12ec08f1c5c2ec03523ba2942e1ada7fc189193 < examples/fallback.json
+python -I -m protocol_index knowledge d8af2da4c857686b8f6a779e45e110a77e1f696c93a52f9990197883a30198b6 < examples/fallback.json
 ```
 
 PowerShell users can pipe `Get-Content -Raw examples/fallback.json` into
@@ -34,7 +34,12 @@ Use an object with operation, as_of (Gregorian YYYY-MM-DD), inputs and
 optional withdrawn, a list of exact claim, source or peer keys. The
 inspection windows in domain.json are editorial, half-open, start after
 the RFC publication month or on the OASIS edition date and end on
-2026-12-30. They do not assert legal effective dates. A later claim
+2026-12-30 exclusive. Separately, that date selects one PI-002 snapshot
+at 07:13:38.576503 UTC after rechecking the nine issuer editions. See
+snapshot_at and coverage.snapshot for the exact observation and receipts.
+There is no full-day guarantee, peer extension or implicit fallback.
+December 31 and later require new review. Both claim and source deadlines
+apply independently. The dates do not assert legal effect. A later claim
 cannot establish an earlier rule. Replaying the original bytes without
 a simulated withdrawal restores only the original historical result.
 
@@ -58,6 +63,12 @@ without temporal or simulated withdrawal overlays. The installed
 adapter adds these overlays and stateful operations. The engine does
 not express ordered transcript transitions or scoped correlation maps.
 The adapter never imports an extension selected by data.
+
+A partial inspection omits unavailable obligations and links. The
+withheld map and reasons identify gaps. Comparisons use null equality
+when a side is incomplete. An unavailable identity blocks the dependent
+record. Inventory membership and caller declarations do not imply
+successful negotiation. Every returned clause has its own citations.
 
 ### Negotiation
 
@@ -96,7 +107,13 @@ idle. A scope models one invoice. Consecutive chunks and control events
 can repeat. The trace describes normalized complete header blocks and
 observed frames, without parsing wire bytes. A violation means a
 violation of this bounded profile. Unlisted event names are unsupported.
-A missing observation stops inspection at that event. An outstanding
+Read issues for every detected invalid, unsupported, unavailable or
+incomplete observation, in that decision priority. first and reason
+identify the earliest issue of the decisive kind. Missing observations
+stop certification of that scope. Later independent checks can still
+establish violations. Steps and scopes describe verified prefixes only.
+Next events are vocabulary from the table, without a promise of eligibility.
+An outstanding
 response is incomplete. Closure and invoice success are separate.
 
 HTTP C.PUT.headers or C.POST.headers declares length in octets.
@@ -140,7 +157,8 @@ Optional --peer DATASET DIRECTORY arguments point at independently
 obtained packages. Only the 2026-12-29 snapshot is bound. Use specification-index with RFC 9110, or format-index
 with CSV (header present). See domain.json peers for the complete
 inventory, pins and record IDs. Uninstalled packages withhold only
-peer answers. These lookups cannot confer current trust.
+peer answers. Withdraw one peer record or claim with its exact dataset
+name followed by / and the record ID or claim key. These lookups cannot confer current trust.
 
 Bound requests to 1 MiB including whitespace, 1024 events, 64
 alternatives, offers, denials, ranges, protocol offers, feature names or

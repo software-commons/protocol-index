@@ -101,11 +101,16 @@ class Candidate(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.run_op("find", dict(query="H"), bad)
         for date, ok in [("2022-06-30", False), ("2022-07-01", True), ("2026-12-29", True),
-                         ("2026-12-30", False)]:
+                         ("2026-12-30", True), ("2026-12-31", False)]:
             self.assertEqual(bool(self.run_op("inspect", dict(id="H1"), date)["value"]), ok)
         original = self.run_op("inspect", dict(id="H1"))
         for key in [*original["evidence"], *original["sources"]]:
-            self.assertIsNone(self.run_op("inspect", dict(id="H1"), withdrawn=[key])["value"])
+            answer = self.run_op("inspect", dict(id="H1"), withdrawn=[key])
+            self.assertTrue(answer["withheld"])
+            self.assertNotIn(key, answer["evidence"])
+            self.assertNotIn(key, answer["sources"])
+            if answer["value"]:
+                self.assertNotIn(key, answer["value"]["facts"]["obligations"]["evidence"])
             self.assertTrue(self.run_op("inspect", dict(id="M3"), withdrawn=["h1-1"])["value"])
         self.assertEqual(original, self.run_op("inspect", dict(id="H1")))
 
