@@ -64,11 +64,13 @@ Require all checks on the actual protected PR and landed commit.
 Keep old readers and rule versions for replay. Recheck no later than
 the earliest relevant due date in the evidence and peer ledgers.
 
-## Rights decision reserved
+## Project terms and release decisions
 
-The owner must specify the license and copyright holder for original
-code, registry, cases, evidence metadata and generated products, identify
-any third-party exclusions, and separately approve exact public release
-bytes, scope and terms. No terms are selected here. The private kit
+See [NOTICE](../NOTICE) for the terms on authorized original work.
+The owner must identify the copyright holder, applicable terms and
+third-party exclusions for the code, registry, cases, evidence metadata
+and generated products. Project credit does not establish ownership.
+The owner must separately approve exact public release bytes, scope
+and terms. The private kit
 preserves the reader's Apache license and notices. Source captures,
 private reviews and peer packages are excluded from public Git.
