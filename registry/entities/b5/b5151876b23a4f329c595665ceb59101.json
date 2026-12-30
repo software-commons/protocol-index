@@ -1,0 +1,315 @@
+{
+  "aliases": [
+    "WebSocket",
+    "W1"
+  ],
+  "bindings": [
+    {
+      "cell": "P1",
+      "claim": "w1-1",
+      "revision": 1
+    },
+    {
+      "cell": "P6",
+      "claim": "w1-2",
+      "revision": 1
+    },
+    {
+      "cell": "P2",
+      "claim": "w1-3",
+      "revision": 1
+    },
+    {
+      "cell": "P3",
+      "claim": "w1-4",
+      "revision": 1
+    },
+    {
+      "cell": "P4",
+      "claim": "w1-5",
+      "revision": 1
+    },
+    {
+      "cell": "P4",
+      "claim": "w1-6",
+      "revision": 1
+    },
+    {
+      "cell": "P4",
+      "claim": "w1-7",
+      "revision": 1
+    },
+    {
+      "cell": "P5",
+      "claim": "w1-8",
+      "revision": 2
+    },
+    {
+      "cell": "P7",
+      "claim": "w1-9",
+      "revision": 1
+    },
+    {
+      "cell": "P8",
+      "claim": "w1-10",
+      "revision": 1
+    },
+    {
+      "cell": "P5",
+      "claim": "w1-11",
+      "revision": 1
+    }
+  ],
+  "id": "b5151876b23a4f329c595665ceb59101",
+  "label": "WebSocket 13 over HTTP/1.1",
+  "operations": [
+    "invoice"
+  ],
+  "profile": "W1",
+  "relations": [],
+  "roles": [
+    "client",
+    "server"
+  ],
+  "transitions": [
+    [
+      "aborted",
+      "loss",
+      "lost"
+    ],
+    [
+      "aborted",
+      "tcpEnd",
+      "cancelled"
+    ],
+    [
+      "closing",
+      "loss",
+      "lost"
+    ],
+    [
+      "closing",
+      "tcpEnd",
+      "done"
+    ],
+    [
+      "fragment",
+      "C.close",
+      "fragmentC"
+    ],
+    [
+      "fragment",
+      "C.contFinal",
+      "sent"
+    ],
+    [
+      "fragment",
+      "C.contMore",
+      "fragment"
+    ],
+    [
+      "fragment",
+      "C.ping",
+      "fragment"
+    ],
+    [
+      "fragment",
+      "C.pong",
+      "fragment"
+    ],
+    [
+      "fragment",
+      "S.close",
+      "fragmentS"
+    ],
+    [
+      "fragment",
+      "S.ping",
+      "fragment"
+    ],
+    [
+      "fragment",
+      "S.pong",
+      "fragment"
+    ],
+    [
+      "fragment",
+      "loss",
+      "lost"
+    ],
+    [
+      "fragmentC",
+      "S.close",
+      "aborted"
+    ],
+    [
+      "fragmentC",
+      "loss",
+      "lost"
+    ],
+    [
+      "fragmentS",
+      "C.close",
+      "aborted"
+    ],
+    [
+      "fragmentS",
+      "loss",
+      "lost"
+    ],
+    [
+      "idle",
+      "C.upgrade",
+      "offer"
+    ],
+    [
+      "idle",
+      "loss",
+      "lost"
+    ],
+    [
+      "offer",
+      "S.101.select",
+      "open"
+    ],
+    [
+      "offer",
+      "S.refusal",
+      "refused"
+    ],
+    [
+      "offer",
+      "loss",
+      "lost"
+    ],
+    [
+      "open",
+      "C.close",
+      "openC"
+    ],
+    [
+      "open",
+      "C.ping",
+      "open"
+    ],
+    [
+      "open",
+      "C.pong",
+      "open"
+    ],
+    [
+      "open",
+      "C.textFinal",
+      "sent"
+    ],
+    [
+      "open",
+      "C.textMore",
+      "fragment"
+    ],
+    [
+      "open",
+      "S.close",
+      "openS"
+    ],
+    [
+      "open",
+      "S.ping",
+      "open"
+    ],
+    [
+      "open",
+      "S.pong",
+      "open"
+    ],
+    [
+      "open",
+      "loss",
+      "lost"
+    ],
+    [
+      "openC",
+      "S.close",
+      "aborted"
+    ],
+    [
+      "openC",
+      "loss",
+      "lost"
+    ],
+    [
+      "openS",
+      "C.close",
+      "aborted"
+    ],
+    [
+      "openS",
+      "loss",
+      "lost"
+    ],
+    [
+      "sent",
+      "C.close",
+      "sentC"
+    ],
+    [
+      "sent",
+      "C.ping",
+      "sent"
+    ],
+    [
+      "sent",
+      "C.pong",
+      "sent"
+    ],
+    [
+      "sent",
+      "S.close",
+      "sentS"
+    ],
+    [
+      "sent",
+      "S.outcome",
+      "sent"
+    ],
+    [
+      "sent",
+      "S.ping",
+      "sent"
+    ],
+    [
+      "sent",
+      "S.pong",
+      "sent"
+    ],
+    [
+      "sent",
+      "loss",
+      "lost"
+    ],
+    [
+      "sentC",
+      "S.close",
+      "closing"
+    ],
+    [
+      "sentC",
+      "loss",
+      "lost"
+    ],
+    [
+      "sentS",
+      "C.close",
+      "closing"
+    ],
+    [
+      "sentS",
+      "loss",
+      "lost"
+    ]
+  ],
+  "window": [
+    "2012-01-01",
+    "2026-12-30"
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "format-index": {
+    "identity": {
+      "approval": null,
+      "contract": "software-commons/1.0",
+      "dataset": "format-index",
+      "edition": "1.0.0",
+      "engine": "1.1.1",
+      "rules_edition": "1.1.0",
+      "rules_sha256": "e33c9f85cf7619b1c445348e53497ca21210596eeb07d2cb676ddc53ea435afe",
+      "schema": "format-index/profile",
+      "schema_edition": "1.0.0",
+      "schema_sha256": "0ffcb3b2a6d4030461bfdb9df6e7bec8a2c21c1bda6bc8af182c65e9f338c797",
+      "sha256": "7a5d33880ce68094fbc9c4a8c050c51efc00d056048b3a799b8a0320ee989c10",
+      "source": "5cdd22920b37c0ae1fab1a29a0dc106876559582"
+    },
+    "commit": "d0c6f10981ee5f9840d2cd73ae638d1461150656",
+    "records": {
+      "CSV (header absent)": {
+        "claims": {
+          "profile-csv-absent": {
+            "due": "2027-06-29T00:00:00Z",
+            "revision": 1
+          }
+        },
+        "canonical_row_sha256": "ab20a1b370e735715793e018a0a3ab4415b2b60a3a4f17c194062b9b4a82095d",
+        "id": "f1fe0d582104344b483936f1b15045fb3"
+      },
+      "CSV (header present)": {
+        "claims": {
+          "profile-csv-present": {
+            "due": "2027-06-29T00:00:00Z",
+            "revision": 1
+          }
+        },
+        "canonical_row_sha256": "c3007d26fdfd5479e91277ff6e891c1c09819a7a3eaec6980f7b432a1c1be69b",
+        "id": "f806984f95efb47209e5a499fe5b2986b"
+      },
+      "JSON interchange (RFC 8259)": {
+        "claims": {
+          "profile-json": {
+            "due": "2027-06-29T00:00:00Z",
+            "revision": 1
+          }
+        },
+        "canonical_row_sha256": "4a90e29ba82b58af7a28c49eec7958290cf7ddc281837830d8393673338da787",
+        "id": "f33c90ca1de8549cbafa7c6551863abf3"
+      }
+    }
+  },
+  "specification-index": {
+    "identity": {
+      "approval": null,
+      "contract": "software-commons/1.0",
+      "dataset": "specification-index",
+      "edition": "1.0.0",
+      "engine": "1.1.1",
+      "rules_edition": "1.0.1",
+      "rules_sha256": "76cc0ce40c97bf63fe0964f25cc645061c9c68f21291a09cff80a9fa89c0eb37",
+      "schema": "specification-index/document",
+      "schema_edition": "1.1.0",
+      "schema_sha256": "6418094643bfcb7298ecaeab0735c7a7b016b4a9e2ce2014e28a998985673e4c",
+      "sha256": "afdfc11af535e87409ed3c617a4b8f53c8b3db8b08b36c70e21734184f9e5497",
+      "source": "7a697e37f293e25e64be7b520ac27afe9692add5"
+    },
+    "commit": "ec126da3693ce45d0a89008e342fd69fa945f54e",
+    "records": {
+      "RFC 7230": {
+        "claims": {
+          "c-http7230-0": {
+            "due": "2027-03-29T00:00:00Z",
+            "revision": 1
+          },
+          "c-http7230-1": {
+            "due": "2027-03-29T00:00:00Z",
+            "revision": 1
+          },
+          "c-http7230-2": {
+            "due": "2027-03-29T00:00:00Z",
+            "revision": 1
+          },
+          "c-http7230-4": {
+            "due": "2027-03-29T00:00:00Z",
+            "revision": 1
+          }
+        },
+        "canonical_row_sha256": "727f2e1caa16aeea4f0861875c1c9c6b7989d103084aea56943275a7ef8bf497",
+        "id": "cef3bab7e0d14bb39981abe75ed5ef0f"
+      },
+      "RFC 7231": {
+        "claims": {
+          "c-http7231-0": {
+            "due": "2027-03-29T00:00:00Z",
+            "revision": 1
+          },
+          "c-http7231-1": {
+            "due": "2027-03-29T00:00:00Z",
+            "revision": 1
+          },
+          "c-http7231-2": {
+            "due": "2027-03-29T00:00:00Z",
+            "revision": 1
+          },
+          "c-http7231-4": {
+            "due": "2027-03-29T00:00:00Z",
+            "revision": 1
+          }
+        },
+        "canonical_row_sha256": "ace64ba507db65cf1abf34779d0c0591cefcad2bb1a4a3f0c07bd45f818667c9",
+        "id": "d33c2a93500747268c47568a5327ee09"
+      },
+      "RFC 8259": {
+        "claims": {
+          "c-rfc8259-0": {
+            "due": "2027-03-29T00:00:00Z",
+            "revision": 1
+          },
+          "c-rfc8259-1": {
+            "due": "2027-03-29T00:00:00Z",
+            "revision": 1
+          },
+          "c-rfc8259-2": {
+            "due": "2027-03-29T00:00:00Z",
+            "revision": 1
+          },
+          "c-rfc8259-4": {
+            "due": "2027-03-29T00:00:00Z",
+            "revision": 1
+          }
+        },
+        "canonical_row_sha256": "430171e9d05babe159455f447034613b88dc495275652a5700e3f4a6645c8089",
+        "id": "214ca44720224ba08019af77f06ccf4d"
+      },
+      "RFC 9110": {
+        "claims": {
+          "c-http9110-0": {
+            "due": "2027-03-29T00:00:00Z",
+            "revision": 1
+          },
+          "c-http9110-1": {
+            "due": "2027-03-29T00:00:00Z",
+            "revision": 1
+          },
+          "c-http9110-2": {
+            "due": "2027-03-29T00:00:00Z",
+            "revision": 1
+          },
+          "c-http9110-4": {
+            "due": "2027-03-29T00:00:00Z",
+            "revision": 1
+          }
+        },
+        "canonical_row_sha256": "2502facb9b2a2daff3a90913bb27f5b48250d56716c4a7b03ba58a03f8d8310c",
+        "id": "f173726d1e5e4ed38e2ce986413eba61"
+      },
+      "RFC 9112": {
+        "claims": {
+          "c-http9112-0": {
+            "due": "2027-03-29T00:00:00Z",
+            "revision": 1
+          },
+          "c-http9112-1": {
+            "due": "2027-03-29T00:00:00Z",
+            "revision": 1
+          },
+          "c-http9112-2": {
+            "due": "2027-03-29T00:00:00Z",
+            "revision": 1
+          },
+          "c-http9112-4": {
+            "due": "2027-03-29T00:00:00Z",
+            "revision": 1
+          }
+        },
+        "canonical_row_sha256": "5432291f0f0fe17dd08f29b66688054803c498dd80c7582ea1ec0391834d9448",
+        "id": "1f162e2965494446acadc781906fa7ee"
+      }
+    }
+  }
+}

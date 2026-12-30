@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "cutoff",
+    "method",
+    "profiles",
+    "dispositions",
+    "cells",
+    "claims",
+    "reviewed",
+    "transitions",
+    "exclusions",
+    "limitations"
+  ],
+  "properties": {
+    "cells": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "claims": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "reviewed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "transitions": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "cutoff": {
+      "type": "string",
+      "format": "date"
+    },
+    "profiles": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "method": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "dispositions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer"
+      }
+    },
+    "exclusions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  }
+}

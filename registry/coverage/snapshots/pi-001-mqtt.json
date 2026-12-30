@@ -1,0 +1,29 @@
+{
+  "cutoff": "2026-12-29",
+  "method": "PI-001 issuer texts plus update histories and registries",
+  "profiles": [
+    "H1",
+    "H2",
+    "M3",
+    "M5",
+    "W1",
+    "W2"
+  ],
+  "dispositions": {
+    "investigated": 6
+  },
+  "cells": 48,
+  "claims": 83,
+  "reviewed": 83,
+  "transitions": 318,
+  "exclusions": [
+    "live products",
+    "unlisted operations"
+  ],
+  "limitations": [
+    "Bounded clause selection only. No product observations or live trust."
+  ],
+  "prior_rejections": 6,
+  "documents": 9,
+  "previous": "snapshots/pi-001-reviewed.json"
+}

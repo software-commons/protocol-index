@@ -1,0 +1,66 @@
+{
+  "as_of": "2026-12-29",
+  "operation": "trace",
+  "inputs": {
+    "profile": "W2",
+    "events": [
+      {
+        "event": "S.enable",
+        "connection": "X",
+        "stream": 1
+      },
+      {
+        "event": "C.extConnect",
+        "connection": "X",
+        "stream": 1,
+        "protocol": "websocket",
+        "offers": [
+          "invoice"
+        ]
+      },
+      {
+        "event": "S.200.select",
+        "connection": "X",
+        "stream": 1,
+        "selected": "invoice",
+        "extension": false
+      },
+      {
+        "event": "C.textFinal",
+        "connection": "X",
+        "stream": 1,
+        "masked": true,
+        "utf8": true
+      },
+      {
+        "event": "S.outcome",
+        "connection": "X",
+        "stream": 1,
+        "masked": false,
+        "utf8": true,
+        "outcome": "received"
+      },
+      {
+        "event": "C.close",
+        "connection": "X",
+        "stream": 1,
+        "masked": true,
+        "data": "",
+        "fin": true
+      },
+      {
+        "event": "S.close",
+        "connection": "X",
+        "stream": 1,
+        "masked": false,
+        "data": "",
+        "fin": true
+      },
+      {
+        "event": "streamEnd",
+        "connection": "X",
+        "stream": 1
+      }
+    ]
+  }
+}

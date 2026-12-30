@@ -1,0 +1,14 @@
+name: Actionable knowledge
+on:
+  pull_request:
+  merge_group:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  qualification:
+    uses: software-commons/.github/.github/workflows/knowledge.yml@2db0a594e7dbc50c62659c9e306e9c2e3c48a0da
+    with:
+      standard: 2db0a594e7dbc50c62659c9e306e9c2e3c48a0da
+      report-sha256: 89b5ca9eedd6da012f98cfc889d40d1a876b0a30a1b77df41017900fc60725e7

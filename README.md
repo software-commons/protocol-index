@@ -4,7 +4,17 @@ Protocol Index is intended to specify how endpoints communicate and coordinate b
 
 ## Development status
 
-This repository is in preparation for development. The descriptions and examples below describe intended scope; they do not assert that a dataset, implementation, research result, qualification process, or release exists.
+Internal v1 candidate for a bounded invoice exchange. Start with the
+[offline guide](docs/offline.md), [research scope](research/PI-001.md),
+[coverage register](research/acceptance.json) and [review briefs](research/operations.md).
+The selected evidence passed structural and recorded-review checks.
+No current trust approval, license grant or public release is implied.
+
+The [normalized export](knowledge/domain.json) contains profile tables,
+conditions, source and clause mappings. The [common package](knowledge/knowledge.json)
+supports discovery and comparisons. Install the separately pinned adapter
+for scoped negotiation, trace assessment and recovery. Six normalized
+examples and six other inputs are in examples/.
 
 ## Purpose
 
@@ -35,8 +45,8 @@ None.
 
 ### Conditional upstream data
 
-- [specification-index](https://github.com/software-commons/specification-index) — protocol specifications.
-- [format-index](https://github.com/software-commons/format-index) — payload encodings.
+- [specification-index](https://github.com/software-commons/specification-index) â€” protocol specifications.
+- [format-index](https://github.com/software-commons/format-index) â€” payload encodings.
 
 ### Independent external evidence
 
@@ -44,14 +54,14 @@ Published protocol standards, amendments and normative interface profiles.
 
 ### Direct downstream consumers
 
-- [integration-index](https://github.com/software-commons/integration-index) — protocol and authentication.
-- [software-atlas](https://github.com/software-commons/software-atlas) — protocol requirements.
+- [integration-index](https://github.com/software-commons/integration-index) â€” protocol and authentication.
+- [software-atlas](https://github.com/software-commons/software-atlas) â€” protocol requirements.
 
 ## Evidence and methodology
 
 Future work should identify authoritative primary sources for each kind of claim, inspect exact editions and relevant passages, and record provenance, scope, conditions and reuse restrictions. Claims need stable identities and revisions, explicit evidence and independent verification; preserve conflicting evidence and distinguish unknown, untested and inapplicable from negative results. Explain discovery methods, coverage, exclusions and remaining gaps without implying completeness. Publish reproducible versioned outputs with immutable references and qualification evidence only when applicable gates have been satisfied.
 
-The [index policy](https://github.com/software-commons/.github/blob/main/docs/INDEX_POLICY.md), [index repository standard](https://github.com/software-commons/.github/blob/main/docs/standards/INDEX_REPOSITORY_STANDARD.md), and [evidence standard](https://github.com/software-commons/.github/blob/main/docs/standards/EVIDENCE_STANDARD.md) govern future work. SCES adoption is required before substantive research. This charter does not claim those controls have already been implemented or passed.
+The [index policy](https://github.com/software-commons/.github/blob/main/docs/INDEX_POLICY.md), [index repository standard](https://github.com/software-commons/.github/blob/main/docs/standards/INDEX_REPOSITORY_STANDARD.md), and [evidence standard](https://github.com/software-commons/.github/blob/main/docs/standards/EVIDENCE_STANDARD.md) govern this work. See the committed adoption, workflow pins and qualification report.
 
 ## Relationship to Software Atlas
 
@@ -59,11 +69,11 @@ The [index policy](https://github.com/software-commons/.github/blob/main/docs/IN
 
 ## Related repositories
 
-- [specification-index](https://github.com/software-commons/specification-index) — Identify an authoritative document independently of what it describes.
-- [format-index](https://github.com/software-commons/format-index) — Define what data can be exchanged without loss of required meaning.
-- [integration-index](https://github.com/software-commons/integration-index) — Determine whether products can run together and exchange the required information.
-- [software-atlas](https://github.com/software-commons/software-atlas) — Help managers choose an intervention and developers judge the incremental value of a proposed project.
-- [Software Commons governance](https://github.com/software-commons/.github) — shared mission, policies and standards.
+- [specification-index](https://github.com/software-commons/specification-index) â€” Identify an authoritative document independently of what it describes.
+- [format-index](https://github.com/software-commons/format-index) â€” Define what data can be exchanged without loss of required meaning.
+- [integration-index](https://github.com/software-commons/integration-index) â€” Determine whether products can run together and exchange the required information.
+- [software-atlas](https://github.com/software-commons/software-atlas) â€” Help managers choose an intervention and developers judge the incremental value of a proposed project.
+- [Software Commons governance](https://github.com/software-commons/.github) â€” shared mission, policies and standards.
 
 ## Development controls
 
