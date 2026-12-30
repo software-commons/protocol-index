@@ -1,0 +1,24 @@
+{
+  "as_of": "2026-12-29",
+  "operation": "trace",
+  "inputs": {
+    "profile": "H1",
+    "events": [
+      {
+        "event": "C.PUT.headers",
+        "connection": "X",
+        "length": 4
+      },
+      {
+        "event": "C.last",
+        "connection": "X",
+        "size": 4
+      },
+      {
+        "event": "S.201.end",
+        "connection": "X",
+        "created": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "as_of": "2026-12-29",
+  "operation": "trace",
+  "inputs": {
+    "profile": "M3",
+    "events": [
+      {
+        "event": "C.connect",
+        "connection": "X",
+        "session": "S",
+        "clean": false,
+        "user": false,
+        "password": false
+      },
+      {
+        "event": "S.accept",
+        "connection": "X",
+        "session": "S",
+        "present": false
+      },
+      {
+        "event": "C.publish2",
+        "connection": "X",
+        "session": "S",
+        "packet": 17,
+        "dup": false
+      },
+      {
+        "event": "S.pubrec",
+        "connection": "X",
+        "session": "S",
+        "packet": 17,
+        "success": true
+      },
+      {
+        "event": "C.pubrel",
+        "connection": "X",
+        "session": "S",
+        "packet": 17
+      },
+      {
+        "event": "S.pubcomp",
+        "connection": "X",
+        "session": "S",
+        "packet": 17,
+        "success": true
+      },
+      {
+        "event": "C.disconnect",
+        "connection": "X",
+        "session": "S"
+      }
+    ]
+  }
+}

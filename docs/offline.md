@@ -1,0 +1,152 @@
+# Offline consumer guide
+
+Use Python 3.12 or 3.13. The private kit includes the two wheels, engine
+notices, candidate bytes and an isolated replay script. From its root run
+
+```sh
+python -I -B replay.py
+```
+
+The script checks the manifest, installs into a temporary directory with
+pip indexes disabled, runs registered common cases and sends all examples
+through the installed adapter. Keep the archive digest separately.
+Checksums establish identity only. No signer or live approval is bundled.
+
+For interactive work in a clean virtual environment install both wheels
+from the kit. From a POSIX shell run
+
+```sh
+python -m pip install --no-index --no-deps wheels/*.whl
+python -I -m protocol_index knowledge 639c2eb264c78b0bc0c836a7393d083777064cdf03b0d287b4e824074bf2ff4f < examples/fallback.json
+```
+
+PowerShell users can pipe `Get-Content -Raw examples/fallback.json` into
+the same interpreter command without the input redirection. The JSON
+interface is one UTF-8 request on stdin and one JSON response on stdout.
+Supply the document pin from independent custody. The CLI rejects bad
+packages, unknown operations and invalid input with exit 2. An evaluated
+negative or incomplete observation has exit 0. Read both the outer
+status and the operation value. Every interpretation remains unqualified.
+
+## Request
+
+Use an object with operation, as_of (Gregorian YYYY-MM-DD), inputs and
+optional withdrawn, a list of exact claim, source or peer keys. The
+inspection windows in domain.json are editorial, half-open, start after
+the RFC publication month or on the OASIS edition date and end on
+2026-12-30. They do not assert legal effective dates. A later claim
+cannot establish an earlier rule. Replaying the original bytes without
+a simulated withdrawal restores only the original historical result.
+
+| Operation | Inputs | Value |
+|---|---|---|
+| discover | {} | Versions, capabilities and available profile codes |
+| find | query | Literal substring in id, alias or name, possibly empty result |
+| inspect | id | Exact identity or a unique alias with facts and outgoing links |
+| compare | left, right | Aligned fields and equality. No ordering across version schemes |
+| related | id | Directed compare-with links, newer context to comparison baseline |
+| filter | operation | Inventory membership partition |
+| negotiate | sender, receiver, alternatives | All alternatives with component reasons |
+| trace | profile, events | Steps, first problem index, scopes, next events and state |
+| recover | profile, operation, phase | Inert action classification and uncertainty |
+| peer | dataset, label | Optional historical peer lookup |
+
+Use H1/H2 for HTTP/1.1 and HTTP/2, W1/W2 for WebSocket over those
+contexts and M3/M5 for MQTT 3.1.1 and 5.0. Aliases can be ambiguous.
+The common reader exposes the five inventory operations directly
+without temporal or simulated withdrawal overlays. The installed
+adapter adds these overlays and stateful operations. The engine does
+not express ordered transcript transitions or scoped correlation maps.
+The adapter never imports an extension selected by data.
+
+### Negotiation
+
+An endpoint has role, offers, optional denies, exhaustive (defaults
+open), and features (boolean map). Each offer, denial and alternative
+has profile, operation, payload and authentication. Require the same
+complete tuple on each side. The context fixes transport as reliable
+TLS with the profile's wire protocol. Exact payloads are application/json
+or text/csv;header=present or text/csv;header=absent. These are application
+declarations for WebSocket and MQTT. The sender and receiver must be
+client and server, or publisher and broker. Authentication is an inert
+label, with none reserved for no mechanism. Any other label requires
+sender feature ready. Never supply secrets. Mode agreement cannot
+establish authorization.
+
+An alternative can add requires (feature names required at both ends),
+ack (require protocol response) and M5 max_qos (0, 1 or "omitted" for
+inspected absence). W1/W2 require invoice-subprotocol and W2 additionally
+requires extended-connect. A missing feature stays unresolved. Mark
+first true to choose the first satisfied alternative by caller order.
+No other ranking is applied. Optional response and accept together
+specify an HTTP response preference. Use a concrete response media
+value and ranges of the form {"media":"text/*","q":500}, with integer
+thousandths 0 through 1000. Exact parameterized range precedes plain
+media, subtype wildcard and */*. A zero fails the caller's requirement
+to honor Accept. This does not prohibit a server from disregarding
+preferences. Request payload and response preference are independent.
+
+### Transcript
+
+Use the six complete examples and domain.json profiles[*].transitions
+as the event vocabulary. Each row contains current state, event, next
+state. C and S denote initiator and peer. Give every event a connection,
+also an odd stream for H2/W2 and session for MQTT. Each scope begins
+idle. A scope models one invoice. Consecutive chunks and control events
+can repeat. The trace describes normalized complete header blocks and
+observed frames, without parsing wire bytes. A violation means a
+violation of this bounded profile. Unlisted event names are unsupported.
+A missing observation stops inspection at that event. An outstanding
+response is incomplete. Closure and invoice success are separate.
+
+HTTP C.PUT.headers or C.POST.headers declares length in octets.
+H2 also requires connection_fields (forbidden fields observed, excluding
+TE) and accepts te equal to trailers. C.chunk and C.last supply size.
+A successful PUT result requires created. A 401 requires challenge.
+S.100 presumes a valid expectation. S.*.begin opens a body finished by
+S.last. S.*.end is a complete response. S.refusedBeforeProcessing is
+REFUSED_STREAM. S.resetNoError preserves an early complete response.
+
+WebSocket opening events assume verified preconditions including version
+13. W2 S.enable records receipt of the setting on the given stream's
+connection. extension must be false, selected must be an offered invoice.
+Frames require masked. Final text requires utf8 for the entire message.
+Control events carry fin and literal data measured as UTF-8 octets.
+Close examples use an empty payload. Ping obligations use the most recent
+challenge. S.outcome is a synthetic application message, never inferred
+from transport or Pong.
+
+MQTT connect and reconnect include clean, user and password flags, plus
+effective expiry in seconds for M5. Accept and resumed CONNACK observations
+include present and M5 maximum. Use omitted for verified absence of the
+maximum property. Publish or retransmit with dup and packet 1..65535
+except QoS 0, which omits packet. M5 acknowledgement events must declare
+success. Only successful delivery paths are inspected. A loss can lead
+to reconnect under the same session on a new connection. Session
+retention including elapsed expiry and external overrides is an input
+premise. S.present asserts independently confirmed continuity.
+
+### Recovery and peers
+
+HTTP phases are response-lost and H2 refused-stream. Boolean premises
+include failed_retry, unapplied, idempotent, or the conjunction of
+enforced, same_key, same_payload and within_window. The last four are
+an explicit application guarantee. WebSocket uses abnormal-close.
+MQTT uses the last confirmed publish, puback, pubrec, pubrel or pubcomp
+applicable to the operation. Declare clean, retained and present when
+known. Acknowledgement is scoped to the broker.
+
+Optional --peer DATASET DIRECTORY arguments point at independently
+obtained packages. Use specification-index with RFC 9110, or format-index
+with CSV (header present). See domain.json peers for the complete
+inventory, pins and record IDs. Uninstalled packages withhold only
+peer answers. These lookups cannot confer current trust.
+
+Bound requests to 1 MiB including whitespace, 1024 events, 64
+alternatives, offers, denials, ranges, protocol offers, feature names or
+required features per list and 256 withdrawal entries. No generated
+Boolean lists, recursive traversal of trace cycles or implicit retry.
+Missing facts are never equal. Use null only for unknown observations
+where accepted. Blank or reserved metadata is invalid. Literal control
+data can be empty. Evidence keys resolve through the result ledger to
+statement, role, conditions, modality, issuer URL, digest and clause.

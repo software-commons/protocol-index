@@ -1,0 +1,82 @@
+import copy
+import json
+import shutil
+import tempfile
+import unittest
+from pathlib import Path
+
+from commons_engine import Engine, encode, parse
+from jsonschema import Draft202012Validator, FormatChecker
+from tools.build import compile_index
+
+
+class Registry(unittest.TestCase):
+    def test_schemas(self):
+        for schema, paths in [
+            ("export", [Path("knowledge/domain.json")]),
+            ("entity", Path("registry/entities").glob("*/*.json")),
+            ("coverage", Path("registry/coverage").rglob("*.json")),
+        ]:
+            spec = parse(Path(f"schemas/domain/{schema}.json").read_bytes())
+            Draft202012Validator.check_schema(spec)
+            validator = Draft202012Validator(spec, format_checker=FormatChecker())
+            for path in paths:
+                validator.validate(parse(path.read_bytes()))
+
+    def test_a15(self):
+        # Isolate synthetic extensions from any publication or certification.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for directory in ["registry", "sces/records/claim", "sces/records/dependency",
+                              "sces/records/source"]:
+                shutil.copytree(directory, root / directory)
+            initial = compile_index(root)
+            files = sorted((root / "registry/entities").glob("*/*.json"))
+            row = parse(files[0].read_bytes())
+            row["aliases"].reverse()
+            row["transitions"].reverse()
+            row["bindings"].reverse()
+            files[0].write_bytes(encode(row))
+            self.assertEqual(compile_index(root), initial)
+            uid = "f"*32
+            row.update(id=uid, profile="H9", label="Synthetic", aliases=["HTTP", "H9"])
+            row["relations"] = [dict(type="compare-with", target=p.stem) for p in files[:2]]
+            row["transitions"].append(["idle", "C.custom", "done"])
+            for b in row["bindings"]:
+                base = b["claim"]
+                b["claim"] = "test-" + base
+                rev = b["revision"]
+                folder = root / "sces/records/claim"
+                claim = parse((folder / f"{base}--{rev}.json").read_bytes())
+                claim.update(id=b["claim"], subject="p-"+uid, statement="Synthetic rule")
+                claim["scope"]["profile"] = "H9"
+                (folder / f"test-{base}--{rev}.json").write_bytes(encode(claim))
+                for p in (root / "sces/records/dependency").glob(f"{base}-*--{rev}.json"):
+                    edge = parse(p.read_bytes())
+                    edge["claim"]["id"] = b["claim"]
+                    edge["id"] = "test-" + edge["id"]
+                    p.with_name("test-" + p.name).write_bytes(encode(edge))
+            path = root / f"registry/entities/ff/{uid}.json"
+            path.parent.mkdir(exist_ok=True)
+            path.write_bytes(encode(row))
+            product = compile_index(root)
+            reader = Engine(parse(product["knowledge.json"]))
+            self.assertEqual(reader.run("inspect", id="H9")["value"]["id"], uid)
+            with self.assertRaisesRegex(ValueError, "ambiguous"):
+                reader.run("inspect", id="HTTP")
+            for bad in ["0"*32, uid]:
+                row["relations"][0]["target"] = bad
+                path.write_bytes(encode(row))
+                with self.assertRaises(ValueError):
+                    compile_index(root)
+
+    def test_graph_population(self):
+        doc = parse(Path("knowledge/domain.json").read_bytes())
+        self.assertEqual(len(doc["profiles"]), 6)
+        self.assertEqual(len(doc["ledger"]), 79)
+        self.assertEqual(sum(len(r["transitions"]) for r in doc["profiles"].values()), 318)
+        for key, row in doc["profiles"].items():
+            seen = {"idle"}
+            for _ in range(12):
+                seen.update({dst for src, _, dst in row["transitions"] if src in seen})
+            self.assertEqual(seen, {s for src, _, dst in row["transitions"] for s in (src, dst)})

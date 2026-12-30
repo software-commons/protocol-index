@@ -1,0 +1,2025 @@
+{
+  "scope": "PI-001",
+  "challenges": {
+    "A1": {
+      "expected": "Resolve exact identities, preserve ambiguous names and reject invalid input",
+      "test": "tests/test_index.py::test_a1",
+      "scope": "Synthetic caller input. Scientific disposition applies to bound clauses only."
+    },
+    "A2": {
+      "expected": "Do not assume feature readiness",
+      "test": "tests/test_index.py::test_a2_5",
+      "scope": "Synthetic caller input. Scientific disposition applies to bound clauses only."
+    },
+    "A3": {
+      "expected": "Require entire tuples, separating exhaustive from open lists",
+      "test": "tests/test_index.py::test_a2_5",
+      "scope": "Synthetic caller input. Scientific disposition applies to bound clauses only."
+    },
+    "A4": {
+      "expected": "Keep mandatory failures and unresolved alternatives separate",
+      "test": "tests/test_index.py::test_a2_5",
+      "scope": "Synthetic caller input. Scientific disposition applies to bound clauses only."
+    },
+    "A5": {
+      "expected": "Check role, specificity and offer membership",
+      "test": "tests/test_index.py::test_a2_5",
+      "scope": "Synthetic caller input. Scientific disposition applies to bound clauses only."
+    },
+    "A6": {
+      "expected": "Distinguish final, unfinished, invalid and closed",
+      "test": "tests/test_index.py::test_a6_8_http",
+      "scope": "Synthetic caller input. Scientific disposition applies to bound clauses only."
+    },
+    "A7": {
+      "expected": "Scope by connection and stream or session, including packet number",
+      "test": "tests/test_index.py::test_a6_8_http",
+      "scope": "Synthetic caller input. Scientific disposition applies to bound clauses only."
+    },
+    "A8": {
+      "expected": "Control payload bounds apply to octets, not header bytes",
+      "test": "tests/test_index.py::test_websocket",
+      "scope": "Synthetic caller input. Scientific disposition applies to bound clauses only."
+    },
+    "A9": {
+      "expected": "CSV header choice is explicit",
+      "test": "tests/test_index.py::test_a9_10",
+      "scope": "Synthetic caller input. Scientific disposition applies to bound clauses only."
+    },
+    "A10": {
+      "expected": "A mode cannot grant authorization",
+      "test": "tests/test_index.py::test_a9_10",
+      "scope": "Synthetic caller input. Scientific disposition applies to bound clauses only."
+    },
+    "A11": {
+      "expected": "No automatic POST repetition by default",
+      "test": "tests/test_index.py::test_a11",
+      "scope": "Synthetic caller input. Scientific disposition applies to bound clauses only."
+    },
+    "A12": {
+      "expected": "Session continuity governs retransmission, with no business conclusion",
+      "test": "tests/test_index.py::test_a12",
+      "scope": "Synthetic caller input. Scientific disposition applies to bound clauses only."
+    },
+    "A13": {
+      "expected": "End exclusive, exact calendar required",
+      "test": "tests/test_index.py::test_a13_14",
+      "scope": "Synthetic caller input. Scientific disposition applies to bound clauses only."
+    },
+    "A14": {
+      "expected": "Withdraw locally and preserve original historical bytes",
+      "test": "tests/test_index.py::test_a13_14",
+      "scope": "Synthetic caller input. Scientific disposition applies to bound clauses only."
+    },
+    "A15": {
+      "expected": "Reject identity graph cycles while allowing trace repetition",
+      "test": "tests/test_registry.py::test_a15",
+      "scope": "Synthetic caller input. Scientific disposition applies to bound clauses only."
+    },
+    "A16": {
+      "expected": "Stop beyond each declared bound",
+      "test": "tests/test_index.py::test_a16",
+      "scope": "Synthetic caller input. Scientific disposition applies to bound clauses only."
+    }
+  },
+  "cells": {
+    "H1-P1": {
+      "subject": "d8109eb61f8845c9b1142559fb3aad47",
+      "area": "identity",
+      "claims": {
+        "h1-1": {
+          "revision": 1,
+          "disposition": "decision-h1-1--1.json",
+          "clauses": [
+            {
+              "locator": "§2.3",
+              "modality": "descriptive",
+              "source": "rfc9112--1"
+            }
+          ],
+          "expect": "HTTP/1.1",
+          "when": [
+            "Selected wire context"
+          ]
+        }
+      },
+      "challenges": [
+        "A1",
+        "A13",
+        "A15"
+      ],
+      "limits": "Named context only. See PI-001 and adapter contract."
+    },
+    "H1-P2": {
+      "subject": "d8109eb61f8845c9b1142559fb3aad47",
+      "area": "roles",
+      "claims": {
+        "h1-4": {
+          "revision": 1,
+          "disposition": "decision-h1-4--1.json",
+          "clauses": [
+            {
+              "locator": "§9.2",
+              "modality": "conditional",
+              "source": "rfc9112--1"
+            }
+          ],
+          "expect": "Associate response with earliest outstanding request.",
+          "when": [
+            "Pending requests"
+          ]
+        }
+      },
+      "challenges": [
+        "A3",
+        "A5",
+        "A7"
+      ],
+      "limits": "Named context only. See PI-001 and adapter contract."
+    },
+    "H1-P3": {
+      "subject": "d8109eb61f8845c9b1142559fb3aad47",
+      "area": "negotiation",
+      "claims": {
+        "h1-2": {
+          "revision": 2,
+          "disposition": "renewed-h1-2--1.json",
+          "clauses": [
+            {
+              "locator": "§12.4.1–2,12.5.1",
+              "modality": "conditional",
+              "source": "rfc9110--1"
+            }
+          ],
+          "expect": "When honored, the most specific matching range determines weight for a type. Default weight 1, zero excludes. If none acceptable, server can disregard the field.",
+          "when": [
+            "Accept supplied"
+          ]
+        }
+      },
+      "challenges": [
+        "A2",
+        "A3",
+        "A4",
+        "A5"
+      ],
+      "limits": "Named context only. See PI-001 and adapter contract."
+    },
+    "H1-P4": {
+      "subject": "d8109eb61f8845c9b1142559fb3aad47",
+      "area": "transition",
+      "claims": {
+        "h1-11": {
+          "revision": 1,
+          "disposition": "decision-h1-11--1.json",
+          "clauses": [
+            {
+              "locator": "§9.3.4",
+              "modality": "conditional",
+              "source": "rfc9110--1"
+            }
+          ],
+          "expect": "Creation where no current representation existed requires 201. Replacement requires 200 or 204.",
+          "when": [
+            "Successful PUT"
+          ]
+        },
+        "h1-3": {
+          "revision": 1,
+          "disposition": "decision-h1-3--1.json",
+          "clauses": [
+            {
+              "locator": "§15.1–15.3,15.5.1,15.6.1",
+              "modality": "conditional",
+              "source": "rfc9110--1"
+            }
+          ],
+          "expect": "100 is interim. Final 200, 201 and 204 indicate success, 400 a client error and 500 a server error.",
+          "when": [
+            "Response sequence"
+          ]
+        }
+      },
+      "challenges": [
+        "A6",
+        "A7",
+        "A8",
+        "A12",
+        "A16"
+      ],
+      "limits": "Named context only. See PI-001 and adapter contract."
+    },
+    "H1-P5": {
+      "subject": "d8109eb61f8845c9b1142559fb3aad47",
+      "area": "envelope",
+      "claims": {
+        "h1-10": {
+          "revision": 1,
+          "disposition": "decision-h1-10--1.json",
+          "clauses": [
+            {
+              "locator": "§5.1",
+              "modality": "conditional",
+              "source": "rfc7111--1"
+            }
+          ],
+          "expect": "Header parameter distinguishes present and absent. Omission leaves the choice to the implementation.",
+          "when": [
+            "Payload declared text/csv"
+          ]
+        },
+        "h1-12": {
+          "revision": 1,
+          "disposition": "decision-h1-12--1.json",
+          "clauses": [
+            {
+              "locator": "§8.6,15.3.5",
+              "modality": "conditional",
+              "source": "rfc9110--1"
+            }
+          ],
+          "expect": "Do not send content or Content-Length.",
+          "when": [
+            "204 response"
+          ]
+        },
+        "h1-5": {
+          "revision": 1,
+          "disposition": "decision-h1-5--1.json",
+          "clauses": [
+            {
+              "locator": "§6.3,8",
+              "modality": "conditional",
+              "source": "rfc9112--1"
+            }
+          ],
+          "expect": "Read declared octets. Early termination leaves an incomplete message.",
+          "when": [
+            "Valid Content-Length without transfer coding"
+          ]
+        }
+      },
+      "challenges": [
+        "A8",
+        "A9"
+      ],
+      "limits": "Named context only. See PI-001 and adapter contract."
+    },
+    "H1-P6": {
+      "subject": "d8109eb61f8845c9b1142559fb3aad47",
+      "area": "authentication",
+      "claims": {
+        "h1-6": {
+          "revision": 1,
+          "disposition": "decision-h1-6--1.json",
+          "clauses": [
+            {
+              "locator": "§11.6.1,15.5.2",
+              "modality": "conditional",
+              "source": "rfc9110--1"
+            }
+          ],
+          "expect": "Include at least one challenge in WWW-Authenticate.",
+          "when": [
+            "401 response"
+          ]
+        }
+      },
+      "challenges": [
+        "A10"
+      ],
+      "limits": "Named context only. See PI-001 and adapter contract."
+    },
+    "H1-P7": {
+      "subject": "d8109eb61f8845c9b1142559fb3aad47",
+      "area": "recovery",
+      "claims": {
+        "h1-13": {
+          "revision": 1,
+          "disposition": "decision-h1-13--1.json",
+          "clauses": [
+            {
+              "locator": "§9.2.2",
+              "modality": "conditional",
+              "source": "rfc9110--1"
+            }
+          ],
+          "expect": "Client SHOULD NOT automatically retry again.",
+          "when": [
+            "Failed automatic retry"
+          ]
+        },
+        "h1-7": {
+          "revision": 1,
+          "disposition": "decision-h1-7--1.json",
+          "clauses": [
+            {
+              "locator": "§9.2.2,9.3.4",
+              "modality": "conditional",
+              "source": "rfc9110--1"
+            }
+          ],
+          "expect": "Identical PUT can be retried. Idempotence concerns intended effect only.",
+          "when": [
+            "Connection fails before response, first retry"
+          ]
+        },
+        "h1-8": {
+          "revision": 1,
+          "disposition": "decision-h1-8--1.json",
+          "clauses": [
+            {
+              "locator": "§9.2.2,9.3.3",
+              "modality": "conditional",
+              "source": "rfc9110--1"
+            }
+          ],
+          "expect": "Client SHOULD NOT automatically repeat POST unless semantics are known idempotent or original known unapplied.",
+          "when": [
+            "Connection fails before response, first retry"
+          ]
+        }
+      },
+      "challenges": [
+        "A11",
+        "A12"
+      ],
+      "limits": "Named context only. See PI-001 and adapter contract."
+    },
+    "H1-P8": {
+      "subject": "d8109eb61f8845c9b1142559fb3aad47",
+      "area": "lineage",
+      "claims": {
+        "h1-9": {
+          "revision": 1,
+          "disposition": "decision-h1-9--1.json",
+          "clauses": [
+            {
+              "locator": "§4.2.2,4.3.3–4",
+              "modality": "descriptive",
+              "source": "rfc7231--1"
+            },
+            {
+              "locator": "§9.2.2,9.3.3–4",
+              "modality": "descriptive",
+              "source": "rfc9110--1"
+            }
+          ],
+          "expect": "The distinction between idempotent PUT and generally non-idempotent POST predates the current semantics edition.",
+          "when": [
+            "Method comparison"
+          ]
+        }
+      },
+      "challenges": [
+        "A1",
+        "A13",
+        "A14"
+      ],
+      "limits": "Named context only. See PI-001 and adapter contract."
+    },
+    "H2-P1": {
+      "subject": "55dd9e3241a64331ada48d1c10e283ca",
+      "area": "identity",
+      "claims": {
+        "h2-1": {
+          "revision": 1,
+          "disposition": "decision-h2-1--1.json",
+          "clauses": [
+            {
+              "locator": "§3",
+              "modality": "descriptive",
+              "source": "rfc9113--1"
+            }
+          ],
+          "expect": "HTTP/2",
+          "when": [
+            "Selected wire context"
+          ]
+        }
+      },
+      "challenges": [
+        "A1",
+        "A13",
+        "A15"
+      ],
+      "limits": "Named context only. See PI-001 and adapter contract."
+    },
+    "H2-P2": {
+      "subject": "55dd9e3241a64331ada48d1c10e283ca",
+      "area": "roles",
+      "claims": {
+        "h2-4": {
+          "revision": 1,
+          "disposition": "decision-h2-4--1.json",
+          "clauses": [
+            {
+              "locator": "§5.1.1",
+              "modality": "conditional",
+              "source": "rfc9113--1"
+            }
+          ],
+          "expect": "Use odd identifiers without reuse.",
+          "when": [
+            "Client stream"
+          ]
+        }
+      },
+      "challenges": [
+        "A3",
+        "A5",
+        "A7"
+      ],
+      "limits": "Named context only. See PI-001 and adapter contract."
+    },
+    "H2-P3": {
+      "subject": "55dd9e3241a64331ada48d1c10e283ca",
+      "area": "negotiation",
+      "claims": {
+        "h2-2": {
+          "revision": 2,
+          "disposition": "renewed-h2-2--1.json",
+          "clauses": [
+            {
+              "locator": "§12.4.1–2,12.5.1",
+              "modality": "conditional",
+              "source": "rfc9110--1"
+            }
+          ],
+          "expect": "When honored, the most specific matching range determines weight for a type. Default weight 1, zero excludes. If none acceptable, server can disregard the field.",
+          "when": [
+            "Accept supplied"
+          ]
+        }
+      },
+      "challenges": [
+        "A2",
+        "A3",
+        "A4",
+        "A5"
+      ],
+      "limits": "Named context only. See PI-001 and adapter contract."
+    },
+    "H2-P4": {
+      "subject": "55dd9e3241a64331ada48d1c10e283ca",
+      "area": "transition",
+      "claims": {
+        "h2-11": {
+          "revision": 1,
+          "disposition": "decision-h2-11--1.json",
+          "clauses": [
+            {
+              "locator": "§9.3.4",
+              "modality": "conditional",
+              "source": "rfc9110--1"
+            }
+          ],
+          "expect": "Creation where no current representation existed requires 201. Replacement requires 200 or 204.",
+          "when": [
+            "Successful PUT"
+          ]
+        },
+        "h2-15": {
+          "revision": 2,
+          "disposition": "renewed-h2-15--1.json",
+          "clauses": [
+            {
+              "locator": "§8.1",
+              "modality": "conditional",
+              "source": "rfc9113--1"
+            }
+          ],
+          "expect": "Client MUST NOT discard the response solely because of that reset. Other reasons remain permitted.",
+          "when": [
+            "Complete response followed by NO_ERROR reset"
+          ]
+        },
+        "h2-16": {
+          "revision": 1,
+          "disposition": "decision-h2-16--1.json",
+          "clauses": [
+            {
+              "locator": "§4.3",
+              "modality": "conditional",
+              "source": "rfc9113--1"
+            }
+          ],
+          "expect": "Transmit contiguously without interleaving.",
+          "when": [
+            "Field block"
+          ]
+        },
+        "h2-3": {
+          "revision": 1,
+          "disposition": "decision-h2-3--1.json",
+          "clauses": [
+            {
+              "locator": "§15.1–15.3,15.5.1,15.6.1",
+              "modality": "conditional",
+              "source": "rfc9110--1"
+            }
+          ],
+          "expect": "100 is interim. Final 200, 201 and 204 indicate success, 400 a client error and 500 a server error.",
+          "when": [
+            "Response sequence"
+          ]
+        }
+      },
+      "challenges": [
+        "A6",
+        "A7",
+        "A8",
+        "A12",
+        "A16"
+      ],
+      "limits": "Named context only. See PI-001 and adapter contract."
+    },
+    "H2-P5": {
+      "subject": "55dd9e3241a64331ada48d1c10e283ca",
+      "area": "envelope",
+      "claims": {
+        "h2-10": {
+          "revision": 1,
+          "disposition": "decision-h2-10--1.json",
+          "clauses": [
+            {
+              "locator": "§5.1",
+              "modality": "conditional",
+              "source": "rfc7111--1"
+            }
+          ],
+          "expect": "Header parameter distinguishes present and absent. Omission leaves the choice to the implementation.",
+          "when": [
+            "Payload declared text/csv"
+          ]
+        },
+        "h2-12": {
+          "revision": 1,
+          "disposition": "decision-h2-12--1.json",
+          "clauses": [
+            {
+              "locator": "§8.6,15.3.5",
+              "modality": "conditional",
+              "source": "rfc9110--1"
+            }
+          ],
+          "expect": "Do not send content or Content-Length.",
+          "when": [
+            "204 response"
+          ]
+        },
+        "h2-5": {
+          "revision": 2,
+          "disposition": "renewed-h2-5--1.json",
+          "clauses": [
+            {
+              "locator": "§8.1.1,8.2.2",
+              "modality": "conditional",
+              "source": "rfc9113--1"
+            }
+          ],
+          "expect": "Length must match DATA content. Connection-specific fields are forbidden except TE with value trailers.",
+          "when": [
+            "Request with content-length"
+          ]
+        }
+      },
+      "challenges": [
+        "A8",
+        "A9"
+      ],
+      "limits": "Named context only. See PI-001 and adapter contract."
+    },
+    "H2-P6": {
+      "subject": "55dd9e3241a64331ada48d1c10e283ca",
+      "area": "authentication",
+      "claims": {
+        "h2-6": {
+          "revision": 1,
+          "disposition": "decision-h2-6--1.json",
+          "clauses": [
+            {
+              "locator": "§11.6.1,15.5.2",
+              "modality": "conditional",
+              "source": "rfc9110--1"
+            }
+          ],
+          "expect": "Include at least one challenge in WWW-Authenticate.",
+          "when": [
+            "401 response"
+          ]
+        }
+      },
+      "challenges": [
+        "A10"
+      ],
+      "limits": "Named context only. See PI-001 and adapter contract."
+    },
+    "H2-P7": {
+      "subject": "55dd9e3241a64331ada48d1c10e283ca",
+      "area": "recovery",
+      "claims": {
+        "h2-13": {
+          "revision": 1,
+          "disposition": "decision-h2-13--1.json",
+          "clauses": [
+            {
+              "locator": "§9.2.2",
+              "modality": "conditional",
+              "source": "rfc9110--1"
+            }
+          ],
+          "expect": "Client SHOULD NOT automatically retry again.",
+          "when": [
+            "Failed automatic retry"
+          ]
+        },
+        "h2-14": {
+          "revision": 1,
+          "disposition": "decision-h2-14--1.json",
+          "clauses": [
+            {
+              "locator": "§8.7",
+              "modality": "conditional",
+              "source": "rfc9113--1"
+            }
+          ],
+          "expect": "Indicates no application processing of that stream.",
+          "when": [
+            "REFUSED_STREAM"
+          ]
+        },
+        "h2-7": {
+          "revision": 1,
+          "disposition": "decision-h2-7--1.json",
+          "clauses": [
+            {
+              "locator": "§9.2.2,9.3.4",
+              "modality": "conditional",
+              "source": "rfc9110--1"
+            }
+          ],
+          "expect": "Identical PUT can be retried. Idempotence concerns intended effect only.",
+          "when": [
+            "Connection fails before response, first retry"
+          ]
+        },
+        "h2-8": {
+          "revision": 1,
+          "disposition": "decision-h2-8--1.json",
+          "clauses": [
+            {
+              "locator": "§9.2.2,9.3.3",
+              "modality": "conditional",
+              "source": "rfc9110--1"
+            }
+          ],
+          "expect": "Client SHOULD NOT automatically repeat POST unless semantics are known idempotent or original known unapplied.",
+          "when": [
+            "Connection fails before response, first retry"
+          ]
+        }
+      },
+      "challenges": [
+        "A11",
+        "A12"
+      ],
+      "limits": "Named context only. See PI-001 and adapter contract."
+    },
+    "H2-P8": {
+      "subject": "55dd9e3241a64331ada48d1c10e283ca",
+      "area": "lineage",
+      "claims": {
+        "h2-9": {
+          "revision": 1,
+          "disposition": "decision-h2-9--1.json",
+          "clauses": [
+            {
+              "locator": "§4.2.2,4.3.3–4",
+              "modality": "descriptive",
+              "source": "rfc7231--1"
+            },
+            {
+              "locator": "§9.2.2,9.3.3–4",
+              "modality": "descriptive",
+              "source": "rfc9110--1"
+            }
+          ],
+          "expect": "The distinction between idempotent PUT and generally non-idempotent POST predates the current semantics edition.",
+          "when": [
+            "Method comparison"
+          ]
+        }
+      },
+      "challenges": [
+        "A1",
+        "A13",
+        "A14"
+      ],
+      "limits": "Named context only. See PI-001 and adapter contract."
+    },
+    "M3-P1": {
+      "subject": "ec6f4d10213749c6b6afc78e6a3cf170",
+      "area": "identity",
+      "claims": {
+        "m3-1": {
+          "revision": 1,
+          "disposition": "decision-m3-1--1.json",
+          "clauses": [
+            {
+              "locator": "§3.1.2.2",
+              "modality": "descriptive",
+              "source": "m3doc--1"
+            }
+          ],
+          "expect": "MQTT 3.1.1",
+          "when": [
+            "Selected wire context"
+          ]
+        }
+      },
+      "challenges": [
+        "A1",
+        "A13",
+        "A15"
+      ],
+      "limits": "Named context only. See PI-001 and adapter contract."
+    },
+    "M3-P2": {
+      "subject": "ec6f4d10213749c6b6afc78e6a3cf170",
+      "area": "roles",
+      "claims": {
+        "m3-2": {
+          "revision": 1,
+          "disposition": "decision-m3-2--1.json",
+          "clauses": [
+            {
+              "locator": "§3.1 MQTT-3.1.0-1",
+              "modality": "conditional",
+              "source": "m3doc--1"
+            }
+          ],
+          "expect": "First client packet must be CONNECT.",
+          "when": [
+            "New network connection"
+          ]
+        }
+      },
+      "challenges": [
+        "A3",
+        "A5",
+        "A7"
+      ],
+      "limits": "Named context only. See PI-001 and adapter contract."
+    },
+    "M3-P3": {
+      "subject": "ec6f4d10213749c6b6afc78e6a3cf170",
+      "area": "negotiation",
+      "claims": {
+        "m3-12": {
+          "revision": 1,
+          "disposition": "decision-m3-12--1.json",
+          "clauses": [
+            {
+              "locator": "§3.2.2.1",
+              "modality": "conditional",
+              "source": "m3doc--1"
+            }
+          ],
+          "expect": "Set Session Present to zero.",
+          "when": [
+            "Successful clean start of new session requested"
+          ]
+        },
+        "m3-3": {
+          "revision": 1,
+          "disposition": "decision-m3-3--1.json",
+          "clauses": [
+            {
+              "locator": "§3.2 MQTT-3.2.0-1",
+              "modality": "conditional",
+              "source": "m3doc--1"
+            }
+          ],
+          "expect": "First server packet must be CONNACK.",
+          "when": [
+            "No enhanced authentication, successful connection"
+          ]
+        }
+      },
+      "challenges": [
+        "A2",
+        "A3",
+        "A4",
+        "A5"
+      ],
+      "limits": "Named context only. See PI-001 and adapter contract."
+    },
+    "M3-P4": {
+      "subject": "ec6f4d10213749c6b6afc78e6a3cf170",
+      "area": "transition",
+      "claims": {
+        "m3-13": {
+          "revision": 1,
+          "disposition": "decision-m3-13--1.json",
+          "clauses": [
+            {
+              "locator": "§3.14",
+              "modality": "conditional",
+              "source": "m3doc--1"
+            }
+          ],
+          "expect": "Stop sending packets on that connection.",
+          "when": [
+            "Sending DISCONNECT"
+          ]
+        },
+        "m3-4": {
+          "revision": 1,
+          "disposition": "decision-m3-4--1.json",
+          "clauses": [
+            {
+              "locator": "§4.3.1",
+              "modality": "conditional",
+              "source": "m3doc--1"
+            }
+          ],
+          "expect": "PUBLISH with DUP clear without acknowledgement.",
+          "when": [
+            "New successful QoS 0 path"
+          ]
+        },
+        "m3-5": {
+          "revision": 1,
+          "disposition": "decision-m3-5--1.json",
+          "clauses": [
+            {
+              "locator": "§4.3.2",
+              "modality": "conditional",
+              "source": "m3doc--1"
+            }
+          ],
+          "expect": "PUBLISH with DUP clear then matching PUBACK.",
+          "when": [
+            "New successful QoS 1 path"
+          ]
+        },
+        "m3-6": {
+          "revision": 1,
+          "disposition": "decision-m3-6--1.json",
+          "clauses": [
+            {
+              "locator": "§4.3.3",
+              "modality": "conditional",
+              "source": "m3doc--1"
+            }
+          ],
+          "expect": "PUBLISH with DUP clear, matching PUBREC, PUBREL then PUBCOMP.",
+          "when": [
+            "New successful QoS 2 path"
+          ]
+        }
+      },
+      "challenges": [
+        "A6",
+        "A7",
+        "A8",
+        "A12",
+        "A16"
+      ],
+      "limits": "Named context only. See PI-001 and adapter contract."
+    },
+    "M3-P5": {
+      "subject": "ec6f4d10213749c6b6afc78e6a3cf170",
+      "area": "envelope",
+      "claims": {
+        "m3-11": {
+          "revision": 1,
+          "disposition": "decision-m3-11--1.json",
+          "clauses": [
+            {
+              "locator": "§5.1",
+              "modality": "conditional",
+              "source": "rfc7111--1"
+            }
+          ],
+          "expect": "Header parameter distinguishes present and absent. Omission leaves the choice to the implementation.",
+          "when": [
+            "Payload declared text/csv"
+          ]
+        },
+        "m3-7": {
+          "revision": 1,
+          "disposition": "decision-m3-7--1.json",
+          "clauses": [
+            {
+              "locator": "§2.3.1,3.3.1.1,3.3.2",
+              "modality": "conditional",
+              "source": "m3doc--1"
+            }
+          ],
+          "expect": "Use an unused nonzero 16-bit identifier for new QoS 1 or 2 messages. Omit at QoS 0. Set DUP for PUBLISH redelivery.",
+          "when": [
+            "PUBLISH"
+          ]
+        }
+      },
+      "challenges": [
+        "A8",
+        "A9"
+      ],
+      "limits": "Named context only. See PI-001 and adapter contract."
+    },
+    "M3-P6": {
+      "subject": "ec6f4d10213749c6b6afc78e6a3cf170",
+      "area": "authentication",
+      "claims": {
+        "m3-8": {
+          "revision": 1,
+          "disposition": "decision-m3-8--1.json",
+          "clauses": [
+            {
+              "locator": "§3.1.2 MQTT-3.1.2-22",
+              "modality": "conditional",
+              "source": "m3doc--1"
+            }
+          ],
+          "expect": "Without User Name Flag the Password Flag must be clear.",
+          "when": [
+            "CONNECT flags"
+          ]
+        }
+      },
+      "challenges": [
+        "A10"
+      ],
+      "limits": "Named context only. See PI-001 and adapter contract."
+    },
+    "M3-P7": {
+      "subject": "ec6f4d10213749c6b6afc78e6a3cf170",
+      "area": "recovery",
+      "claims": {
+        "m3-9": {
+          "revision": 1,
+          "disposition": "decision-m3-9--1.json",
+          "clauses": [
+            {
+              "locator": "§4.4 MQTT-4.4.0-1",
+              "modality": "conditional",
+              "source": "m3doc--1"
+            }
+          ],
+          "expect": "Resend unacknowledged QoS 1/2 PUBLISH and outstanding PUBREL with original identifiers.",
+          "when": [
+            "Reconnect with CleanSession=0"
+          ]
+        }
+      },
+      "challenges": [
+        "A11",
+        "A12"
+      ],
+      "limits": "Named context only. See PI-001 and adapter contract."
+    },
+    "M3-P8": {
+      "subject": "ec6f4d10213749c6b6afc78e6a3cf170",
+      "area": "lineage",
+      "claims": {
+        "m3-10": {
+          "revision": 1,
+          "disposition": "decision-m3-10--1.json",
+          "clauses": [
+            {
+              "locator": "§3.1.2.2",
+              "modality": "descriptive",
+              "source": "m3doc--1"
+            }
+          ],
+          "expect": "CONNECT identifies this edition with level 4.",
+          "when": [
+            "Wire level"
+          ]
+        }
+      },
+      "challenges": [
+        "A1",
+        "A13",
+        "A14"
+      ],
+      "limits": "Named context only. See PI-001 and adapter contract."
+    },
+    "M5-P1": {
+      "subject": "821f8c007e1b4dc6b715db12afdcbab2",
+      "area": "identity",
+      "claims": {
+        "m5-1": {
+          "revision": 1,
+          "disposition": "decision-m5-1--1.json",
+          "clauses": [
+            {
+              "locator": "§3.1.2.2",
+              "modality": "descriptive",
+              "source": "m5doc--1"
+            }
+          ],
+          "expect": "MQTT 5.0",
+          "when": [
+            "Selected wire context"
+          ]
+        }
+      },
+      "challenges": [
+        "A1",
+        "A13",
+        "A15"
+      ],
+      "limits": "Named context only. See PI-001 and adapter contract."
+    },
+    "M5-P2": {
+      "subject": "821f8c007e1b4dc6b715db12afdcbab2",
+      "area": "roles",
+      "claims": {
+        "m5-2": {
+          "revision": 1,
+          "disposition": "decision-m5-2--1.json",
+          "clauses": [
+            {
+              "locator": "§3.1 MQTT-3.1.0-1",
+              "modality": "conditional",
+              "source": "m5doc--1"
+            }
+          ],
+          "expect": "First client packet must be CONNECT.",
+          "when": [
+            "New network connection"
+          ]
+        }
+      },
+      "challenges": [
+        "A3",
+        "A5",
+        "A7"
+      ],
+      "limits": "Named context only. See PI-001 and adapter contract."
+    },
+    "M5-P3": {
+      "subject": "821f8c007e1b4dc6b715db12afdcbab2",
+      "area": "negotiation",
+      "claims": {
+        "m5-13": {
+          "revision": 1,
+          "disposition": "decision-m5-13--1.json",
+          "clauses": [
+            {
+              "locator": "§3.2.2.1",
+              "modality": "conditional",
+              "source": "m5doc--1"
+            }
+          ],
+          "expect": "Set Session Present to zero.",
+          "when": [
+            "Successful clean start of new session requested"
+          ]
+        },
+        "m5-3": {
+          "revision": 1,
+          "disposition": "decision-m5-3--1.json",
+          "clauses": [
+            {
+              "locator": "§3.2 MQTT-3.2.0-1",
+              "modality": "conditional",
+              "source": "m5doc--1"
+            }
+          ],
+          "expect": "First server packet must be CONNACK.",
+          "when": [
+            "No enhanced authentication, successful connection"
+          ]
+        },
+        "m5-4": {
+          "revision": 1,
+          "disposition": "decision-m5-4--1.json",
+          "clauses": [
+            {
+              "locator": "§3.2.2.3.4",
+              "modality": "conditional",
+              "source": "m5doc--1"
+            }
+          ],
+          "expect": "Maximum QoS defaults to 2. An advertised value of 0 or 1 limits outgoing PUBLISH QoS.",
+          "when": [
+            "Successful CONNACK"
+          ]
+        }
+      },
+      "challenges": [
+        "A2",
+        "A3",
+        "A4",
+        "A5"
+      ],
+      "limits": "Named context only. See PI-001 and adapter contract."
+    },
+    "M5-P4": {
+      "subject": "821f8c007e1b4dc6b715db12afdcbab2",
+      "area": "transition",
+      "claims": {
+        "m5-15": {
+          "revision": 1,
+          "disposition": "decision-m5-15--1.json",
+          "clauses": [
+            {
+              "locator": "§3.14",
+              "modality": "conditional",
+              "source": "m5doc--1"
+            }
+          ],
+          "expect": "Stop sending packets on that connection.",
+          "when": [
+            "Sending DISCONNECT"
+          ]
+        },
+        "m5-5": {
+          "revision": 1,
+          "disposition": "decision-m5-5--1.json",
+          "clauses": [
+            {
+              "locator": "§4.3.1",
+              "modality": "conditional",
+              "source": "m5doc--1"
+            }
+          ],
+          "expect": "PUBLISH with DUP clear without acknowledgement.",
+          "when": [
+            "New successful QoS 0 path"
+          ]
+        },
+        "m5-6": {
+          "revision": 1,
+          "disposition": "decision-m5-6--1.json",
+          "clauses": [
+            {
+              "locator": "§4.3.2",
+              "modality": "conditional",
+              "source": "m5doc--1"
+            }
+          ],
+          "expect": "PUBLISH with DUP clear then matching PUBACK.",
+          "when": [
+            "New successful QoS 1 path"
+          ]
+        },
+        "m5-7": {
+          "revision": 1,
+          "disposition": "decision-m5-7--1.json",
+          "clauses": [
+            {
+              "locator": "§4.3.3",
+              "modality": "conditional",
+              "source": "m5doc--1"
+            }
+          ],
+          "expect": "PUBLISH with DUP clear, matching PUBREC, PUBREL then PUBCOMP.",
+          "when": [
+            "New successful QoS 2 path"
+          ]
+        }
+      },
+      "challenges": [
+        "A6",
+        "A7",
+        "A8",
+        "A12",
+        "A16"
+      ],
+      "limits": "Named context only. See PI-001 and adapter contract."
+    },
+    "M5-P5": {
+      "subject": "821f8c007e1b4dc6b715db12afdcbab2",
+      "area": "envelope",
+      "claims": {
+        "m5-12": {
+          "revision": 1,
+          "disposition": "decision-m5-12--1.json",
+          "clauses": [
+            {
+              "locator": "§5.1",
+              "modality": "conditional",
+              "source": "rfc7111--1"
+            }
+          ],
+          "expect": "Header parameter distinguishes present and absent. Omission leaves the choice to the implementation.",
+          "when": [
+            "Payload declared text/csv"
+          ]
+        },
+        "m5-8": {
+          "revision": 1,
+          "disposition": "decision-m5-8--1.json",
+          "clauses": [
+            {
+              "locator": "§2.2.1,3.3.1.1,3.3.2",
+              "modality": "conditional",
+              "source": "m5doc--1"
+            }
+          ],
+          "expect": "Use an unused nonzero 16-bit identifier for new QoS 1 or 2 messages. Omit at QoS 0. Set DUP for PUBLISH redelivery.",
+          "when": [
+            "PUBLISH"
+          ]
+        }
+      },
+      "challenges": [
+        "A8",
+        "A9"
+      ],
+      "limits": "Named context only. See PI-001 and adapter contract."
+    },
+    "M5-P6": {
+      "subject": "821f8c007e1b4dc6b715db12afdcbab2",
+      "area": "authentication",
+      "claims": {
+        "m5-9": {
+          "revision": 1,
+          "disposition": "decision-m5-9--1.json",
+          "clauses": [
+            {
+              "locator": "§3.1.2 MQTT-3.1.2-18/19",
+              "modality": "conditional",
+              "source": "m5doc--1"
+            }
+          ],
+          "expect": "Password Flag determines whether payload contains a password.",
+          "when": [
+            "CONNECT flags"
+          ]
+        }
+      },
+      "challenges": [
+        "A10"
+      ],
+      "limits": "Named context only. See PI-001 and adapter contract."
+    },
+    "M5-P7": {
+      "subject": "821f8c007e1b4dc6b715db12afdcbab2",
+      "area": "recovery",
+      "claims": {
+        "m5-10": {
+          "revision": 1,
+          "disposition": "decision-m5-10--1.json",
+          "clauses": [
+            {
+              "locator": "§4.4 MQTT-4.4.0-1",
+              "modality": "conditional",
+              "source": "m5doc--1"
+            }
+          ],
+          "expect": "Resend unacknowledged QoS 1/2 PUBLISH and outstanding PUBREL with original identifiers. Resend at other times is prohibited.",
+          "when": [
+            "Reconnect with Clean Start=0 and session present"
+          ]
+        },
+        "m5-14": {
+          "revision": 1,
+          "disposition": "decision-m5-14--1.json",
+          "clauses": [
+            {
+              "locator": "§3.1.2.11.2",
+              "modality": "conditional",
+              "source": "m5doc--1"
+            }
+          ],
+          "expect": "Omitted Session Expiry Interval defaults to zero. At zero the session ends on network closure.",
+          "when": [
+            "No expiry override"
+          ]
+        }
+      },
+      "challenges": [
+        "A11",
+        "A12"
+      ],
+      "limits": "Named context only. See PI-001 and adapter contract."
+    },
+    "M5-P8": {
+      "subject": "821f8c007e1b4dc6b715db12afdcbab2",
+      "area": "lineage",
+      "claims": {
+        "m5-11": {
+          "revision": 1,
+          "disposition": "decision-m5-11--1.json",
+          "clauses": [
+            {
+              "locator": "§3.1.2.2",
+              "modality": "descriptive",
+              "source": "m5doc--1"
+            }
+          ],
+          "expect": "CONNECT identifies this edition with level 5.",
+          "when": [
+            "Wire level"
+          ]
+        }
+      },
+      "challenges": [
+        "A1",
+        "A13",
+        "A14"
+      ],
+      "limits": "Named context only. See PI-001 and adapter contract."
+    },
+    "W1-P1": {
+      "subject": "b5151876b23a4f329c595665ceb59101",
+      "area": "identity",
+      "claims": {
+        "w1-1": {
+          "revision": 1,
+          "disposition": "decision-w1-1--1.json",
+          "clauses": [
+            {
+              "locator": "§4.1",
+              "modality": "descriptive",
+              "source": "rfc6455--1"
+            }
+          ],
+          "expect": "WebSocket 13 over HTTP/1.1",
+          "when": [
+            "Selected wire context"
+          ]
+        }
+      },
+      "challenges": [
+        "A1",
+        "A13",
+        "A15"
+      ],
+      "limits": "Named context only. See PI-001 and adapter contract."
+    },
+    "W1-P2": {
+      "subject": "b5151876b23a4f329c595665ceb59101",
+      "area": "roles",
+      "claims": {
+        "w1-3": {
+          "revision": 1,
+          "disposition": "decision-w1-3--1.json",
+          "clauses": [
+            {
+              "locator": "§4.1",
+              "modality": "conditional",
+              "source": "rfc6455--1"
+            }
+          ],
+          "expect": "Wait for successful Upgrade with 101 and valid accept before data.",
+          "when": [
+            "Opening"
+          ]
+        }
+      },
+      "challenges": [
+        "A3",
+        "A5",
+        "A7"
+      ],
+      "limits": "Named context only. See PI-001 and adapter contract."
+    },
+    "W1-P3": {
+      "subject": "b5151876b23a4f329c595665ceb59101",
+      "area": "negotiation",
+      "claims": {
+        "w1-4": {
+          "revision": 1,
+          "disposition": "decision-w1-4--1.json",
+          "clauses": [
+            {
+              "locator": "§4.1 response checks 5–6",
+              "modality": "conditional",
+              "source": "rfc6455--1"
+            }
+          ],
+          "expect": "Fail the WebSocket connection.",
+          "when": [
+            "Unoffered subprotocol or extension selected"
+          ]
+        }
+      },
+      "challenges": [
+        "A2",
+        "A3",
+        "A4",
+        "A5"
+      ],
+      "limits": "Named context only. See PI-001 and adapter contract."
+    },
+    "W1-P4": {
+      "subject": "b5151876b23a4f329c595665ceb59101",
+      "area": "transition",
+      "claims": {
+        "w1-5": {
+          "revision": 1,
+          "disposition": "decision-w1-5--1.json",
+          "clauses": [
+            {
+              "locator": "§5.2,5.4",
+              "modality": "conditional",
+              "source": "rfc6455--1"
+            }
+          ],
+          "expect": "Keep fragments ordered. Use continuation frames until FIN. Control frames may intervene.",
+          "when": [
+            "Fragmented text without extensions"
+          ]
+        },
+        "w1-6": {
+          "revision": 1,
+          "disposition": "decision-w1-6--1.json",
+          "clauses": [
+            {
+              "locator": "§5.5.2–3",
+              "modality": "conditional",
+              "source": "rfc6455--1"
+            }
+          ],
+          "expect": "Respond with Pong carrying same data. With multiple pending pings a response to only the most recent is permitted.",
+          "when": [
+            "Ping before receiving Close"
+          ]
+        },
+        "w1-7": {
+          "revision": 1,
+          "disposition": "decision-w1-7--1.json",
+          "clauses": [
+            {
+              "locator": "§5.5.1,7.1",
+              "modality": "conditional",
+              "source": "rfc6455--1"
+            }
+          ],
+          "expect": "After sending Close send no further data. Respond to received Close if no Close sent yet.",
+          "when": [
+            "Closing handshake"
+          ]
+        }
+      },
+      "challenges": [
+        "A6",
+        "A7",
+        "A8",
+        "A12",
+        "A16"
+      ],
+      "limits": "Named context only. See PI-001 and adapter contract."
+    },
+    "W1-P5": {
+      "subject": "b5151876b23a4f329c595665ceb59101",
+      "area": "envelope",
+      "claims": {
+        "w1-11": {
+          "revision": 1,
+          "disposition": "decision-w1-11--1.json",
+          "clauses": [
+            {
+              "locator": "§5.1",
+              "modality": "conditional",
+              "source": "rfc7111--1"
+            }
+          ],
+          "expect": "Header parameter distinguishes present and absent. Omission leaves the choice to the implementation.",
+          "when": [
+            "Payload declared text/csv"
+          ]
+        },
+        "w1-8": {
+          "revision": 2,
+          "disposition": "renewed-w1-8--1.json",
+          "clauses": [
+            {
+              "locator": "§5.1,5.4,5.5,5.6,8.1",
+              "modality": "conditional",
+              "source": "rfc6455--1"
+            }
+          ],
+          "expect": "Mask client frames only. Control frames must be final with at most 125 payload bytes. Complete text messages must be valid UTF-8.",
+          "when": [
+            "WebSocket frames"
+          ]
+        }
+      },
+      "challenges": [
+        "A8",
+        "A9"
+      ],
+      "limits": "Named context only. See PI-001 and adapter contract."
+    },
+    "W1-P6": {
+      "subject": "b5151876b23a4f329c595665ceb59101",
+      "area": "authentication",
+      "claims": {
+        "w1-2": {
+          "revision": 1,
+          "disposition": "decision-w1-2--1.json",
+          "clauses": [
+            {
+              "locator": "§11.6.1,15.5.2",
+              "modality": "conditional",
+              "source": "rfc9110--1"
+            }
+          ],
+          "expect": "Include at least one challenge in WWW-Authenticate.",
+          "when": [
+            "401 response"
+          ]
+        }
+      },
+      "challenges": [
+        "A10"
+      ],
+      "limits": "Named context only. See PI-001 and adapter contract."
+    },
+    "W1-P7": {
+      "subject": "b5151876b23a4f329c595665ceb59101",
+      "area": "recovery",
+      "claims": {
+        "w1-9": {
+          "revision": 1,
+          "disposition": "decision-w1-9--1.json",
+          "clauses": [
+            {
+              "locator": "§7.2.3",
+              "modality": "conditional",
+              "source": "rfc6455--1"
+            }
+          ],
+          "expect": "Clients SHOULD back off, initially using a random delay.",
+          "when": [
+            "Reconnection after abnormal closure"
+          ]
+        }
+      },
+      "challenges": [
+        "A11",
+        "A12"
+      ],
+      "limits": "Named context only. See PI-001 and adapter contract."
+    },
+    "W1-P8": {
+      "subject": "b5151876b23a4f329c595665ceb59101",
+      "area": "lineage",
+      "claims": {
+        "w1-10": {
+          "revision": 1,
+          "disposition": "decision-w1-10--1.json",
+          "clauses": [
+            {
+              "locator": "§4",
+              "modality": "descriptive",
+              "source": "rfc6455--1"
+            },
+            {
+              "locator": "§5",
+              "modality": "descriptive",
+              "source": "rfc8441--1"
+            }
+          ],
+          "expect": "Extended CONNECT replaces Upgrade and omits key/accept processing.",
+          "when": [
+            "Establishment contexts"
+          ]
+        }
+      },
+      "challenges": [
+        "A1",
+        "A13",
+        "A14"
+      ],
+      "limits": "Named context only. See PI-001 and adapter contract."
+    },
+    "W2-P1": {
+      "subject": "572e5bbacbb34008a67676c5b3e84b30",
+      "area": "identity",
+      "claims": {
+        "w2-1": {
+          "revision": 1,
+          "disposition": "decision-w2-1--1.json",
+          "clauses": [
+            {
+              "locator": "§4.1",
+              "modality": "descriptive",
+              "source": "rfc6455--1"
+            },
+            {
+              "locator": "§5",
+              "modality": "descriptive",
+              "source": "rfc8441--1"
+            }
+          ],
+          "expect": "WebSocket 13 over HTTP/2",
+          "when": [
+            "Selected wire context"
+          ]
+        }
+      },
+      "challenges": [
+        "A1",
+        "A13",
+        "A15"
+      ],
+      "limits": "Named context only. See PI-001 and adapter contract."
+    },
+    "W2-P2": {
+      "subject": "572e5bbacbb34008a67676c5b3e84b30",
+      "area": "roles",
+      "claims": {
+        "w2-3": {
+          "revision": 1,
+          "disposition": "decision-w2-3--1.json",
+          "clauses": [
+            {
+              "locator": "§3–5",
+              "modality": "conditional",
+              "source": "rfc8441--1"
+            }
+          ],
+          "expect": "Wait for ENABLE_CONNECT_PROTOCOL=1. Use extended CONNECT with :protocol websocket on a new stream.",
+          "when": [
+            "Opening"
+          ]
+        }
+      },
+      "challenges": [
+        "A3",
+        "A5",
+        "A7"
+      ],
+      "limits": "Named context only. See PI-001 and adapter contract."
+    },
+    "W2-P3": {
+      "subject": "572e5bbacbb34008a67676c5b3e84b30",
+      "area": "negotiation",
+      "claims": {
+        "w2-4": {
+          "revision": 1,
+          "disposition": "decision-w2-4--1.json",
+          "clauses": [
+            {
+              "locator": "§4.1 response checks 5–6",
+              "modality": "conditional",
+              "source": "rfc6455--1"
+            }
+          ],
+          "expect": "Fail the WebSocket connection.",
+          "when": [
+            "Unoffered subprotocol or extension selected"
+          ]
+        }
+      },
+      "challenges": [
+        "A2",
+        "A3",
+        "A4",
+        "A5"
+      ],
+      "limits": "Named context only. See PI-001 and adapter contract."
+    },
+    "W2-P4": {
+      "subject": "572e5bbacbb34008a67676c5b3e84b30",
+      "area": "transition",
+      "claims": {
+        "w2-5": {
+          "revision": 1,
+          "disposition": "decision-w2-5--1.json",
+          "clauses": [
+            {
+              "locator": "§5.2,5.4",
+              "modality": "conditional",
+              "source": "rfc6455--1"
+            }
+          ],
+          "expect": "Keep fragments ordered. Use continuation frames until FIN. Control frames may intervene.",
+          "when": [
+            "Fragmented text without extensions"
+          ]
+        },
+        "w2-6": {
+          "revision": 1,
+          "disposition": "decision-w2-6--1.json",
+          "clauses": [
+            {
+              "locator": "§5.5.2–3",
+              "modality": "conditional",
+              "source": "rfc6455--1"
+            }
+          ],
+          "expect": "Respond with Pong carrying same data. With multiple pending pings a response to only the most recent is permitted.",
+          "when": [
+            "Ping before receiving Close"
+          ]
+        },
+        "w2-7": {
+          "revision": 1,
+          "disposition": "decision-w2-7--1.json",
+          "clauses": [
+            {
+              "locator": "§5.5.1,7.1",
+              "modality": "conditional",
+              "source": "rfc6455--1"
+            }
+          ],
+          "expect": "After sending Close send no further data. Respond to received Close if no Close sent yet.",
+          "when": [
+            "Closing handshake"
+          ]
+        }
+      },
+      "challenges": [
+        "A6",
+        "A7",
+        "A8",
+        "A12",
+        "A16"
+      ],
+      "limits": "Named context only. See PI-001 and adapter contract."
+    },
+    "W2-P5": {
+      "subject": "572e5bbacbb34008a67676c5b3e84b30",
+      "area": "envelope",
+      "claims": {
+        "w2-11": {
+          "revision": 1,
+          "disposition": "decision-w2-11--1.json",
+          "clauses": [
+            {
+              "locator": "§5.1",
+              "modality": "conditional",
+              "source": "rfc7111--1"
+            }
+          ],
+          "expect": "Header parameter distinguishes present and absent. Omission leaves the choice to the implementation.",
+          "when": [
+            "Payload declared text/csv"
+          ]
+        },
+        "w2-8": {
+          "revision": 2,
+          "disposition": "renewed-w2-8--1.json",
+          "clauses": [
+            {
+              "locator": "§5.1,5.4,5.5,5.6,8.1",
+              "modality": "conditional",
+              "source": "rfc6455--1"
+            }
+          ],
+          "expect": "Mask client frames only. Control frames must be final with at most 125 payload bytes. Complete text messages must be valid UTF-8.",
+          "when": [
+            "WebSocket frames"
+          ]
+        }
+      },
+      "challenges": [
+        "A8",
+        "A9"
+      ],
+      "limits": "Named context only. See PI-001 and adapter contract."
+    },
+    "W2-P6": {
+      "subject": "572e5bbacbb34008a67676c5b3e84b30",
+      "area": "authentication",
+      "claims": {
+        "w2-2": {
+          "revision": 1,
+          "disposition": "decision-w2-2--1.json",
+          "clauses": [
+            {
+              "locator": "§11.6.1,15.5.2",
+              "modality": "conditional",
+              "source": "rfc9110--1"
+            }
+          ],
+          "expect": "Include at least one challenge in WWW-Authenticate.",
+          "when": [
+            "401 response"
+          ]
+        }
+      },
+      "challenges": [
+        "A10"
+      ],
+      "limits": "Named context only. See PI-001 and adapter contract."
+    },
+    "W2-P7": {
+      "subject": "572e5bbacbb34008a67676c5b3e84b30",
+      "area": "recovery",
+      "claims": {
+        "w2-9": {
+          "revision": 1,
+          "disposition": "decision-w2-9--1.json",
+          "clauses": [
+            {
+              "locator": "§7.2.3",
+              "modality": "conditional",
+              "source": "rfc6455--1"
+            }
+          ],
+          "expect": "Clients SHOULD back off, initially using a random delay.",
+          "when": [
+            "Reconnection after abnormal closure"
+          ]
+        }
+      },
+      "challenges": [
+        "A11",
+        "A12"
+      ],
+      "limits": "Named context only. See PI-001 and adapter contract."
+    },
+    "W2-P8": {
+      "subject": "572e5bbacbb34008a67676c5b3e84b30",
+      "area": "lineage",
+      "claims": {
+        "w2-10": {
+          "revision": 1,
+          "disposition": "decision-w2-10--1.json",
+          "clauses": [
+            {
+              "locator": "§4",
+              "modality": "descriptive",
+              "source": "rfc6455--1"
+            },
+            {
+              "locator": "§5",
+              "modality": "descriptive",
+              "source": "rfc8441--1"
+            }
+          ],
+          "expect": "Extended CONNECT replaces Upgrade and omits key/accept processing.",
+          "when": [
+            "Establishment contexts"
+          ]
+        }
+      },
+      "challenges": [
+        "A1",
+        "A13",
+        "A14"
+      ],
+      "limits": "Named context only. See PI-001 and adapter contract."
+    }
+  },
+  "operations": {
+    "find": {
+      "inputs": "query",
+      "output": "Ordered literal matches",
+      "cells": [
+        "P1"
+      ],
+      "controls": [
+        "A1",
+        "A13",
+        "A14"
+      ]
+    },
+    "inspect": {
+      "inputs": "id",
+      "output": "Single exact entity or explicit ambiguity",
+      "cells": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8"
+      ],
+      "controls": [
+        "A1",
+        "A13",
+        "A14",
+        "A15"
+      ]
+    },
+    "compare": {
+      "inputs": "left, right",
+      "output": "Field pairs, exact equality only",
+      "cells": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8"
+      ],
+      "controls": [
+        "A1",
+        "A13",
+        "A14"
+      ]
+    },
+    "related": {
+      "inputs": "id",
+      "output": "Outgoing comparison targets",
+      "cells": [
+        "P1",
+        "P8"
+      ],
+      "controls": [
+        "A1",
+        "A14",
+        "A15"
+      ]
+    },
+    "filter": {
+      "inputs": "operation",
+      "output": "Partition by inventory membership",
+      "cells": [
+        "P1"
+      ],
+      "controls": [
+        "A1",
+        "A13",
+        "A14"
+      ]
+    },
+    "negotiate": {
+      "inputs": "sender, receiver, alternatives, optional response preferences and first",
+      "output": "Admissible indices, supplied and expected components, optional caller-order choice",
+      "cells": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P8"
+      ],
+      "controls": [
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A9",
+        "A10",
+        "A16"
+      ]
+    },
+    "trace": {
+      "inputs": "profile, events",
+      "output": "Known prefix, outstanding choices, first problem, terminal state",
+      "cells": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7"
+      ],
+      "controls": [
+        "A5",
+        "A6",
+        "A7",
+        "A8",
+        "A10",
+        "A12",
+        "A16"
+      ]
+    },
+    "recover": {
+      "inputs": "profile, operation, phase, optional verified prerequisites",
+      "output": "Conditional advice only, business outcome unknown",
+      "cells": [
+        "P1",
+        "P2",
+        "P7",
+        "P8"
+      ],
+      "controls": [
+        "A11",
+        "A12",
+        "A14"
+      ]
+    },
+    "peer": {
+      "inputs": "dataset, label, installed path by host",
+      "output": "Historical exact pinned lookup, untrusted",
+      "cells": [],
+      "controls": [
+        "A9",
+        "A13",
+        "A14"
+      ]
+    },
+    "discover": {
+      "inputs": "empty inputs",
+      "output": "Capabilities and profile codes",
+      "cells": [
+        "P1"
+      ],
+      "controls": [
+        "A1",
+        "A13"
+      ]
+    }
+  }
+}

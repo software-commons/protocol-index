@@ -1,0 +1,54 @@
+{
+  "as_of": "2026-12-29",
+  "operation": "trace",
+  "inputs": {
+    "profile": "W1",
+    "events": [
+      {
+        "event": "C.upgrade",
+        "connection": "X",
+        "offers": [
+          "invoice"
+        ]
+      },
+      {
+        "event": "S.101.select",
+        "connection": "X",
+        "selected": "invoice",
+        "extension": false,
+        "accept": true
+      },
+      {
+        "event": "C.textFinal",
+        "connection": "X",
+        "masked": true,
+        "utf8": true
+      },
+      {
+        "event": "S.outcome",
+        "connection": "X",
+        "masked": false,
+        "utf8": true,
+        "outcome": "received"
+      },
+      {
+        "event": "C.close",
+        "connection": "X",
+        "masked": true,
+        "data": "",
+        "fin": true
+      },
+      {
+        "event": "S.close",
+        "connection": "X",
+        "masked": false,
+        "data": "",
+        "fin": true
+      },
+      {
+        "event": "tcpEnd",
+        "connection": "X"
+      }
+    ]
+  }
+}
