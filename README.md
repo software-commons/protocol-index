@@ -10,7 +10,7 @@ Internal v1 [candidate for conditional use of pinned editions](research/PI-003.m
 For later dates, read temporal in the adapter response. It gives
 the actual observation time, dependencies, deadlines and uncertainty.
 The selected evidence passed structural and recorded-review checks.
-No current trust approval, license grant or public release is implied.
+These checks imply no current trust approval or public release.
 
 The [normalized export](knowledge/domain.json) contains profile tables,
 conditions, source and clause mappings. The [common package](knowledge/knowledge.json)
@@ -61,7 +61,11 @@ No GitHub approval count is required. Check names cannot authenticate
 workflow changes. Maintainers must inspect controls, evidence selection
 and release paths before merge. Independent scientific review and the
 additional knowledge check remain mandatory for candidate qualification.
-Licensing, third-party redistribution and publication are pending.
+Third-party redistribution and publication remain pending.
 
 Run `python -B -m unittest discover -s tests -v` from the root. Use the
 pinned policy validator separately against the committed tree.
+
+## License and attribution
+
+For authorized original contributions, [Apache-2.0](LICENSE) covers code and tests. [CC BY 4.0](LICENSE-DATA) covers data and documentation. Credit Software Commons Protocol Index contributors and retain individual credits. See [NOTICE](NOTICE) for attribution, exclusions and upstream terms. Existing grants and specific notices remain in effect.
