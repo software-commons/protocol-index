@@ -108,3 +108,30 @@ class Calendar(unittest.TestCase):
                     answer = self.query("2027-01-29", "peer", args, [owner + "/" + key])
                     self.assertEqual(answer["value"]["reason"], "withdrawn")
                 self.assertEqual(self.query("2027-01-29", "peer", args)["value"]["reason"], "not installed")
+
+    def test_caller_mutation_cannot_change_later_scope(self):
+        def ask(operation, when):
+            path = dict(profile="H2", operation=operation, authentication="none",
+                        payload="application/json")
+            return self.query(when, "negotiate", dict(sender=dict(role="client", offers=[path]),
+                              receiver=dict(role="server", offers=[path]), alternatives=[path]))
+
+        first = ask("PUT", "2026-12-29")
+        components = first["value"]["alternatives"][0]["components"]
+        next(c for c in components if c["rule"] == "operation scope")["required"].append("DELETE")
+        first["temporal"]["selection"]["evaluated_at"] = "2099-01-01T00:00:00Z"
+        second = ask("DELETE", "2027-01-29")
+        self.assertFalse(second["value"]["admissible"])
+        self.assertNotEqual(first["temporal"]["selection"], second["temporal"]["selection"])
+
+    def test_all_citations_limit_reuse(self):
+        for name, entry in self.data["ledger"].items():
+            owner = entry["claim"]["scope"]["profile"]
+            for citation in entry["citations"]:
+                source = self.data["sources"][citation["source"]]
+                with patch.dict(source["revalidation"], due="2027-01-29T00:00:00Z"):
+                    prior = self.query("2027-01-28", "inspect", dict(id=owner))
+                    self.assertEqual(prior["temporal"]["premises"][name]["revalidate_by"], "2027-01-29")
+                    later = self.query("2027-01-29", "inspect", dict(id=owner))
+                    self.assertNotIn(name, later["evidence"])
+                    self.assertNotIn(citation["source"], later["sources"])

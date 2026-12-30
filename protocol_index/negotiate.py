@@ -116,7 +116,7 @@ def negotiate(data, profiles, evidence):
             row = None
         if row:
             proof.add(code.lower() + "-1")
-            note("operation scope", operation, row["operations"],
+            note("operation scope", operation, list(row["operations"]),
                  "satisfied" if operation in row["operations"] else "unavailable")
             if choice.get("ack"):
                 known = operation in row["operations"]
