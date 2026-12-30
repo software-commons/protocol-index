@@ -238,7 +238,10 @@
         "reviewed",
         "transitions",
         "exclusions",
-        "limitations"
+        "limitations",
+        "snapshot",
+        "temporal_policy",
+        "selection"
       ],
       "properties": {
         "cells": {
@@ -301,6 +304,85 @@
           },
           "minItems": 1,
           "uniqueItems": true
+        },
+        "temporal_policy": {
+          "type": "object",
+          "required": [
+            "id",
+            "sources",
+            "claim_ends",
+            "profile_ends"
+          ],
+          "properties": {
+            "id": {
+              "const": "pinned-edition/1"
+            },
+            "sources": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": {
+                "type": "object",
+                "required": [
+                  "start",
+                  "end_exclusive"
+                ],
+                "properties": {
+                  "start": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "end_exclusive": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "date"
+                  }
+                }
+              }
+            },
+            "claim_ends": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string",
+                "format": "date"
+              }
+            },
+            "profile_ends": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string",
+                "format": "date"
+              }
+            }
+          }
+        },
+        "selection": {
+          "type": "object",
+          "required": [
+            "research_cutoff",
+            "evaluated_at",
+            "report_sha256",
+            "outcome",
+            "release"
+          ],
+          "properties": {
+            "outcome": {
+              "const": "structure-and-recorded-review-qualified"
+            },
+            "report_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        },
+        "snapshot": {
+          "type": "object",
+          "required": [
+            "at",
+            "sources",
+            "receipts_sha256"
+          ]
         }
       }
     },

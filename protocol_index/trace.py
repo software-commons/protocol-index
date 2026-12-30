@@ -282,26 +282,31 @@ def evaluate(row, events, proof):
     recognized = {ev for _, ev in table}
     states, accepted, connections = {}, {}, {}
     enabled, uncertain = set(), set()
+    # An incomplete connection setting can explain a later opening, but
+    # cannot certify it. None denotes an observation without a connection.
+    pending_enable = set()
     # Partial routing tuples may alias only compatible later scopes.
     ambiguous = set()
     log, issues = [], []
     result = dict(steps=log, scopes=[], issues=issues, status="incomplete", business="unknown")
     for i, raw in enumerate(sequence(events, 1024)):
+        e = Event(row, proof, i, raw)
         try:
             fields(raw, KEYS)
         except ValueError as exc:
-            issues.append(dict(index=i, status="invalid", reason=str(exc), evidence=[]))
-            continue
-        e = Event(row, proof, i, raw)
+            e.issue("invalid", str(exc))
+            if type(raw) is not dict:
+                issues.extend(e.issues)
+                continue
         name = e.read("event") or ""
         if name.startswith(("S.", "C.")) and "actor" in raw:
             role = row["roles"][int(name.startswith("S."))]
             e.expect(e.read("actor"), role, "wrong event actor")
         conn, key = scope(e, name, connections)
         enable = code == "W2" and name == "S.enable"
-        if not name or not conn or None in key or name not in recognized:
+        if not enable and (not name or not conn or None in key or name not in recognized):
             pattern = key
-            if code == "W2" and (enable or not name):
+            if code == "W2" and not name:
                 pattern = (conn, None)
             ambiguous.add(pattern)
         unlocated = any(len(p) == len(key) and all(x is None or x == y for x, y in zip(p, key))
@@ -315,6 +320,10 @@ def evaluate(row, events, proof):
                       4 if code == "H2" else 3)
             connections[conn] = max(stream, connections.get(conn, 0))
         initial = "enabled" if conn in enabled else "idle"
+        if (code == "W2" and not enable and key not in states and conn not in enabled
+                and (conn in pending_enable or None in pending_enable)):
+            initial = "enabled"
+            uncertain.add(key)
         state = deepcopy(states.get(key, dict(state=initial, connection=conn, acknowledged=None)))
         before = state["state"]
         after = table.get((before, name))
@@ -341,19 +350,24 @@ def evaluate(row, events, proof):
             if code.startswith("W") and name.endswith(".close") and state.get("pings"):
                 state["unanswered_at_close"] = sorted(state["pings"])
         issues.extend(e.issues)
+        if enable:
+            if e.issues:
+                pending_enable.add(conn)
+            else:
+                enabled.add(conn)
+                pending_enable.discard(conn)
+                log.append(dict(index=i, scope=key, event=name, before=before,
+                                after=after, evidence=sorted(e.refs)))
+            continue
         if not conn or None in key:
             continue
         if e.issues or after is None:
             uncertain.add(key)
         if after and not unlocated:
             state["state"] = after
-            if enable:
-                enabled.add(conn)
-            else:
-                states[key] = state
+            states[key] = state
             if key not in uncertain:
-                if not enable:
-                    accepted[key] = state
+                accepted[key] = state
                 log.append(dict(index=i, scope=key, event=name, before=before,
                                 after=after, evidence=sorted(e.refs)))
     for key, state in accepted.items():

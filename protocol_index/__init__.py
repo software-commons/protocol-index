@@ -11,7 +11,7 @@ from .peer import lookup
 from .trace import evaluate
 from .recovery import assess
 
-ADAPTER = "1.1.0"
+ADAPTER = "1.2.1"
 LIMIT = 1048576
 
 
@@ -24,7 +24,7 @@ class Index:
               and self.data["adapter"] == ADAPTER, "incompatible interpreter")
         self.profiles = self.data["profiles"]
         self.peer_keys = {name + "/" + key for name, peer in self.data["peers"].items()
-                          for row in peer["records"].values() for key in [row["id"], *row["claims"]]}
+                          for row in peer["records"].values() for key in [row["id"], *row["claims"], *row["sources"]]}
 
     def query(self, request):
         raw = encode(request)
@@ -44,7 +44,7 @@ class Index:
         result = dict(adapter=ADAPTER, identity=self.reader.identity, as_of=date.isoformat(),
                       input_sha256=digest(raw), qualification="unqualified", operation=op,
                       withheld=withheld, reasons=proof.reasons,
-                      snapshot_at=proof.snapshot["at"] if proof.current and op != "peer" else None,
+                      snapshot_at=proof.snapshot["at"] if op != "peer" else None,
                       authorization="unknown", product_support="unknown")
         if op == "discover":
             fields(args, ())
@@ -54,6 +54,8 @@ class Index:
             fields(args, ("dataset", "label"))
             value = lookup(self.data["peers"], self.peers, token(args.get("dataset")),
                            args.get("label"), date, blocked)
+            result["temporal"] = value.pop("temporal")
+            result["snapshot_at"] = result["temporal"]["observed_at"]
         elif op == "negotiate":
             value = negotiate(args, self.profiles, proof)
         elif op in ("trace", "recover"):
@@ -77,16 +79,19 @@ class Index:
                 output = self.reader.run(op, **args)
             except DataError as exc:
                 if str(exc).startswith(("unknown identifier:", "ambiguous identifier:")):
-                    return dict(result, value=None, status=str(exc).split()[0], reason=str(exc))
+                    return dict(result, value=None, temporal=proof.describe(),
+                                status=str(exc).split()[0], reason=str(exc))
                 raise
             value = common(self.reader, op, args, deepcopy(output["value"]), proof)
             result["engine_status"] = output["status"]
             if op == "filter" and withheld:
                 value["unavailable"] = sorted(self.profiles[k]["id"] for k in withheld)
+        if op != "peer":
+            result["temporal"] = proof.describe()
         evidence = {k: self.data["ledger"][k] for k in sorted(used)}
         sources = sorted({c["source"] for v in evidence.values() for c in v["citations"]})
         return dict(result, value=value, evidence=deepcopy(evidence),
                     sources={k: deepcopy(self.data["sources"][k]) for k in sources},
-                    status="unavailable" if value is None or (not value and withheld) or
+                    status="unavailable" if value is None or (withheld and not used) or (not value and withheld) or
                     (isinstance(value, dict) and value.get("status") == "unavailable") else
                     "partial" if withheld else "evaluated")

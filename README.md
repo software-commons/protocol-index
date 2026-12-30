@@ -4,9 +4,11 @@ Protocol Index is intended to specify how endpoints communicate and coordinate b
 
 ## Development status
 
-Internal v1 [corrective candidate](research/PI-002.md) for a bounded invoice exchange. Start with the
+Internal v1 [candidate for conditional use of pinned editions](research/PI-003.md) for a bounded invoice exchange. Start with the
 [offline guide](docs/offline.md), [research scope](research/PI-001.md),
 [coverage register](research/acceptance.json) and [review briefs](research/operations.md).
+For later dates, read temporal in the adapter response. It gives
+the actual observation time, dependencies, deadlines and uncertainty.
 The selected evidence passed structural and recorded-review checks.
 No current trust approval, license grant or public release is implied.
 

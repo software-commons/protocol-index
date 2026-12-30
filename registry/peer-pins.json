@@ -24,7 +24,12 @@
           }
         },
         "canonical_row_sha256": "ab20a1b370e735715793e018a0a3ab4415b2b60a3a4f17c194062b9b4a82095d",
-        "id": "f1fe0d582104344b483936f1b15045fb3"
+        "id": "f1fe0d582104344b483936f1b15045fb3",
+        "sources": {
+          "rfc4180--1": {
+            "due": "2027-06-29T00:00:00Z"
+          }
+        }
       },
       "CSV (header present)": {
         "claims": {
@@ -34,7 +39,12 @@
           }
         },
         "canonical_row_sha256": "c3007d26fdfd5479e91277ff6e891c1c09819a7a3eaec6980f7b432a1c1be69b",
-        "id": "f806984f95efb47209e5a499fe5b2986b"
+        "id": "f806984f95efb47209e5a499fe5b2986b",
+        "sources": {
+          "rfc4180--1": {
+            "due": "2027-06-29T00:00:00Z"
+          }
+        }
       },
       "JSON interchange (RFC 8259)": {
         "claims": {
@@ -44,9 +54,17 @@
           }
         },
         "canonical_row_sha256": "4a90e29ba82b58af7a28c49eec7958290cf7ddc281837830d8393673338da787",
-        "id": "f33c90ca1de8549cbafa7c6551863abf3"
+        "id": "f33c90ca1de8549cbafa7c6551863abf3",
+        "sources": {
+          "rfc8259--1": {
+            "due": "2027-06-29T00:00:00Z"
+          }
+        }
       }
-    }
+    },
+    "observed_at": "2026-12-30T06:13:11.934547+00:00",
+    "snapshot_date": "2026-12-29",
+    "research_cutoff": "2026-12-29T22:42:38Z"
   },
   "specification-index": {
     "identity": {
@@ -85,7 +103,12 @@
           }
         },
         "canonical_row_sha256": "727f2e1caa16aeea4f0861875c1c9c6b7989d103084aea56943275a7ef8bf497",
-        "id": "cef3bab7e0d14bb39981abe75ed5ef0f"
+        "id": "cef3bab7e0d14bb39981abe75ed5ef0f",
+        "sources": {
+          "http7230--1": {
+            "due": "2027-03-29T00:00:00Z"
+          }
+        }
       },
       "RFC 7231": {
         "claims": {
@@ -107,7 +130,12 @@
           }
         },
         "canonical_row_sha256": "ace64ba507db65cf1abf34779d0c0591cefcad2bb1a4a3f0c07bd45f818667c9",
-        "id": "d33c2a93500747268c47568a5327ee09"
+        "id": "d33c2a93500747268c47568a5327ee09",
+        "sources": {
+          "http7231--1": {
+            "due": "2027-03-29T00:00:00Z"
+          }
+        }
       },
       "RFC 8259": {
         "claims": {
@@ -129,7 +157,12 @@
           }
         },
         "canonical_row_sha256": "430171e9d05babe159455f447034613b88dc495275652a5700e3f4a6645c8089",
-        "id": "214ca44720224ba08019af77f06ccf4d"
+        "id": "214ca44720224ba08019af77f06ccf4d",
+        "sources": {
+          "rfc8259--1": {
+            "due": "2027-03-29T00:00:00Z"
+          }
+        }
       },
       "RFC 9110": {
         "claims": {
@@ -151,7 +184,12 @@
           }
         },
         "canonical_row_sha256": "2502facb9b2a2daff3a90913bb27f5b48250d56716c4a7b03ba58a03f8d8310c",
-        "id": "f173726d1e5e4ed38e2ce986413eba61"
+        "id": "f173726d1e5e4ed38e2ce986413eba61",
+        "sources": {
+          "http9110--1": {
+            "due": "2027-03-29T00:00:00Z"
+          }
+        }
       },
       "RFC 9112": {
         "claims": {
@@ -173,8 +211,16 @@
           }
         },
         "canonical_row_sha256": "5432291f0f0fe17dd08f29b66688054803c498dd80c7582ea1ec0391834d9448",
-        "id": "1f162e2965494446acadc781906fa7ee"
+        "id": "1f162e2965494446acadc781906fa7ee",
+        "sources": {
+          "http9112--1": {
+            "due": "2027-03-29T00:00:00Z"
+          }
+        }
       }
-    }
+    },
+    "observed_at": "2026-12-30T06:13:10.020199+00:00",
+    "snapshot_date": "2026-12-29",
+    "research_cutoff": "2026-12-29T06:56:04Z"
   }
 }

@@ -1,4 +1,4 @@
-# PI-002 operation review briefs
+# PI-003 operation review briefs
 
 Each named entry in [the register](acceptance.json) is a separate
 operation brief. Apply this common context to each entry and join its
@@ -9,17 +9,39 @@ does not claim every lawful sequence is represented.
 
 | Review field | All operation editions |
 |---|---|
-| Owner and selection | software-commons/protocol-index, invoice-v1-rc3, frozen dcff5407567793dd7b8956dd34e6382fdec1f84c |
-| Versions | Dataset 1.0.1, schema 1.0.0, rules and adapter 1.1.0. Engine 1.1.1. See AGENTS.md and README.md for pins |
+| Owner and selection | software-commons/protocol-index, invoice-v1-rc4, frozen 264ca4a3547118251c7bab44dbc6878cd4bc47ec |
+| Versions | Dataset 1.0.2, schema 1.0.0, rules and adapter 1.2.1. Engine 1.1.1. See AGENTS.md and README.md for pins |
 | Scope and typed result | See the operation entry and [offline contract](../docs/offline.md). Only declared profiles, normalized events and selected clauses |
 | Context and priorities | Caller order only when explicitly requested. A known mandatory failure defeats a path. One proven complete tuple suffices. No inferred fallback |
 | Mapping | Resolve each registered claim ID through domain.json ledger and sources. Link type compare-with is an editorial navigation aid. P1 names profile inventory, P8 supplies comparison context. Protocol facts retain issuer authority |
 | Peers | registry/peer-pins.json is a lookup inventory. No bundled peer material or rights grant. Peer failure withholds the lookup. No transitive authority |
 | Controls | Register A1–A16 and tests. Four common fixtures per operation cover selected queries. Conflict fixtures include competing alternatives or mismatched attributes, without asserting an issuer dispute. The adapter additionally tests direct declaration conflicts |
-| Evidence | 83 selected revisions, six rejected predecessors. Independent scientific findings in sces/records. Machine report in sces/releases/invoice-v1-rc3. Private holdout receipts outside Git |
+| Evidence | 83 selected revisions, six rejected predecessors. Independent scientific findings in sces/records. Machine report in sces/releases/invoice-v1-rc4. Private holdout receipts outside Git |
 | Limitations | Same-model independent Codex runs. No human endorsement, universal completeness, product support, live trust or owner licensing decision |
 | Decision | Structural qualification only. Installed and technical review decisions are separate and apply only to their recorded bytes. Any defect suspends affected conclusions |
 | Reproduction | See offline guide, qualification report and checksums in delivery. Repeat affected verification on changed inputs, terms, dates, corrections, new reader or adapter |
+
+For each operation apply [the temporal brief](PI-003.md) to only the
+premises needed. Later inquiries remain conditional on the pinned
+edition and declare uncertainty. Unavailable evidence never establishes
+a negative fact. Exercise test_temporal.py and the installed replay.
+
+## Trace correction in adapter 1.2.1
+
+The W2 setting is a connection prerequisite. In adapter 1.2.0, a
+missing actor or a client claiming to send S.enable still produced
+seven verified stream steps and a completed invoice scope. Withhold
+those steps until an independently valid opening, while retaining
+locally observed failures. A missing connection must not prevent a
+confirmed setting on another connection. Reject extra fields without
+masking other violations or unknowns in the same observation.
+
+The test_setting cases in tests/test_corrective.py exercise invalid,
+missing, restored and unrelated settings. test_mixed covers simultaneous
+findings in all six profiles. The adapter correction changes no issuer
+assertion or evidence deadline. Preserve the prior adapter with its
+original data for replay. Recheck changed behavior independently before
+any approval.
 
 ## Discovery and disagreements
 
@@ -77,7 +99,7 @@ the revised product.
 | A refusal could assert session present | Add P3 early-publish and refusal clauses, reject present on refusal and leave unobserved present incomplete |
 | Removing the QoS 2 path still allowed PUBCOMP recovery | Include MQTT P3 session constraints and the matching P4 delivery path. Withdraw m5-7 to suppress completion |
 | CSV response preferences survived withdrawal when the request was JSON | Include RFC 7111 for either direction and reject malformed preference pairs |
-| Peer identity available before the edition existed | Require the single reviewed snapshot date on both joins |
+| Peer identity available before the edition existed | Require the reviewed historical lower bound and each peer’s own deadlines |
 | Swapping P1 and P2 labels passed compilation | Match predicate, exact claim, selected dependencies, reviewed disposition and checked report |
 | Placement of response preferences was unclear | Place response and accept directly inside inputs |
 

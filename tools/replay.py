@@ -71,15 +71,33 @@ print(len(cases))
             request = json.loads((root / "examples" / (code + ".json")).read_bytes())
             for date, blocked, status in [("2026-12-30", independent, "complete"),
                                           ("2026-12-30", needed, "unavailable"),
-                                          ("2026-12-31", independent, "unavailable")]:
+                                          ("2026-12-31", independent, "complete"),
+                                          ("2027-01-29", independent, "complete"),
+                                          ("2027-01-29", needed, "unavailable"),
+                                          ("2027-06-29", independent, "complete"),
+                                          ("2027-06-30", independent, "unavailable"),
+                                          ("2027-07-01", independent, "unavailable")]:
                 answer = json.loads(run(cli, encode_result(dict(request, as_of=date, withdrawn=[blocked]))))
                 verify(answer["value"]["status"] == status and blocked not in answer["evidence"], code)
+                temporal = answer["temporal"]
+                verify(answer["as_of"] == date and temporal["current_verification"] == "not-verified"
+                       and temporal["observed_at"] == "2026-12-30T07:13:38.576503+00:00", code)
+                if status == "complete" and date > "2026-12-30":
+                    verify(temporal["mode"] == "conditional-reuse" and
+                           temporal["usable_until_exclusive"] == "2027-06-30", code)
         request = json.loads((root / "examples/H2.json").read_bytes())
         request["inputs"]["events"][0].update(length=None, connection_fields=True)
         value = json.loads(run(cli, encode_result(request)))["value"]
         verify(value["status"] == "invalid" and value["first"] == 0 and
                {issue["status"] for issue in value["issues"]} == {"invalid", "incomplete"}, "mixed")
-        print(count, "common cases and 19 corrective checks passed. No trust approval.")
+        request = json.loads((root / "examples/W2.json").read_bytes())
+        request["as_of"] = "2027-01-29"
+        for actor, status in [(None, "incomplete"), ("client", "invalid")]:
+            request["inputs"]["events"][0]["actor"] = actor
+            value = json.loads(run(cli, encode_result(request)))["value"]
+            verify(value["status"] == status and not value["steps"] and not value["scopes"],
+                   "uncertain connection setting")
+        print(count, "common cases and 51 corrective and calendar checks passed. No trust approval.")
 
 
 def encode_result(answer):

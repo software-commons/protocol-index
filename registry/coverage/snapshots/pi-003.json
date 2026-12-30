@@ -1,0 +1,80 @@
+{
+  "cutoff": "2026-12-29",
+  "method": "PI-001 issuer texts plus update histories and registries",
+  "profiles": [
+    "H1",
+    "H2",
+    "M3",
+    "M5",
+    "W1",
+    "W2"
+  ],
+  "dispositions": {
+    "investigated": 6
+  },
+  "cells": 48,
+  "claims": 83,
+  "reviewed": 83,
+  "transitions": 318,
+  "exclusions": [
+    "live products",
+    "unlisted operations"
+  ],
+  "limitations": [
+    "Bounded clause selection only. No product observations or live trust."
+  ],
+  "prior_rejections": 6,
+  "documents": 9,
+  "previous": "snapshots/pi-002.json",
+  "snapshot": {
+    "at": "2026-12-30T07:13:38.576503+00:00",
+    "sources": {
+      "rfc9110--1": {
+        "sha256": "21c1cdce6ab0e5509b04d84a28000836c7a087cf786efe6f04877ebfff47232a",
+        "retrieved_at": "2026-12-30T07:13:35.526021+00:00",
+        "locator": "https://www.rfc-editor.org/rfc/rfc9110.txt"
+      },
+      "rfc9112--1": {
+        "sha256": "e4f426bac6206b67fdf9e0da826154f70588db2133a0a86b15cde4ff725d8937",
+        "retrieved_at": "2026-12-30T07:13:35.619351+00:00",
+        "locator": "https://www.rfc-editor.org/rfc/rfc9112.txt"
+      },
+      "rfc9113--1": {
+        "sha256": "a00ef91b64e111a282e77ec66980f5242e77c0bb5e33e0927e3b6757080506de",
+        "retrieved_at": "2026-12-30T07:13:35.740399+00:00",
+        "locator": "https://www.rfc-editor.org/rfc/rfc9113.txt"
+      },
+      "rfc6455--1": {
+        "sha256": "765775326aee0ecca9b04bde3fd1f52932d498e33e34e428bd61b8a24da0fa3b",
+        "retrieved_at": "2026-12-30T07:13:35.887166+00:00",
+        "locator": "https://www.rfc-editor.org/rfc/rfc6455.txt"
+      },
+      "rfc8441--1": {
+        "sha256": "209ea84eae8866098587726a9a78e3d513539afe71fd4fd7cbcffe133a83d535",
+        "retrieved_at": "2026-12-30T07:13:35.967861+00:00",
+        "locator": "https://www.rfc-editor.org/rfc/rfc8441.txt"
+      },
+      "rfc7111--1": {
+        "sha256": "a9bdc00196c12ef399dfd94e0dd7cb5a17c7fe195e85ad5139b3372b92b62ba3",
+        "retrieved_at": "2026-12-30T07:13:36.054396+00:00",
+        "locator": "https://www.rfc-editor.org/rfc/rfc7111.txt"
+      },
+      "rfc7231--1": {
+        "sha256": "a83d026937f6f7929a0e53f8a9bfec4104285f0f89d6dbabd3927c4208a715b2",
+        "retrieved_at": "2026-12-30T07:13:36.154966+00:00",
+        "locator": "https://www.rfc-editor.org/rfc/rfc7231.txt"
+      },
+      "m3doc--1": {
+        "sha256": "921ea72dd312ce688d32b37c6644e3d3bab8e7b821acdb29c15581a037f9ea9e",
+        "retrieved_at": "2026-12-30T07:13:36.310730+00:00",
+        "locator": "https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/errata01/os/mqtt-v3.1.1-errata01-os-complete.doc"
+      },
+      "m5doc--1": {
+        "sha256": "a567582f279f53b300956282b760db95f66e5096d3ca8412321cf1e8403ac58b",
+        "retrieved_at": "2026-12-30T07:13:36.421148+00:00",
+        "locator": "https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.docx"
+      }
+    },
+    "receipts_sha256": "ad518529dc70887b4abdf92fe4a1793e12385afd6c2dd2c161025fcbbe92491f"
+  }
+}

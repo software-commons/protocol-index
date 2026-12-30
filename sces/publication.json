@@ -1,12 +1,12 @@
 {
-  "release": "invoice-v1-rc3",
+  "release": "invoice-v1-rc4",
   "dataset": "protocol-index",
-  "dataset_version": "1.0.1",
+  "dataset_version": "1.0.2",
   "schema_version": "1.0.0",
-  "source_commit": "dcff5407567793dd7b8956dd34e6382fdec1f84c",
-  "scope": "PI-001 selected clauses with PI-002 dated offline inspection. Internal candidate only.",
+  "source_commit": "264ca4a3547118251c7bab44dbc6878cd4bc47ec",
+  "scope": "PI-001 selected clauses with PI-003 conditional use of pinned editions. Internal candidate only.",
   "research_cutoff": "2026-12-29T23:59:59Z",
-  "evaluated_at": "2026-12-30T07:16:56Z",
+  "evaluated_at": "2026-12-30T15:12:07Z",
   "claims": [
     {
       "kind": "claim",
@@ -431,7 +431,7 @@
     "Unlisted operations, live endpoints, product behavior, rankings and authorization"
   ],
   "previous_report": {
-    "path": "sces/releases/invoice-v1-rc2/qualification.json",
-    "sha256": "89b5ca9eedd6da012f98cfc889d40d1a876b0a30a1b77df41017900fc60725e7"
+    "path": "sces/releases/invoice-v1-rc3/qualification.json",
+    "sha256": "0ba0e110536567810a5950a708261dd602399c82622c55515da4d57de6c3b0fa"
   }
 }

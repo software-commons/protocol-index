@@ -36,6 +36,15 @@ class Corrective(unittest.TestCase):
             result = self.ask("trace", args)["value"]
             self.assertEqual((result["status"], result["first"]), ("invalid", i), code)
             self.assertIn(("incomplete", missing), [(x["status"], x["reason"]) for x in result["issues"]])
+            # Reject unrecognized metadata without losing independent findings.
+            with self.subTest(profile=code, missing=missing):
+                args["events"][i]["extra"] = True
+                value = self.ask("trace", args, date="2027-06-29")["value"]
+                local = [(v["status"], v["reason"]) for v in value["issues"] if v["index"] == i]
+                self.assertIn(("invalid", "unexpected input fields"), local)
+                self.assertIn(("incomplete", missing), local)
+                self.assertGreaterEqual(sum(status == "invalid" for status, _ in local), 2)
+                self.assertFalse(any(v["index"] >= i for v in value["steps"]))
         for code in ("W1", "W2"):
             args = sample(code)
             args["events"][-3].update(masked=None, fin=False, data="x"*126)
@@ -55,7 +64,7 @@ class Corrective(unittest.TestCase):
         for code, row in self.index.profiles.items():
             self.assertTrue(self.ask("inspect", dict(id=code), date=row["window"][0])["value"])
             for day, status in [("2026-12-29", "complete"), ("2026-12-30", "complete"),
-                                ("2026-12-31", "unavailable")]:
+                                ("2026-12-31", "complete"), ("2027-06-30", "unavailable")]:
                 self.assertEqual(self.ask("trace", sample(code), date=day)["value"]["status"], status)
         self.assertNotIn("w1-10", self.ask("inspect", dict(id="W1"), date="2018-09-30")["evidence"])
         self.assertIn("w1-10", self.ask("inspect", dict(id="W1"), date="2018-10-01")["evidence"])
@@ -158,3 +167,37 @@ class Corrective(unittest.TestCase):
             args["events"] = prefix + [other[5]]
             value = self.ask("trace", args)["value"]
             self.assertEqual((value["status"], value["first"]), ("invalid", 3))
+
+    def test_setting_requires_valid_observation(self):
+        for changes, expected in [
+            (dict(actor=None), "incomplete"), (dict(actor="client"), "invalid"),
+            (dict(stream=-1), "invalid"), (dict(connection=None), "incomplete"),
+        ]:
+            with self.subTest(changes=changes):
+                args = sample("W2")
+                args["events"][0].update(changes)
+                value = self.ask("trace", args, date="2027-01-29")["value"]
+                self.assertEqual(value["status"], expected)
+                self.assertFalse(value["steps"])
+                self.assertFalse(value["scopes"])
+                # An independent prohibition can still be decided.
+                args["events"][3]["masked"] = False
+                value = self.ask("trace", args)["value"]
+                self.assertIn((3, "invalid", "frame masking"),
+                              [(v["index"], v["status"], v["reason"]) for v in value["issues"]])
+
+    def test_setting_isolation_and_recovery(self):
+        good = sample("W2")["events"]
+        for changes in (dict(actor=None), dict(connection=None)):
+            first = [dict(good[0], **changes), *good[1:]]
+            other = [dict(v, connection="Y") for v in good]
+            restored = [good[0], *(dict(v, stream=3) for v in good[1:])]
+            mixed = self.ask("trace", dict(profile="W2", events=first+other+restored))["value"]
+            self.assertEqual(mixed["status"], "incomplete")
+            self.assertEqual([(v["scope"], v["state"]) for v in mixed["scopes"]],
+                             [(("Y", 1), "done"), (("X", 3), "done")])
+            self.assertEqual([v["index"] for v in mixed["steps"]], list(range(8, 24)))
+        # A later malformed setting cannot take away an observed prerequisite.
+        events = [good[0], dict(good[0], actor=None), *good[1:]]
+        result = self.ask("trace", dict(profile="W2", events=events))["value"]
+        self.assertEqual(result["scopes"][0]["state"], "done")
