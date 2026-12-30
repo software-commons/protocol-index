@@ -12,6 +12,7 @@ def assess(row, data, evidence):
         boolean(data[key], optional=True)
     code = row["profile"]
     result = dict(business="unknown", acknowledged=None, duplicate_effects="unknown", premises=data)
+
     def supported(*refs):
         return len(evidence.select(row, *refs)) == len(refs)
 

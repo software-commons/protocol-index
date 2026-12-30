@@ -34,7 +34,9 @@ class Event:
         refs = self.proof.select(self.row, *numbers)
         self.refs.update(refs)
         if len(refs) != len(numbers):
-            self.issue("unavailable", reason, refs)
+            missing = [f"{self.code.lower()}-{n}" for n in numbers
+                       if f"{self.code.lower()}-{n}" not in refs]
+            self.issue("unavailable", "missing evidence " + ", ".join(missing), refs)
         elif condition is False:
             self.issue("invalid", reason, refs)
 
@@ -228,7 +230,7 @@ KEYS = ("event actor connection stream session length size connection_fields te 
         "expiry present maximum dup packet success").split()
 
 
-def scope(e, name, connections, states):
+def scope(e, name, connections):
     conn = e.read("connection")
     key = (conn,)
     if e.code in ("H2", "W2") and name != "S.enable":
@@ -239,7 +241,10 @@ def scope(e, name, connections, states):
             e.require(stream % 2 == 1, "client stream must be odd", dep)
     elif e.code.startswith("M"):
         session = e.read("session")
-        key = (session,)
+        # An established connection constrains the affected session even when
+        # its mandatory observation is missing. The missing fact still blocks
+        # certification. It cannot contaminate another session.
+        key = (session or connections.get(conn),)
         if conn and session:
             e.require(connections.setdefault(conn, session) == session, "connection/session mismatch")
     return conn, key
@@ -292,7 +297,7 @@ def evaluate(row, events, proof):
         if name.startswith(("S.", "C.")) and "actor" in raw:
             role = row["roles"][int(name.startswith("S."))]
             e.expect(e.read("actor"), role, "wrong event actor")
-        conn, key = scope(e, name, connections, states)
+        conn, key = scope(e, name, connections)
         enable = code == "W2" and name == "S.enable"
         if not name or not conn or None in key or name not in recognized:
             pattern = key

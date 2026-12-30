@@ -145,3 +145,16 @@ class Corrective(unittest.TestCase):
         answer = self.ask("negotiate", args)["value"]["alternatives"][0]
         self.assertEqual(answer["result"], "failed")
         self.assertIn("missing", [c["result"] for c in answer["components"]])
+
+    def test_independent_sessions(self):
+        for code in ("M3", "M5"):
+            original = sample(code)["events"]
+            other = [dict(event, connection="Y", session="T") for event in original]
+            prefix = [original[0], other[0], dict(original[1], session=None)]
+            args = dict(profile=code, events=prefix + other[1:])
+            value = self.ask("trace", args)["value"]
+            self.assertEqual(value["status"], "incomplete")
+            self.assertEqual(value["scopes"][1]["state"], "done")
+            args["events"] = prefix + [other[5]]
+            value = self.ask("trace", args)["value"]
+            self.assertEqual((value["status"], value["first"]), ("invalid", 3))
