@@ -1,0 +1,102 @@
+{
+  "policy": "SCES-1.0",
+  "policy_sha256": "14da3f31f697ab828d4a4560f060dbe511861020db54bea7bc531e20ea0855ce",
+  "repository": "software-commons/protocol-index",
+  "mode": "index",
+  "predicates": {
+    "identity": {
+      "scope_dimensions": [
+        "edition",
+        "profile"
+      ],
+      "categories": [
+        "normative",
+        "descriptive"
+      ],
+      "targeted_review": true
+    },
+    "roles": {
+      "scope_dimensions": [
+        "edition",
+        "profile",
+        "role",
+        "operation"
+      ],
+      "categories": [
+        "normative"
+      ],
+      "targeted_review": true
+    },
+    "negotiation": {
+      "scope_dimensions": [
+        "edition",
+        "profile",
+        "role",
+        "operation"
+      ],
+      "categories": [
+        "normative"
+      ],
+      "targeted_review": true
+    },
+    "transition": {
+      "scope_dimensions": [
+        "edition",
+        "profile",
+        "role",
+        "operation"
+      ],
+      "categories": [
+        "normative"
+      ],
+      "targeted_review": true
+    },
+    "envelope": {
+      "scope_dimensions": [
+        "edition",
+        "profile",
+        "role",
+        "operation"
+      ],
+      "categories": [
+        "normative"
+      ],
+      "targeted_review": true
+    },
+    "authentication": {
+      "scope_dimensions": [
+        "edition",
+        "profile",
+        "role",
+        "operation"
+      ],
+      "categories": [
+        "normative"
+      ],
+      "targeted_review": true
+    },
+    "recovery": {
+      "scope_dimensions": [
+        "edition",
+        "profile",
+        "role",
+        "operation"
+      ],
+      "categories": [
+        "normative"
+      ],
+      "targeted_review": true
+    },
+    "lineage": {
+      "scope_dimensions": [
+        "edition",
+        "profile"
+      ],
+      "categories": [
+        "normative",
+        "descriptive"
+      ],
+      "targeted_review": true
+    }
+  }
+}
