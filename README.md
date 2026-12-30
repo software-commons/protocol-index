@@ -18,7 +18,7 @@ examples and six other inputs are in examples/.
 
 ## Purpose
 
-Specify how endpoints communicate and coordinate behavior. This domain merits independent stewardship because its identities, evidence, revisions, and maintenance cadence differ from those of its neighbors. A completed index should let a reader identify the relevant subject, distinguish its variants and conditions, trace its evidence, and understand where the answer is unknown. Software Commons can reuse that reference across domains; engineers can use it to make decisions without conflating different meanings or contexts.
+Specify how endpoints communicate and coordinate behavior. This domain merits independent stewardship because its identities, evidence, revisions, and maintenance cadence differ from those of its neighbors. A completed index should let a reader identify the relevant subject, distinguish its variants and conditions, trace its evidence, and understand where the answer is unknown.
 
 ## Information coverage
 
@@ -31,49 +31,18 @@ These are illustrative modeling examples, not qualified research findings:
 - Two protocol versions can require incompatible handshakes even when they share a name.
 - Support for a base protocol does not establish support for an optional operation or authentication mode.
 
-## Scope and ownership boundaries
+## Scope limits
 
-Describe allowed exchange behavior. Integration owns what a particular pair of endpoints actually supports. References to entities governed elsewhere should identify the owner and immutable release or revision; they do not transfer authority. Distinguish an external source citation from a cross-index data dependency.
+Describe permitted exchanges independently of support by particular endpoints.
 
-## Dependencies
-
-Required inputs apply to the named cross-index output at the proposed scope, not to all independent research. Conditional inputs become necessary for the specific assertion or question that activates them. An external source can be consulted without requiring a Commons release.
-
-### Required upstream data
-
-None.
-
-### Conditional upstream data
-
-- [specification-index](https://github.com/software-commons/specification-index) — protocol specifications.
-- [format-index](https://github.com/software-commons/format-index) — payload encodings.
-
-### Independent external evidence
-
-Published protocol standards, amendments and normative interface profiles.
-
-### Direct downstream consumers
-
-- [integration-index](https://github.com/software-commons/integration-index) — protocol and authentication.
-- [software-atlas](https://github.com/software-commons/software-atlas) — protocol requirements.
+[Software Commons knowledge architecture](https://github.com/software-commons/.github/blob/main/docs/KNOWLEDGE_ARCHITECTURE.md)
 
 ## Evidence and methodology
 
 Future work should identify authoritative primary sources for each kind of claim, inspect exact editions and relevant passages, and record provenance, scope, conditions and reuse restrictions. Claims need stable identities and revisions, explicit evidence and independent verification; preserve conflicting evidence and distinguish unknown, untested and inapplicable from negative results. Explain discovery methods, coverage, exclusions and remaining gaps without implying completeness. Publish reproducible versioned outputs with immutable references and qualification evidence only when applicable gates have been satisfied.
 
-The [index policy](https://github.com/software-commons/.github/blob/main/docs/INDEX_POLICY.md), [index repository standard](https://github.com/software-commons/.github/blob/main/docs/standards/INDEX_REPOSITORY_STANDARD.md), and [evidence standard](https://github.com/software-commons/.github/blob/main/docs/standards/EVIDENCE_STANDARD.md) govern this work. See the committed adoption, workflow pins and qualification report.
+The [index policy](https://github.com/software-commons/.github/blob/main/docs/INDEX_POLICY.md), [index repository standard](https://github.com/software-commons/.github/blob/main/docs/standards/INDEX_REPOSITORY_STANDARD.md), and [evidence standard](https://github.com/software-commons/.github/blob/main/docs/standards/EVIDENCE_STANDARD.md) govern future work. SCES adoption is required before substantive research. This charter does not claim those controls have already been implemented or passed.
 
-## Relationship to Software Atlas
-
-[Software Atlas](https://github.com/software-commons/software-atlas) is intended to use independently versioned knowledge to compare existing alternatives and evaluate opportunities for improvement. For example, two protocol versions can require incompatible handshakes even when they share a name. Atlas would combine the applicable evidence with a user's requirements and scenario, retaining uncertainty rather than treating this example as a finding.
-
-## Related repositories
-
-- [specification-index](https://github.com/software-commons/specification-index) — Identify an authoritative document independently of what it describes.
-- [format-index](https://github.com/software-commons/format-index) — Define what data can be exchanged without loss of required meaning.
-- [integration-index](https://github.com/software-commons/integration-index) — Determine whether products can run together and exchange the required information.
-- [software-atlas](https://github.com/software-commons/software-atlas) — Help managers choose an intervention and developers judge the incremental value of a proposed project.
-- [Software Commons governance](https://github.com/software-commons/.github) — shared mission, policies and standards.
 
 ## Development controls
 
