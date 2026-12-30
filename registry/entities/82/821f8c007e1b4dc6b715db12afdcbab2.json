@@ -78,6 +78,16 @@
       "cell": "P4",
       "claim": "m5-15",
       "revision": 1
+    },
+    {
+      "cell": "P3",
+      "claim": "m5-early",
+      "revision": 1
+    },
+    {
+      "cell": "P3",
+      "claim": "m5-refusal",
+      "revision": 1
     }
   ],
   "id": "821f8c007e1b4dc6b715db12afdcbab2",

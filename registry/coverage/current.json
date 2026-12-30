@@ -13,8 +13,8 @@
     "investigated": 6
   },
   "cells": 48,
-  "claims": 79,
-  "reviewed": 79,
+  "claims": 83,
+  "reviewed": 83,
   "transitions": 318,
   "exclusions": [
     "live products",
@@ -25,5 +25,5 @@
   ],
   "prior_rejections": 6,
   "documents": 9,
-  "previous": "snapshots/pi-001.json"
+  "previous": "snapshots/pi-001-reviewed.json"
 }
