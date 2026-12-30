@@ -1,1 +1,311 @@
-{"aliases":["HTTP","H1"],"bindings":[{"cell":"P1","claim":"h1-1","revision":1},{"cell":"P3","claim":"h1-2","revision":1},{"cell":"P4","claim":"h1-3","revision":1},{"cell":"P2","claim":"h1-4","revision":1},{"cell":"P5","claim":"h1-5","revision":1},{"cell":"P6","claim":"h1-6","revision":1},{"cell":"P7","claim":"h1-7","revision":1},{"cell":"P7","claim":"h1-8","revision":1},{"cell":"P8","claim":"h1-9","revision":1},{"cell":"P5","claim":"h1-10","revision":1},{"cell":"P4","claim":"h1-11","revision":1},{"cell":"P5","claim":"h1-12","revision":1},{"cell":"P7","claim":"h1-13","revision":1}],"id":"d8109eb61f8845c9b1142559fb3aad47","label":"HTTP/1.1","operations":["PUT","POST"],"profile":"H1","relations":[],"roles":["client","server"]}
+{
+  "aliases": [
+    "HTTP",
+    "H1"
+  ],
+  "bindings": [
+    {
+      "cell": "P1",
+      "claim": "h1-1",
+      "revision": 1
+    },
+    {
+      "cell": "P3",
+      "claim": "h1-2",
+      "revision": 2
+    },
+    {
+      "cell": "P4",
+      "claim": "h1-3",
+      "revision": 1
+    },
+    {
+      "cell": "P2",
+      "claim": "h1-4",
+      "revision": 1
+    },
+    {
+      "cell": "P5",
+      "claim": "h1-5",
+      "revision": 1
+    },
+    {
+      "cell": "P6",
+      "claim": "h1-6",
+      "revision": 1
+    },
+    {
+      "cell": "P7",
+      "claim": "h1-7",
+      "revision": 1
+    },
+    {
+      "cell": "P7",
+      "claim": "h1-8",
+      "revision": 1
+    },
+    {
+      "cell": "P8",
+      "claim": "h1-9",
+      "revision": 1
+    },
+    {
+      "cell": "P5",
+      "claim": "h1-10",
+      "revision": 1
+    },
+    {
+      "cell": "P4",
+      "claim": "h1-11",
+      "revision": 1
+    },
+    {
+      "cell": "P5",
+      "claim": "h1-12",
+      "revision": 1
+    },
+    {
+      "cell": "P7",
+      "claim": "h1-13",
+      "revision": 1
+    }
+  ],
+  "id": "d8109eb61f8845c9b1142559fb3aad47",
+  "label": "HTTP/1.1",
+  "operations": [
+    "PUT",
+    "POST"
+  ],
+  "profile": "H1",
+  "relations": [],
+  "roles": [
+    "client",
+    "server"
+  ],
+  "transitions": [
+    [
+      "await",
+      "S.200.begin",
+      "response"
+    ],
+    [
+      "await",
+      "S.200.end",
+      "done"
+    ],
+    [
+      "await",
+      "S.201.begin",
+      "response"
+    ],
+    [
+      "await",
+      "S.201.end",
+      "done"
+    ],
+    [
+      "await",
+      "S.204.end",
+      "done"
+    ],
+    [
+      "await",
+      "S.400.begin",
+      "response"
+    ],
+    [
+      "await",
+      "S.400.end",
+      "done"
+    ],
+    [
+      "await",
+      "S.401.begin",
+      "response"
+    ],
+    [
+      "await",
+      "S.401.end",
+      "done"
+    ],
+    [
+      "await",
+      "S.500.begin",
+      "response"
+    ],
+    [
+      "await",
+      "S.500.end",
+      "done"
+    ],
+    [
+      "await",
+      "loss",
+      "lost"
+    ],
+    [
+      "body",
+      "C.chunk",
+      "body"
+    ],
+    [
+      "body",
+      "C.last",
+      "await"
+    ],
+    [
+      "body",
+      "S.100",
+      "continue"
+    ],
+    [
+      "body",
+      "S.400.begin",
+      "earlyResp"
+    ],
+    [
+      "body",
+      "S.400.end",
+      "early"
+    ],
+    [
+      "body",
+      "S.401.begin",
+      "earlyResp"
+    ],
+    [
+      "body",
+      "S.401.end",
+      "early"
+    ],
+    [
+      "body",
+      "S.500.begin",
+      "earlyResp"
+    ],
+    [
+      "body",
+      "S.500.end",
+      "early"
+    ],
+    [
+      "body",
+      "loss",
+      "lost"
+    ],
+    [
+      "continue",
+      "C.chunk",
+      "continue"
+    ],
+    [
+      "continue",
+      "C.last",
+      "await"
+    ],
+    [
+      "continue",
+      "S.400.begin",
+      "earlyResp"
+    ],
+    [
+      "continue",
+      "S.400.end",
+      "early"
+    ],
+    [
+      "continue",
+      "S.401.begin",
+      "earlyResp"
+    ],
+    [
+      "continue",
+      "S.401.end",
+      "early"
+    ],
+    [
+      "continue",
+      "S.500.begin",
+      "earlyResp"
+    ],
+    [
+      "continue",
+      "S.500.end",
+      "early"
+    ],
+    [
+      "continue",
+      "loss",
+      "lost"
+    ],
+    [
+      "early",
+      "C.last",
+      "done"
+    ],
+    [
+      "early",
+      "close",
+      "done"
+    ],
+    [
+      "early",
+      "loss",
+      "lost"
+    ],
+    [
+      "earlyResp",
+      "C.last",
+      "response"
+    ],
+    [
+      "earlyResp",
+      "S.chunk",
+      "earlyResp"
+    ],
+    [
+      "earlyResp",
+      "S.last",
+      "early"
+    ],
+    [
+      "earlyResp",
+      "loss",
+      "lost"
+    ],
+    [
+      "idle",
+      "C.POST.headers",
+      "body"
+    ],
+    [
+      "idle",
+      "C.PUT.headers",
+      "body"
+    ],
+    [
+      "idle",
+      "loss",
+      "lost"
+    ],
+    [
+      "response",
+      "S.chunk",
+      "response"
+    ],
+    [
+      "response",
+      "S.last",
+      "done"
+    ],
+    [
+      "response",
+      "loss",
+      "lost"
+    ]
+  ],
+  "window": [
+    "2022-07-01",
+    "2026-12-30"
+  ]
+}

@@ -1,1 +1,330 @@
-{"aliases":["WebSocket","W2"],"bindings":[{"cell":"P1","claim":"w2-1","revision":1},{"cell":"P6","claim":"w2-2","revision":1},{"cell":"P2","claim":"w2-3","revision":1},{"cell":"P3","claim":"w2-4","revision":1},{"cell":"P4","claim":"w2-5","revision":1},{"cell":"P4","claim":"w2-6","revision":1},{"cell":"P4","claim":"w2-7","revision":1},{"cell":"P5","claim":"w2-8","revision":1},{"cell":"P7","claim":"w2-9","revision":1},{"cell":"P8","claim":"w2-10","revision":1},{"cell":"P5","claim":"w2-11","revision":1}],"id":"572e5bbacbb34008a67676c5b3e84b30","label":"WebSocket 13 over HTTP/2","operations":["invoice"],"profile":"W2","relations":[{"target":"b5151876b23a4f329c595665ceb59101","type":"compare-with"}],"roles":["client","server"]}
+{
+  "aliases": [
+    "WebSocket",
+    "W2"
+  ],
+  "bindings": [
+    {
+      "cell": "P1",
+      "claim": "w2-1",
+      "revision": 1
+    },
+    {
+      "cell": "P6",
+      "claim": "w2-2",
+      "revision": 1
+    },
+    {
+      "cell": "P2",
+      "claim": "w2-3",
+      "revision": 1
+    },
+    {
+      "cell": "P3",
+      "claim": "w2-4",
+      "revision": 1
+    },
+    {
+      "cell": "P4",
+      "claim": "w2-5",
+      "revision": 1
+    },
+    {
+      "cell": "P4",
+      "claim": "w2-6",
+      "revision": 1
+    },
+    {
+      "cell": "P4",
+      "claim": "w2-7",
+      "revision": 1
+    },
+    {
+      "cell": "P5",
+      "claim": "w2-8",
+      "revision": 2
+    },
+    {
+      "cell": "P7",
+      "claim": "w2-9",
+      "revision": 1
+    },
+    {
+      "cell": "P8",
+      "claim": "w2-10",
+      "revision": 1
+    },
+    {
+      "cell": "P5",
+      "claim": "w2-11",
+      "revision": 1
+    }
+  ],
+  "id": "572e5bbacbb34008a67676c5b3e84b30",
+  "label": "WebSocket 13 over HTTP/2",
+  "operations": [
+    "invoice"
+  ],
+  "profile": "W2",
+  "relations": [
+    {
+      "target": "b5151876b23a4f329c595665ceb59101",
+      "type": "compare-with"
+    }
+  ],
+  "roles": [
+    "client",
+    "server"
+  ],
+  "transitions": [
+    [
+      "aborted",
+      "loss",
+      "lost"
+    ],
+    [
+      "aborted",
+      "streamEnd",
+      "cancelled"
+    ],
+    [
+      "closing",
+      "loss",
+      "lost"
+    ],
+    [
+      "closing",
+      "streamEnd",
+      "done"
+    ],
+    [
+      "enabled",
+      "C.extConnect",
+      "offer"
+    ],
+    [
+      "enabled",
+      "loss",
+      "lost"
+    ],
+    [
+      "fragment",
+      "C.close",
+      "fragmentC"
+    ],
+    [
+      "fragment",
+      "C.contFinal",
+      "sent"
+    ],
+    [
+      "fragment",
+      "C.contMore",
+      "fragment"
+    ],
+    [
+      "fragment",
+      "C.ping",
+      "fragment"
+    ],
+    [
+      "fragment",
+      "C.pong",
+      "fragment"
+    ],
+    [
+      "fragment",
+      "S.close",
+      "fragmentS"
+    ],
+    [
+      "fragment",
+      "S.ping",
+      "fragment"
+    ],
+    [
+      "fragment",
+      "S.pong",
+      "fragment"
+    ],
+    [
+      "fragment",
+      "loss",
+      "lost"
+    ],
+    [
+      "fragmentC",
+      "S.close",
+      "aborted"
+    ],
+    [
+      "fragmentC",
+      "loss",
+      "lost"
+    ],
+    [
+      "fragmentS",
+      "C.close",
+      "aborted"
+    ],
+    [
+      "fragmentS",
+      "loss",
+      "lost"
+    ],
+    [
+      "idle",
+      "S.enable",
+      "enabled"
+    ],
+    [
+      "idle",
+      "loss",
+      "lost"
+    ],
+    [
+      "offer",
+      "S.200.select",
+      "open"
+    ],
+    [
+      "offer",
+      "S.refusal",
+      "refused"
+    ],
+    [
+      "offer",
+      "loss",
+      "lost"
+    ],
+    [
+      "open",
+      "C.close",
+      "openC"
+    ],
+    [
+      "open",
+      "C.ping",
+      "open"
+    ],
+    [
+      "open",
+      "C.pong",
+      "open"
+    ],
+    [
+      "open",
+      "C.textFinal",
+      "sent"
+    ],
+    [
+      "open",
+      "C.textMore",
+      "fragment"
+    ],
+    [
+      "open",
+      "S.close",
+      "openS"
+    ],
+    [
+      "open",
+      "S.ping",
+      "open"
+    ],
+    [
+      "open",
+      "S.pong",
+      "open"
+    ],
+    [
+      "open",
+      "loss",
+      "lost"
+    ],
+    [
+      "openC",
+      "S.close",
+      "aborted"
+    ],
+    [
+      "openC",
+      "loss",
+      "lost"
+    ],
+    [
+      "openS",
+      "C.close",
+      "aborted"
+    ],
+    [
+      "openS",
+      "loss",
+      "lost"
+    ],
+    [
+      "sent",
+      "C.close",
+      "sentC"
+    ],
+    [
+      "sent",
+      "C.ping",
+      "sent"
+    ],
+    [
+      "sent",
+      "C.pong",
+      "sent"
+    ],
+    [
+      "sent",
+      "S.close",
+      "sentS"
+    ],
+    [
+      "sent",
+      "S.outcome",
+      "sent"
+    ],
+    [
+      "sent",
+      "S.ping",
+      "sent"
+    ],
+    [
+      "sent",
+      "S.pong",
+      "sent"
+    ],
+    [
+      "sent",
+      "loss",
+      "lost"
+    ],
+    [
+      "sentC",
+      "S.close",
+      "closing"
+    ],
+    [
+      "sentC",
+      "loss",
+      "lost"
+    ],
+    [
+      "sentS",
+      "C.close",
+      "closing"
+    ],
+    [
+      "sentS",
+      "loss",
+      "lost"
+    ]
+  ],
+  "window": [
+    "2018-10-01",
+    "2026-12-30"
+  ]
+}

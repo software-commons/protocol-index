@@ -1,1 +1,407 @@
-{"aliases":["MQTT","M3"],"bindings":[{"cell":"P1","claim":"m3-1","revision":1},{"cell":"P2","claim":"m3-2","revision":1},{"cell":"P3","claim":"m3-3","revision":1},{"cell":"P4","claim":"m3-4","revision":1},{"cell":"P4","claim":"m3-5","revision":1},{"cell":"P4","claim":"m3-6","revision":1},{"cell":"P5","claim":"m3-7","revision":1},{"cell":"P6","claim":"m3-8","revision":1},{"cell":"P7","claim":"m3-9","revision":1},{"cell":"P8","claim":"m3-10","revision":1},{"cell":"P5","claim":"m3-11","revision":1},{"cell":"P3","claim":"m3-12","revision":1},{"cell":"P4","claim":"m3-13","revision":1}],"id":"ec6f4d10213749c6b6afc78e6a3cf170","label":"MQTT 3.1.1","operations":["QoS0","QoS1","QoS2"],"profile":"M3","relations":[],"roles":["publisher","broker"]}
+{
+  "aliases": [
+    "MQTT",
+    "M3"
+  ],
+  "bindings": [
+    {
+      "cell": "P1",
+      "claim": "m3-1",
+      "revision": 1
+    },
+    {
+      "cell": "P2",
+      "claim": "m3-2",
+      "revision": 1
+    },
+    {
+      "cell": "P3",
+      "claim": "m3-3",
+      "revision": 1
+    },
+    {
+      "cell": "P4",
+      "claim": "m3-4",
+      "revision": 1
+    },
+    {
+      "cell": "P4",
+      "claim": "m3-5",
+      "revision": 1
+    },
+    {
+      "cell": "P4",
+      "claim": "m3-6",
+      "revision": 1
+    },
+    {
+      "cell": "P5",
+      "claim": "m3-7",
+      "revision": 1
+    },
+    {
+      "cell": "P6",
+      "claim": "m3-8",
+      "revision": 1
+    },
+    {
+      "cell": "P7",
+      "claim": "m3-9",
+      "revision": 1
+    },
+    {
+      "cell": "P8",
+      "claim": "m3-10",
+      "revision": 1
+    },
+    {
+      "cell": "P5",
+      "claim": "m3-11",
+      "revision": 1
+    },
+    {
+      "cell": "P3",
+      "claim": "m3-12",
+      "revision": 1
+    },
+    {
+      "cell": "P4",
+      "claim": "m3-13",
+      "revision": 1
+    }
+  ],
+  "id": "ec6f4d10213749c6b6afc78e6a3cf170",
+  "label": "MQTT 3.1.1",
+  "operations": [
+    "QoS0",
+    "QoS1",
+    "QoS2"
+  ],
+  "profile": "M3",
+  "relations": [],
+  "roles": [
+    "publisher",
+    "broker"
+  ],
+  "transitions": [
+    [
+      "ack",
+      "C.disconnect",
+      "downack"
+    ],
+    [
+      "ack",
+      "S.puback",
+      "sent"
+    ],
+    [
+      "ack",
+      "loss",
+      "downack"
+    ],
+    [
+      "comp",
+      "C.disconnect",
+      "downcomp"
+    ],
+    [
+      "comp",
+      "S.pubcomp",
+      "sent"
+    ],
+    [
+      "comp",
+      "loss",
+      "downcomp"
+    ],
+    [
+      "connecting",
+      "C.publish0",
+      "early0"
+    ],
+    [
+      "connecting",
+      "C.publish1",
+      "early1"
+    ],
+    [
+      "connecting",
+      "C.publish2",
+      "early2"
+    ],
+    [
+      "connecting",
+      "S.accept",
+      "ready"
+    ],
+    [
+      "connecting",
+      "S.refuse",
+      "refused"
+    ],
+    [
+      "connecting",
+      "loss",
+      "lost"
+    ],
+    [
+      "downack",
+      "C.reconnect",
+      "resumeack"
+    ],
+    [
+      "downcomp",
+      "C.reconnect",
+      "resumecomp"
+    ],
+    [
+      "downrec",
+      "C.reconnect",
+      "resumerec"
+    ],
+    [
+      "downrelease",
+      "C.reconnect",
+      "resumerelease"
+    ],
+    [
+      "early0",
+      "S.accept",
+      "sent"
+    ],
+    [
+      "early0",
+      "S.refuse",
+      "refused"
+    ],
+    [
+      "early0",
+      "loss",
+      "lost"
+    ],
+    [
+      "early1",
+      "S.accept",
+      "ack"
+    ],
+    [
+      "early1",
+      "S.refuse",
+      "refused"
+    ],
+    [
+      "early1",
+      "loss",
+      "lost"
+    ],
+    [
+      "early2",
+      "S.accept",
+      "rec"
+    ],
+    [
+      "early2",
+      "S.refuse",
+      "refused"
+    ],
+    [
+      "early2",
+      "loss",
+      "lost"
+    ],
+    [
+      "idle",
+      "C.connect",
+      "connecting"
+    ],
+    [
+      "idle",
+      "loss",
+      "lost"
+    ],
+    [
+      "ready",
+      "C.publish0",
+      "sent"
+    ],
+    [
+      "ready",
+      "C.publish1",
+      "ack"
+    ],
+    [
+      "ready",
+      "C.publish2",
+      "rec"
+    ],
+    [
+      "ready",
+      "loss",
+      "lost"
+    ],
+    [
+      "rec",
+      "C.disconnect",
+      "downrec"
+    ],
+    [
+      "rec",
+      "S.pubrec",
+      "release"
+    ],
+    [
+      "rec",
+      "loss",
+      "downrec"
+    ],
+    [
+      "release",
+      "C.disconnect",
+      "downrelease"
+    ],
+    [
+      "release",
+      "C.pubrel",
+      "comp"
+    ],
+    [
+      "release",
+      "loss",
+      "downrelease"
+    ],
+    [
+      "resumeack",
+      "S.cleanNew",
+      "unknown"
+    ],
+    [
+      "resumeack",
+      "S.present",
+      "retryack"
+    ],
+    [
+      "resumeack",
+      "S.refuse",
+      "downack"
+    ],
+    [
+      "resumeack",
+      "loss",
+      "lost"
+    ],
+    [
+      "resumecomp",
+      "S.cleanNew",
+      "unknown"
+    ],
+    [
+      "resumecomp",
+      "S.present",
+      "retrycomp"
+    ],
+    [
+      "resumecomp",
+      "S.refuse",
+      "downcomp"
+    ],
+    [
+      "resumecomp",
+      "loss",
+      "lost"
+    ],
+    [
+      "resumerec",
+      "S.cleanNew",
+      "unknown"
+    ],
+    [
+      "resumerec",
+      "S.present",
+      "retryrec"
+    ],
+    [
+      "resumerec",
+      "S.refuse",
+      "downrec"
+    ],
+    [
+      "resumerec",
+      "loss",
+      "lost"
+    ],
+    [
+      "resumerelease",
+      "S.cleanNew",
+      "unknown"
+    ],
+    [
+      "resumerelease",
+      "S.present",
+      "retryrelease"
+    ],
+    [
+      "resumerelease",
+      "S.refuse",
+      "downrelease"
+    ],
+    [
+      "resumerelease",
+      "loss",
+      "lost"
+    ],
+    [
+      "retryack",
+      "C.dup1",
+      "ack"
+    ],
+    [
+      "retryack",
+      "loss",
+      "lost"
+    ],
+    [
+      "retrycomp",
+      "C.pubrel",
+      "comp"
+    ],
+    [
+      "retrycomp",
+      "loss",
+      "lost"
+    ],
+    [
+      "retryrec",
+      "C.dup2",
+      "rec"
+    ],
+    [
+      "retryrec",
+      "loss",
+      "lost"
+    ],
+    [
+      "retryrelease",
+      "C.pubrel",
+      "comp"
+    ],
+    [
+      "retryrelease",
+      "loss",
+      "lost"
+    ],
+    [
+      "sent",
+      "C.disconnect",
+      "done"
+    ],
+    [
+      "sent",
+      "loss",
+      "lost"
+    ]
+  ],
+  "window": [
+    "2015-12-10",
+    "2026-12-30"
+  ]
+}

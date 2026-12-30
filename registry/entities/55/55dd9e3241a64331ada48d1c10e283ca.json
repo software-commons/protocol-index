@@ -1,1 +1,346 @@
-{"aliases":["HTTP","H2"],"bindings":[{"cell":"P1","claim":"h2-1","revision":1},{"cell":"P3","claim":"h2-2","revision":1},{"cell":"P4","claim":"h2-3","revision":1},{"cell":"P2","claim":"h2-4","revision":1},{"cell":"P5","claim":"h2-5","revision":1},{"cell":"P6","claim":"h2-6","revision":1},{"cell":"P7","claim":"h2-7","revision":1},{"cell":"P7","claim":"h2-8","revision":1},{"cell":"P8","claim":"h2-9","revision":1},{"cell":"P5","claim":"h2-10","revision":1},{"cell":"P4","claim":"h2-11","revision":1},{"cell":"P5","claim":"h2-12","revision":1},{"cell":"P7","claim":"h2-13","revision":1},{"cell":"P7","claim":"h2-14","revision":1},{"cell":"P4","claim":"h2-15","revision":1},{"cell":"P4","claim":"h2-16","revision":1}],"id":"55dd9e3241a64331ada48d1c10e283ca","label":"HTTP/2","operations":["PUT","POST"],"profile":"H2","relations":[{"target":"d8109eb61f8845c9b1142559fb3aad47","type":"compare-with"}],"roles":["client","server"]}
+{
+  "aliases": [
+    "HTTP",
+    "H2"
+  ],
+  "bindings": [
+    {
+      "cell": "P1",
+      "claim": "h2-1",
+      "revision": 1
+    },
+    {
+      "cell": "P3",
+      "claim": "h2-2",
+      "revision": 2
+    },
+    {
+      "cell": "P4",
+      "claim": "h2-3",
+      "revision": 1
+    },
+    {
+      "cell": "P2",
+      "claim": "h2-4",
+      "revision": 1
+    },
+    {
+      "cell": "P5",
+      "claim": "h2-5",
+      "revision": 2
+    },
+    {
+      "cell": "P6",
+      "claim": "h2-6",
+      "revision": 1
+    },
+    {
+      "cell": "P7",
+      "claim": "h2-7",
+      "revision": 1
+    },
+    {
+      "cell": "P7",
+      "claim": "h2-8",
+      "revision": 1
+    },
+    {
+      "cell": "P8",
+      "claim": "h2-9",
+      "revision": 1
+    },
+    {
+      "cell": "P5",
+      "claim": "h2-10",
+      "revision": 1
+    },
+    {
+      "cell": "P4",
+      "claim": "h2-11",
+      "revision": 1
+    },
+    {
+      "cell": "P5",
+      "claim": "h2-12",
+      "revision": 1
+    },
+    {
+      "cell": "P7",
+      "claim": "h2-13",
+      "revision": 1
+    },
+    {
+      "cell": "P7",
+      "claim": "h2-14",
+      "revision": 1
+    },
+    {
+      "cell": "P4",
+      "claim": "h2-15",
+      "revision": 2
+    },
+    {
+      "cell": "P4",
+      "claim": "h2-16",
+      "revision": 1
+    }
+  ],
+  "id": "55dd9e3241a64331ada48d1c10e283ca",
+  "label": "HTTP/2",
+  "operations": [
+    "PUT",
+    "POST"
+  ],
+  "profile": "H2",
+  "relations": [
+    {
+      "target": "d8109eb61f8845c9b1142559fb3aad47",
+      "type": "compare-with"
+    }
+  ],
+  "roles": [
+    "client",
+    "server"
+  ],
+  "transitions": [
+    [
+      "await",
+      "S.200.begin",
+      "response"
+    ],
+    [
+      "await",
+      "S.200.end",
+      "done"
+    ],
+    [
+      "await",
+      "S.201.begin",
+      "response"
+    ],
+    [
+      "await",
+      "S.201.end",
+      "done"
+    ],
+    [
+      "await",
+      "S.204.end",
+      "done"
+    ],
+    [
+      "await",
+      "S.400.begin",
+      "response"
+    ],
+    [
+      "await",
+      "S.400.end",
+      "done"
+    ],
+    [
+      "await",
+      "S.401.begin",
+      "response"
+    ],
+    [
+      "await",
+      "S.401.end",
+      "done"
+    ],
+    [
+      "await",
+      "S.500.begin",
+      "response"
+    ],
+    [
+      "await",
+      "S.500.end",
+      "done"
+    ],
+    [
+      "await",
+      "S.refusedBeforeProcessing",
+      "retryable"
+    ],
+    [
+      "await",
+      "loss",
+      "lost"
+    ],
+    [
+      "body",
+      "C.chunk",
+      "body"
+    ],
+    [
+      "body",
+      "C.last",
+      "await"
+    ],
+    [
+      "body",
+      "S.100",
+      "continue"
+    ],
+    [
+      "body",
+      "S.400.begin",
+      "earlyResp"
+    ],
+    [
+      "body",
+      "S.400.end",
+      "early"
+    ],
+    [
+      "body",
+      "S.401.begin",
+      "earlyResp"
+    ],
+    [
+      "body",
+      "S.401.end",
+      "early"
+    ],
+    [
+      "body",
+      "S.500.begin",
+      "earlyResp"
+    ],
+    [
+      "body",
+      "S.500.end",
+      "early"
+    ],
+    [
+      "body",
+      "S.refusedBeforeProcessing",
+      "retryable"
+    ],
+    [
+      "body",
+      "loss",
+      "lost"
+    ],
+    [
+      "continue",
+      "C.chunk",
+      "continue"
+    ],
+    [
+      "continue",
+      "C.last",
+      "await"
+    ],
+    [
+      "continue",
+      "S.400.begin",
+      "earlyResp"
+    ],
+    [
+      "continue",
+      "S.400.end",
+      "early"
+    ],
+    [
+      "continue",
+      "S.401.begin",
+      "earlyResp"
+    ],
+    [
+      "continue",
+      "S.401.end",
+      "early"
+    ],
+    [
+      "continue",
+      "S.500.begin",
+      "earlyResp"
+    ],
+    [
+      "continue",
+      "S.500.end",
+      "early"
+    ],
+    [
+      "continue",
+      "S.refusedBeforeProcessing",
+      "retryable"
+    ],
+    [
+      "continue",
+      "loss",
+      "lost"
+    ],
+    [
+      "early",
+      "C.last",
+      "done"
+    ],
+    [
+      "early",
+      "S.resetNoError",
+      "done"
+    ],
+    [
+      "early",
+      "loss",
+      "lost"
+    ],
+    [
+      "earlyResp",
+      "C.last",
+      "response"
+    ],
+    [
+      "earlyResp",
+      "S.chunk",
+      "earlyResp"
+    ],
+    [
+      "earlyResp",
+      "S.last",
+      "early"
+    ],
+    [
+      "earlyResp",
+      "loss",
+      "lost"
+    ],
+    [
+      "idle",
+      "C.POST.headers",
+      "body"
+    ],
+    [
+      "idle",
+      "C.PUT.headers",
+      "body"
+    ],
+    [
+      "idle",
+      "loss",
+      "lost"
+    ],
+    [
+      "response",
+      "S.chunk",
+      "response"
+    ],
+    [
+      "response",
+      "S.last",
+      "done"
+    ],
+    [
+      "response",
+      "loss",
+      "lost"
+    ]
+  ],
+  "window": [
+    "2022-07-01",
+    "2026-12-30"
+  ]
+}
