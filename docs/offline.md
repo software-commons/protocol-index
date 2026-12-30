@@ -17,7 +17,7 @@ from the kit. From a POSIX shell run
 
 ```sh
 python -m pip install --no-index --no-deps wheels/*.whl
-python -I -m protocol_index knowledge 0dd881fe3e8352aa08f7b9a4730fae53617470e037f2c3b0a0bbee10d4d1b57e < examples/fallback.json
+python -I -m protocol_index knowledge a3395dc17979b9b3991fef166dd8da85cbda4d65a883fd9e96ce78ed94d02911 < examples/fallback.json
 ```
 
 PowerShell users can pipe `Get-Content -Raw examples/fallback.json` into
@@ -155,7 +155,13 @@ REFUSED_STREAM. S.resetNoError preserves an early complete response.
 
 WebSocket opening events assume verified preconditions including version
 13. W2 S.enable applies to the entire connection. Its optional stream is an
-observation label and does not consume a stream. New streams share the setting. extension must be false, selected must be an offered invoice.
+observation label and does not consume a stream. New streams share a
+verified setting. A malformed or incomplete setting cannot establish a
+verified stream prefix. A later valid setting on that connection can
+support new streams. It cannot retroactively verify earlier openings.
+Unexpected event fields are invalid. The adapter still checks recognized
+fields and reports independent omissions and violations.
+The extension field must be false and selected must be an offered invoice.
 Frames require masked. Final text requires utf8 for the entire message.
 Control events carry fin and literal data measured as UTF-8 octets.
 Close examples use an empty payload. Ping obligations use the most recent

@@ -10,7 +10,7 @@ does not claim every lawful sequence is represented.
 | Review field | All operation editions |
 |---|---|
 | Owner and selection | software-commons/protocol-index, invoice-v1-rc4, frozen 264ca4a3547118251c7bab44dbc6878cd4bc47ec |
-| Versions | Dataset 1.0.2, schema 1.0.0, rules and adapter 1.2.0. Engine 1.1.1. See AGENTS.md and README.md for pins |
+| Versions | Dataset 1.0.2, schema 1.0.0, rules and adapter 1.2.1. Engine 1.1.1. See AGENTS.md and README.md for pins |
 | Scope and typed result | See the operation entry and [offline contract](../docs/offline.md). Only declared profiles, normalized events and selected clauses |
 | Context and priorities | Caller order only when explicitly requested. A known mandatory failure defeats a path. One proven complete tuple suffices. No inferred fallback |
 | Mapping | Resolve each registered claim ID through domain.json ledger and sources. Link type compare-with is an editorial navigation aid. P1 names profile inventory, P8 supplies comparison context. Protocol facts retain issuer authority |
@@ -25,6 +25,23 @@ For each operation apply [the temporal brief](PI-003.md) to only the
 premises needed. Later inquiries remain conditional on the pinned
 edition and declare uncertainty. Unavailable evidence never establishes
 a negative fact. Exercise test_temporal.py and the installed replay.
+
+## Trace correction in adapter 1.2.1
+
+The W2 setting is a connection prerequisite. In adapter 1.2.0, a
+missing actor or a client claiming to send S.enable still produced
+seven verified stream steps and a completed invoice scope. Withhold
+those steps until an independently valid opening, while retaining
+locally observed failures. A missing connection must not prevent a
+confirmed setting on another connection. Reject extra fields without
+masking other violations or unknowns in the same observation.
+
+The test_setting cases in tests/test_corrective.py exercise invalid,
+missing, restored and unrelated settings. test_mixed covers simultaneous
+findings in all six profiles. The adapter correction changes no issuer
+assertion or evidence deadline. Preserve the prior adapter with its
+original data for replay. Recheck changed behavior independently before
+any approval.
 
 ## Discovery and disagreements
 

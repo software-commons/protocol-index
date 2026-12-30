@@ -90,7 +90,14 @@ print(len(cases))
         value = json.loads(run(cli, encode_result(request)))["value"]
         verify(value["status"] == "invalid" and value["first"] == 0 and
                {issue["status"] for issue in value["issues"]} == {"invalid", "incomplete"}, "mixed")
-        print(count, "common cases and 49 corrective and calendar checks passed. No trust approval.")
+        request = json.loads((root / "examples/W2.json").read_bytes())
+        request["as_of"] = "2027-01-29"
+        for actor, status in [(None, "incomplete"), ("client", "invalid")]:
+            request["inputs"]["events"][0]["actor"] = actor
+            value = json.loads(run(cli, encode_result(request)))["value"]
+            verify(value["status"] == status and not value["steps"] and not value["scopes"],
+                   "uncertain connection setting")
+        print(count, "common cases and 51 corrective and calendar checks passed. No trust approval.")
 
 
 def encode_result(answer):
