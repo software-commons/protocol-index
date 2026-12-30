@@ -25,7 +25,7 @@
   ],
   "prior_rejections": 6,
   "documents": 9,
-  "previous": "snapshots/pi-002.json",
+  "previous": "snapshots/pi-003.json",
   "snapshot": {
     "at": "2026-12-30T07:13:38.576503+00:00",
     "sources": {
@@ -76,5 +76,48 @@
       }
     },
     "receipts_sha256": "ad518529dc70887b4abdf92fe4a1793e12385afd6c2dd2c161025fcbbe92491f"
+  },
+  "temporal_policy": {
+    "id": "pinned-edition/1",
+    "sources": {
+      "m3doc--1": {
+        "start": "2015-12-10",
+        "end_exclusive": null
+      },
+      "m5doc--1": {
+        "start": "2019-03-07",
+        "end_exclusive": null
+      },
+      "rfc6455--1": {
+        "start": "2012-01-01",
+        "end_exclusive": null
+      },
+      "rfc7111--1": {
+        "start": "2014-02-01",
+        "end_exclusive": null
+      },
+      "rfc7231--1": {
+        "start": "2014-07-01",
+        "end_exclusive": null
+      },
+      "rfc8441--1": {
+        "start": "2018-10-01",
+        "end_exclusive": null
+      },
+      "rfc9110--1": {
+        "start": "2022-07-01",
+        "end_exclusive": null
+      },
+      "rfc9112--1": {
+        "start": "2022-07-01",
+        "end_exclusive": null
+      },
+      "rfc9113--1": {
+        "start": "2022-07-01",
+        "end_exclusive": null
+      }
+    },
+    "claim_ends": {},
+    "profile_ends": {}
   }
 }

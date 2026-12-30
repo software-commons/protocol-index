@@ -46,7 +46,9 @@
         "canonical_row_sha256": "4a90e29ba82b58af7a28c49eec7958290cf7ddc281837830d8393673338da787",
         "id": "f33c90ca1de8549cbafa7c6551863abf3"
       }
-    }
+    },
+    "observed_at": "2026-12-30T06:13:11.934547+00:00",
+    "snapshot_date": "2026-12-29"
   },
   "specification-index": {
     "identity": {
@@ -175,6 +177,8 @@
         "canonical_row_sha256": "5432291f0f0fe17dd08f29b66688054803c498dd80c7582ea1ec0391834d9448",
         "id": "1f162e2965494446acadc781906fa7ee"
       }
-    }
+    },
+    "observed_at": "2026-12-30T06:13:10.020199+00:00",
+    "snapshot_date": "2026-12-29"
   }
 }
