@@ -75,11 +75,13 @@ the revised product.
 |---|---|
 | S.enable on stream 1 did not enable stream 3 on X | Track the setting by connection per RFC 8441 §§3–5. Reuse it on 3 and 5, withhold it on Y |
 | A refusal could assert session present | Add P3 early-publish and refusal clauses, reject present on refusal and leave unobserved present incomplete |
-| Removing the QoS 2 path still allowed PUBCOMP recovery | Include matching P4 dependencies. Withdraw m5-7 to suppress completion |
+| Removing the QoS 2 path still allowed PUBCOMP recovery | Include MQTT P3 session constraints and the matching P4 delivery path. Withdraw m5-7 to suppress completion |
 | CSV response preferences survived withdrawal when the request was JSON | Include RFC 7111 for either direction and reject malformed preference pairs |
 | Peer identity available before the edition existed | Require the single reviewed snapshot date on both joins |
 | Swapping P1 and P2 labels passed compilation | Match predicate, exact claim, selected dependencies, reviewed disposition and checked report |
 | Placement of response preferences was unclear | Place response and accept directly inside inputs |
+
+The operation register lists the union of cells and the applicable cells per profile. The first correction omitted P3 and P4 from its recovery brief. The test_operation_mapping regression now checks every operation and profile against the evidence returned.
 
 Reproductions live in test_review_regressions, test_array_boundaries,
 test_reject_binding_swaps, test_compiler_review_gate,

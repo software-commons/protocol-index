@@ -155,3 +155,34 @@ class Registry(unittest.TestCase):
             else:
                 self.assertEqual(infer(expr, {}, {}), "boolean")
                 self.assertIs(evaluate(expr, lambda _: None, {}), False)
+
+    def test_operation_mapping(self):
+        from protocol_index import Index
+        from commons_engine import digest
+        index = Index("knowledge", digest(Path("knowledge/knowledge.json").read_bytes()))
+        register = parse(Path("research/acceptance.json").read_bytes())
+        operations = register["operations"]
+        self.assertEqual(len(register["cells"]), 48)
+        for profile, row in index.profiles.items():
+            method = row["operations"][0]
+            phase = {"H": "response-lost", "W": "abnormal-close", "M": "publish"}[profile[0]]
+            choice = dict(profile=profile, operation=method, payload="text/csv;header=present",
+                          authentication="none")
+            if profile == "M5":
+                choice["max_qos"] = "omitted"
+            calls = dict(discover={}, find=dict(query=profile), inspect=dict(id=profile),
+                         related=dict(id=profile), compare=dict(left=profile, right="H1"),
+                         filter=dict(operation=method), negotiate=dict(alternatives=[choice]),
+                         trace=parse(Path(f"examples/{profile}.json").read_bytes())["inputs"],
+                         recover=dict(profile=profile, operation=method, phase=phase),
+                         peer=dict(dataset="specification-index", label="RFC 9110"))
+            self.assertEqual(set(calls), set(operations))
+            for op, inputs in calls.items():
+                result = index.query(dict(operation=op, inputs=inputs, as_of="2026-12-29"))
+                brief = operations[op]
+                for name, item in result["evidence"].items():
+                    owner = item["claim"]["scope"]["profile"]
+                    cells = brief["profiles"][owner]
+                    covered = [register["cells"][owner+"-"+c]["claims"] for c in cells]
+                    self.assertTrue(any(name in c and c[name]["revision"] == item["claim"]["revision"]
+                                        for c in covered), (op, owner, name))

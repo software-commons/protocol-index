@@ -91,7 +91,7 @@ preferences. Request payload and response preference are independent.
 Use the six complete examples and domain.json profiles[*].transitions
 as the event vocabulary. Each row contains current state, event, next
 state. C and S denote initiator and peer. Give every event a connection,
-also an odd stream for H2/W2 and session for MQTT. Each scope begins
+also an odd stream for H2/W2 (except connection-wide S.enable) and session for MQTT. Each scope begins
 idle. A scope models one invoice. Consecutive chunks and control events
 can repeat. The trace describes normalized complete header blocks and
 observed frames, without parsing wire bytes. A violation means a
