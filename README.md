@@ -45,8 +45,8 @@ None.
 
 ### Conditional upstream data
 
-- [specification-index](https://github.com/software-commons/specification-index) â€” protocol specifications.
-- [format-index](https://github.com/software-commons/format-index) â€” payload encodings.
+- [specification-index](https://github.com/software-commons/specification-index) — protocol specifications.
+- [format-index](https://github.com/software-commons/format-index) — payload encodings.
 
 ### Independent external evidence
 
@@ -54,8 +54,8 @@ Published protocol standards, amendments and normative interface profiles.
 
 ### Direct downstream consumers
 
-- [integration-index](https://github.com/software-commons/integration-index) â€” protocol and authentication.
-- [software-atlas](https://github.com/software-commons/software-atlas) â€” protocol requirements.
+- [integration-index](https://github.com/software-commons/integration-index) — protocol and authentication.
+- [software-atlas](https://github.com/software-commons/software-atlas) — protocol requirements.
 
 ## Evidence and methodology
 
@@ -69,11 +69,11 @@ The [index policy](https://github.com/software-commons/.github/blob/main/docs/IN
 
 ## Related repositories
 
-- [specification-index](https://github.com/software-commons/specification-index) â€” Identify an authoritative document independently of what it describes.
-- [format-index](https://github.com/software-commons/format-index) â€” Define what data can be exchanged without loss of required meaning.
-- [integration-index](https://github.com/software-commons/integration-index) â€” Determine whether products can run together and exchange the required information.
-- [software-atlas](https://github.com/software-commons/software-atlas) â€” Help managers choose an intervention and developers judge the incremental value of a proposed project.
-- [Software Commons governance](https://github.com/software-commons/.github) â€” shared mission, policies and standards.
+- [specification-index](https://github.com/software-commons/specification-index) — Identify an authoritative document independently of what it describes.
+- [format-index](https://github.com/software-commons/format-index) — Define what data can be exchanged without loss of required meaning.
+- [integration-index](https://github.com/software-commons/integration-index) — Determine whether products can run together and exchange the required information.
+- [software-atlas](https://github.com/software-commons/software-atlas) — Help managers choose an intervention and developers judge the incremental value of a proposed project.
+- [Software Commons governance](https://github.com/software-commons/.github) — shared mission, policies and standards.
 
 ## Development controls
 
