@@ -63,7 +63,23 @@ print(len(cases))
             elif answer["operation"] == "recover":
                 verify(value["action"] == "should-not-automatically-retry", path)
             print(path.name, sha(encode_result(answer)))
-        print(count, "common cases passed. No trust approval.")
+        for code, independent, needed in [
+            ("H1", "h1-8", "h1-11"), ("H2", "h2-8", "h2-11"),
+            ("W1", "w1-6", "w1-8"), ("W2", "w2-6", "w2-8"),
+            ("M3", "m3-refusal", "m3-6"), ("M5", "m5-refusal", "m5-7")
+        ]:
+            request = json.loads((root / "examples" / (code + ".json")).read_bytes())
+            for date, blocked, status in [("2026-12-30", independent, "complete"),
+                                          ("2026-12-30", needed, "unavailable"),
+                                          ("2026-12-31", independent, "unavailable")]:
+                answer = json.loads(run(cli, encode_result(dict(request, as_of=date, withdrawn=[blocked]))))
+                verify(answer["value"]["status"] == status and blocked not in answer["evidence"], code)
+        request = json.loads((root / "examples/H2.json").read_bytes())
+        request["inputs"]["events"][0].update(length=None, connection_fields=True)
+        value = json.loads(run(cli, encode_result(request)))["value"]
+        verify(value["status"] == "invalid" and value["first"] == 0 and
+               {issue["status"] for issue in value["issues"]} == {"invalid", "incomplete"}, "mixed")
+        print(count, "common cases and 19 corrective checks passed. No trust approval.")
 
 
 def encode_result(answer):

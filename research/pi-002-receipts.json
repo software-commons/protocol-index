@@ -1,0 +1,242 @@
+[
+  {
+    "execution": "01a2c58d-899d-7b51-8bcb-f4f8a3f713b8",
+    "event": "direct-inspection",
+    "locator": "https://www.rfc-editor.org/rfc/rfc9110.txt",
+    "retrieved_at": "2026-12-30T07:13:35.526021+00:00",
+    "sha256": "21c1cdce6ab0e5509b04d84a28000836c7a087cf786efe6f04877ebfff47232a",
+    "capture": "pi002-rfc9110-21c1cdce6ab0-2026-12-30",
+    "source": {
+      "id": "rfc9110",
+      "revision": 1
+    }
+  },
+  {
+    "execution": "01a2c58d-899d-7b51-8bcb-f4f8a3f713b8",
+    "event": "direct-inspection",
+    "locator": "https://www.rfc-editor.org/rfc/rfc9112.txt",
+    "retrieved_at": "2026-12-30T07:13:35.619351+00:00",
+    "sha256": "e4f426bac6206b67fdf9e0da826154f70588db2133a0a86b15cde4ff725d8937",
+    "capture": "pi002-rfc9112-e4f426bac620-2026-12-30",
+    "source": {
+      "id": "rfc9112",
+      "revision": 1
+    }
+  },
+  {
+    "execution": "01a2c58d-899d-7b51-8bcb-f4f8a3f713b8",
+    "event": "direct-inspection",
+    "locator": "https://www.rfc-editor.org/rfc/rfc9113.txt",
+    "retrieved_at": "2026-12-30T07:13:35.740399+00:00",
+    "sha256": "a00ef91b64e111a282e77ec66980f5242e77c0bb5e33e0927e3b6757080506de",
+    "capture": "pi002-rfc9113-a00ef91b64e1-2026-12-30",
+    "source": {
+      "id": "rfc9113",
+      "revision": 1
+    }
+  },
+  {
+    "execution": "01a2c58d-899d-7b51-8bcb-f4f8a3f713b8",
+    "event": "direct-inspection",
+    "locator": "https://www.rfc-editor.org/rfc/rfc6455.txt",
+    "retrieved_at": "2026-12-30T07:13:35.887166+00:00",
+    "sha256": "765775326aee0ecca9b04bde3fd1f52932d498e33e34e428bd61b8a24da0fa3b",
+    "capture": "pi002-rfc6455-765775326aee-2026-12-30",
+    "source": {
+      "id": "rfc6455",
+      "revision": 1
+    }
+  },
+  {
+    "execution": "01a2c58d-899d-7b51-8bcb-f4f8a3f713b8",
+    "event": "direct-inspection",
+    "locator": "https://www.rfc-editor.org/rfc/rfc8441.txt",
+    "retrieved_at": "2026-12-30T07:13:35.967861+00:00",
+    "sha256": "209ea84eae8866098587726a9a78e3d513539afe71fd4fd7cbcffe133a83d535",
+    "capture": "pi002-rfc8441-209ea84eae88-2026-12-30",
+    "source": {
+      "id": "rfc8441",
+      "revision": 1
+    }
+  },
+  {
+    "execution": "01a2c58d-899d-7b51-8bcb-f4f8a3f713b8",
+    "event": "direct-inspection",
+    "locator": "https://www.rfc-editor.org/rfc/rfc7111.txt",
+    "retrieved_at": "2026-12-30T07:13:36.054396+00:00",
+    "sha256": "a9bdc00196c12ef399dfd94e0dd7cb5a17c7fe195e85ad5139b3372b92b62ba3",
+    "capture": "pi002-rfc7111-a9bdc00196c1-2026-12-30",
+    "source": {
+      "id": "rfc7111",
+      "revision": 1
+    }
+  },
+  {
+    "execution": "01a2c58d-899d-7b51-8bcb-f4f8a3f713b8",
+    "event": "direct-inspection",
+    "locator": "https://www.rfc-editor.org/rfc/rfc7231.txt",
+    "retrieved_at": "2026-12-30T07:13:36.154966+00:00",
+    "sha256": "a83d026937f6f7929a0e53f8a9bfec4104285f0f89d6dbabd3927c4208a715b2",
+    "capture": "pi002-rfc7231-a83d026937f6-2026-12-30",
+    "source": {
+      "id": "rfc7231",
+      "revision": 1
+    }
+  },
+  {
+    "execution": "01a2c58d-899d-7b51-8bcb-f4f8a3f713b8",
+    "event": "direct-inspection",
+    "locator": "https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/errata01/os/mqtt-v3.1.1-errata01-os-complete.doc",
+    "retrieved_at": "2026-12-30T07:13:36.310730+00:00",
+    "sha256": "921ea72dd312ce688d32b37c6644e3d3bab8e7b821acdb29c15581a037f9ea9e",
+    "capture": "pi002-m3doc-921ea72dd312-2026-12-30",
+    "source": {
+      "id": "m3doc",
+      "revision": 1
+    }
+  },
+  {
+    "execution": "01a2c58d-899d-7b51-8bcb-f4f8a3f713b8",
+    "event": "direct-inspection",
+    "locator": "https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.docx",
+    "retrieved_at": "2026-12-30T07:13:36.421148+00:00",
+    "sha256": "a567582f279f53b300956282b760db95f66e5096d3ca8412321cf1e8403ac58b",
+    "capture": "pi002-m5doc-a567582f279f-2026-12-30",
+    "source": {
+      "id": "m5doc",
+      "revision": 1
+    }
+  },
+  {
+    "execution": "01a2c58d-899d-7b51-8bcb-f4f8a3f713b8",
+    "event": "direct-inspection",
+    "locator": "https://www.rfc-editor.org/errata.json",
+    "retrieved_at": "2026-12-30T07:13:36.858999+00:00",
+    "sha256": "d497ee2268053b04727bb73016eddee233f75c418981e20ed5708872ca13d5a8",
+    "capture": "pi002-errata-d497ee226805-2026-12-30",
+    "source": {
+      "id": "errata",
+      "revision": 1
+    }
+  },
+  {
+    "execution": "01a2c58d-899d-7b51-8bcb-f4f8a3f713b8",
+    "event": "direct-inspection",
+    "locator": "https://datatracker.ietf.org/doc/rfc9110/",
+    "retrieved_at": "2026-12-30T07:13:37.039503+00:00",
+    "sha256": "0c9aab8dd8a95daa6a2b4cc6a39f04d9b5e2c58ff235a08c2a59edeec19c84d4",
+    "capture": "pi002-meta9110-0c9aab8dd8a9-2026-12-30",
+    "source": {
+      "id": "meta9110",
+      "revision": 1
+    }
+  },
+  {
+    "execution": "01a2c58d-899d-7b51-8bcb-f4f8a3f713b8",
+    "event": "direct-inspection",
+    "locator": "https://datatracker.ietf.org/doc/rfc9112/",
+    "retrieved_at": "2026-12-30T07:13:37.180812+00:00",
+    "sha256": "6781d1279bfac0bcd4aa440ba087992a27f233dd687170357375b910f1845552",
+    "capture": "pi002-meta9112-6781d1279bfa-2026-12-30",
+    "source": {
+      "id": "meta9112",
+      "revision": 1
+    }
+  },
+  {
+    "execution": "01a2c58d-899d-7b51-8bcb-f4f8a3f713b8",
+    "event": "direct-inspection",
+    "locator": "https://datatracker.ietf.org/doc/rfc9113/",
+    "retrieved_at": "2026-12-30T07:13:37.434943+00:00",
+    "sha256": "be3ab42f26b0e930f977d7c5cebde680bdaef61eed4c0eeeab8517a82df704bd",
+    "capture": "pi002-meta9113-be3ab42f26b0-2026-12-30",
+    "source": {
+      "id": "meta9113",
+      "revision": 1
+    }
+  },
+  {
+    "execution": "01a2c58d-899d-7b51-8bcb-f4f8a3f713b8",
+    "event": "direct-inspection",
+    "locator": "https://datatracker.ietf.org/doc/rfc6455/",
+    "retrieved_at": "2026-12-30T07:13:37.541406+00:00",
+    "sha256": "8a41d4b44065b3c5a2e65e0d9b535fe744f0a3cf81afb6500c91b5dff99f7bea",
+    "capture": "pi002-meta6455-8a41d4b44065-2026-12-30",
+    "source": {
+      "id": "meta6455",
+      "revision": 1
+    }
+  },
+  {
+    "execution": "01a2c58d-899d-7b51-8bcb-f4f8a3f713b8",
+    "event": "direct-inspection",
+    "locator": "https://datatracker.ietf.org/doc/rfc8441/",
+    "retrieved_at": "2026-12-30T07:13:37.760539+00:00",
+    "sha256": "545abb4cbd1393e27a72c3e69a2f186fbc6af9222cd41b7c271de10229b712ce",
+    "capture": "pi002-meta8441-545abb4cbd13-2026-12-30",
+    "source": {
+      "id": "meta8441",
+      "revision": 1
+    }
+  },
+  {
+    "execution": "01a2c58d-899d-7b51-8bcb-f4f8a3f713b8",
+    "event": "direct-inspection",
+    "locator": "https://datatracker.ietf.org/doc/rfc4180/",
+    "retrieved_at": "2026-12-30T07:13:37.945915+00:00",
+    "sha256": "38ffee51ffed60293ed66c140af5934c2fe76fcdb079f755780e72c3cec8706e",
+    "capture": "pi002-meta4180-38ffee51ffed-2026-12-30",
+    "source": {
+      "id": "meta4180",
+      "revision": 1
+    }
+  },
+  {
+    "execution": "01a2c58d-899d-7b51-8bcb-f4f8a3f713b8",
+    "event": "direct-inspection",
+    "locator": "https://www.oasis-open.org/standard/mqtt-v5-0/",
+    "retrieved_at": "2026-12-30T07:13:38.113152+00:00",
+    "sha256": "91b05b6a153b9426ba0d7eb3210ca071c4b250693c7103d9637ba6c17cee602b",
+    "capture": "pi002-mqtt-91b05b6a153b-2026-12-30",
+    "source": {
+      "id": "mqtt",
+      "revision": 1
+    }
+  },
+  {
+    "execution": "01a2c58d-899d-7b51-8bcb-f4f8a3f713b8",
+    "event": "direct-inspection",
+    "locator": "https://www.iana.org/assignments/http-methods/http-methods.xml",
+    "retrieved_at": "2026-12-30T07:13:38.249132+00:00",
+    "sha256": "386da5fe7cd1ba655ec8370456e9ae440dae9510cabd224d300734d2274a3b93",
+    "capture": "pi002-http-386da5fe7cd1-2026-12-30",
+    "source": {
+      "id": "http",
+      "revision": 1
+    }
+  },
+  {
+    "execution": "01a2c58d-899d-7b51-8bcb-f4f8a3f713b8",
+    "event": "direct-inspection",
+    "locator": "https://www.iana.org/assignments/websocket/websocket.xml",
+    "retrieved_at": "2026-12-30T07:13:38.446147+00:00",
+    "sha256": "a6aee3854848f371e8d45c9e9ba68ac9abd6b07b067c329b2f6a89deffdc3cbe",
+    "capture": "pi002-ws-a6aee3854848-2026-12-30",
+    "source": {
+      "id": "ws",
+      "revision": 1
+    }
+  },
+  {
+    "execution": "01a2c58d-899d-7b51-8bcb-f4f8a3f713b8",
+    "event": "direct-inspection",
+    "locator": "https://www.iana.org/assignments/media-types/text/csv",
+    "retrieved_at": "2026-12-30T07:13:38.576503+00:00",
+    "sha256": "42145fc3598d0c82882f5707913394b691c3496639b367bd03ad5b3a743f4890",
+    "capture": "pi002-csv-42145fc3598d-2026-12-30",
+    "source": {
+      "id": "csv",
+      "revision": 1
+    }
+  }
+]
