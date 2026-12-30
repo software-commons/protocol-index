@@ -64,3 +64,23 @@ The [index policy](https://github.com/software-commons/.github/blob/main/docs/IN
 - [integration-index](https://github.com/software-commons/integration-index) — Determine whether products can run together and exchange the required information.
 - [software-atlas](https://github.com/software-commons/software-atlas) — Help managers choose an intervention and developers judge the incremental value of a proposed project.
 - [Software Commons governance](https://github.com/software-commons/.github) — shared mission, policies and standards.
+
+## Development controls
+
+SCIRS-2.0 at 2db0a594e7dbc50c62659c9e306e9c2e3c48a0da retains
+the SCES v1.0 baseline protected by policy ruleset 30757536. The later
+v1.0.1 exception for License Index does not apply. Use Commons Engine
+1.1.1 at a86b40ced8a6c064b47033a14bcfcbd16f16a35f as pinned in the
+shared knowledge workflow. Preserve each decision with its original
+reader and data. Changing either requires fresh qualification.
+
+Require strict GitHub Actions evidence and domain checks, resolved
+conversations and PRs on main, without bypass, deletion or force push.
+No GitHub approval count is required. Check names cannot authenticate
+workflow changes. Maintainers must inspect controls, evidence selection
+and release paths before merge. Independent scientific review and the
+additional knowledge check remain mandatory for candidate qualification.
+Licensing, third-party redistribution and publication are pending.
+
+Run `python -B -m unittest discover -s tests -v` from the root. Use the
+pinned policy validator separately against the committed tree.
