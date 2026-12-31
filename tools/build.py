@@ -143,13 +143,19 @@ def compile_index(root=ROOT):
         values["obligations"] = [ledger[k]["claim"]["statement"] for k in keys]
         facts = {k: dict(value=v, evidence=keys if k == "obligations" else [policy, *cells["P1"]])
                  for k, v in values.items()}
-        links = [dict(relation=r["type"], id=r["target"], evidence=[policy, *cells["P8"]])
+        links = [dict(relation=r["type"], id=r["target"], evidence=[policy, *cells["P1"], *cells["P8"]])
                  for r in row["relations"]]
         records.append(dict(id=row["id"], label=row["label"], aliases=row["aliases"],
                             evidence=cells["P1"], facts=facts, links=links))
     if chosen and set(ledger) != set(chosen):
         raise ValueError("selection coverage")
-    data = dict(peers=read(root / "registry/peer-pins.json"), profiles=entities, ledger=ledger, sources=sources, adapter="1.3.0",
+    # A get reads the link without traversing it. Bind the target's validated P1
+    # here, once all records are available regardless of their shard order.
+    identities = {record["id"]: record["evidence"] for record in records}
+    for record in records:
+        for link in record["links"]:
+            link["evidence"].extend(identities[link["id"]])
+    data = dict(peers=read(root / "registry/peer-pins.json"), profiles=entities, ledger=ledger, sources=sources, adapter="1.3.1",
                 coverage=read(root / "registry/coverage/current.json"))
     if chosen:
         report = root / "sces/releases" / selected["release"] / "qualification.json"
@@ -188,7 +194,7 @@ def compile_index(root=ROOT):
                              exclusions={"rank": "No empirical costs or preference weights",
                                          "compose": "No payload translation"}),
                schema=dict(id="protocol-index/profile", edition="1.0.0", fields=FIELDS),
-               rules=dict(edition="1.3.0", operations=operations), evidence=evidence,
+               rules=dict(edition="1.3.1", operations=operations), evidence=evidence,
                attachments={"domain.json": digest(content)}, records=records)
     Engine(doc)
     return {"knowledge.json": encode(doc), "domain.json": content}

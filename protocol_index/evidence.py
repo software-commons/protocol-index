@@ -88,10 +88,12 @@ class Evidence:
             return "unverified premise"
 
     def select(self, row, *numbers):
+        return self.select_keys(row, (f"{row['profile'].lower()}-{n}" for n in numbers))
+
+    def select_keys(self, row, keys):
         code = row["profile"]
         refs = []
-        for n in numbers:
-            key = f"{code.lower()}-{n}"
+        for key in keys:
             reason = self.reason(row, key)
             if reason:
                 if key not in self.reasons:
@@ -115,7 +117,12 @@ class Evidence:
 
     def link(self, row, link):
         target = next(r for r in self.data["profiles"].values() if r["id"] == link["id"])
-        return self.select(row, link["evidence"][-1].split("-")[1]) and self.select(target, 1)
+        # Scope by owner and cell. Evidence order cannot identify a premise.
+        source = [b["claim"] for b in row["bindings"] if b["cell"] in ("P1", "P8")]
+        identity = [b["claim"] for b in target["bindings"] if b["cell"] == "P1"]
+        check(set(link["evidence"]) == {"invoice-scope", *source, *identity},
+              "incorrect link evidence")
+        return self.select_keys(row, source) == source and self.select_keys(target, identity) == identity
 
 
 def common(reader, op, args, value, evidence):

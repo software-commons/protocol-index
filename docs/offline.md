@@ -1,6 +1,10 @@
 # Offline consumer guide
 
-Use Python 3.12 or 3.13. The private kit includes the two wheels, engine
+Use Python 3.12 or 3.13. Pair rules and adapter 1.3.1 with the matching
+document below. The correction is an internal candidate. Existing kits
+retain their original readers and document pins for replay.
+
+The private kit includes the two wheels, engine
 notices, candidate bytes and an isolated replay script. From its root run
 
 ```sh
@@ -17,7 +21,7 @@ from the kit. From a POSIX shell run
 
 ```sh
 python -m pip install --no-index --no-deps wheels/*.whl
-python -I -m protocol_index knowledge 6ea23ff15fa2fc88e250d5a3969a8c44b864ec2fea0dc5773b3f0fa7442a7f0c < examples/fallback.json
+python -I -m protocol_index knowledge 1d9c0f4729c88fa08a46d38a3c04e3236c75ff647fdcc816ce6735bc4d3af432 < examples/fallback.json
 ```
 
 PowerShell users can pipe `Get-Content -Raw examples/fallback.json` into
@@ -98,6 +102,32 @@ withheld map and reasons identify gaps. Comparisons use null equality
 when a side is incomplete. An unavailable identity blocks the dependent
 record. Inventory membership and caller declarations do not imply
 successful negotiation. Every returned clause has its own citations.
+
+### Comparison links in 1.3.1
+
+Each `compare-with` link in `inspect` and `related` names both profile
+identities (P1), the source comparison context (P8) and the editorial
+`invoice-scope` policy. The link offers navigation only. It establishes
+no compatibility, preference, product support or authorization.
+
+For example, submit this request to the adapter.
+
+```json
+{"operation":"inspect","as_of":"2026-12-31","inputs":{"id":"H2"}}
+```
+
+The outgoing link to H1 cites `invoice-scope`, `h2-1`, `h2-9` and
+`h1-1`. In the common reader, look up these keys in the trace.
+In the adapter, follow the three claim keys through `evidence` to
+their conditions and citations. Adding `"withdrawn":["h1-1"]` to
+the request hides the link and leaves the H2 obligations intact.
+Withdrawing `h2-9` hides the link and that clause. Withdrawing `h2-1`
+withholds the H2 record. Check `withheld`, `reasons` and `temporal`
+before interpreting an empty result.
+
+Earlier common inspections omitted the target identity from the
+trace. Repeat affected inquiries with the corrected pair and retain
+the original bytes for [historical replay](../research/operations.md#comparison-link-correction-in-131).
 
 ### Negotiation
 
@@ -201,9 +231,9 @@ name followed by / and the record ID, claim key or source key. These lookups can
 
 #### Reading a peer attribution in adapter 1.3.0
 
-Earlier adapters returned a complete peer response in `value.record`.
+Adapters before 1.3.0 returned a complete peer response in `value.record`.
 It could include other records after their withdrawal. Discard those
-peer responses and query again with the matching 1.3.0 package.
+peer responses and query again with a matching corrected package.
 The local protocol operations and their deadlines are unchanged.
 
 For example, install the pinned Specification package separately, pass

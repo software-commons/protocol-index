@@ -10,7 +10,7 @@ does not claim every lawful sequence is represented.
 | Review field | All operation editions |
 |---|---|
 | Owner and selection | software-commons/protocol-index, invoice-v1-rc4, frozen 264ca4a3547118251c7bab44dbc6878cd4bc47ec |
-| Versions | Dataset 1.0.2, schema 1.0.0, rules and adapter 1.3.0. Engine 1.1.1. See AGENTS.md and README.md for pins |
+| Versions | Dataset 1.0.2, schema 1.0.0, rules and adapter 1.3.1. Engine 1.1.1. See AGENTS.md and README.md for pins |
 | Scope and typed result | See the operation entry and [offline contract](../docs/offline.md). Only declared profiles, normalized events and selected clauses |
 | Context and priorities | Caller order only when explicitly requested. A known mandatory failure defeats a path. One proven complete tuple suffices. No inferred fallback |
 | Mapping | Resolve each registered claim ID through domain.json ledger and sources. Link type compare-with is an editorial navigation aid. P1 names profile inventory, P8 supplies comparison context. Protocol facts retain issuer authority |
@@ -61,6 +61,37 @@ claims. Retain nulls. Reject a changed digest or incomplete binding.
 See [the response guide](../docs/offline.md#reading-a-peer-attribution-in-adapter-130)
 and [the focused tests](../tests/test_peer_isolation.py). Keep 1.2.1
 with its original data for historical replay.
+
+## Comparison link correction in 1.3.1
+
+Apply [PI-002](PI-002.md#decision-boundaries) to the existing
+`inspect` (get) and `related` (traverse) operations. In 1.3.0 the
+common inspection lacked the target P1 in its trace. Traversal read
+that identity from the target record. Both link objects carried only
+the editorial `invoice-scope` and the source P8. Recheck consumers of
+those link objects and inspection traces.
+
+| Directed link | Source P1 | Source P8 | Target P1 |
+|---|---|---|---|
+| H2 to H1 | h2-1 | h2-9 | h1-1 |
+| M5 to M3 | m5-1 | m5-11 | m3-1 |
+| W2 to W1 | w2-1 | w2-10 | w1-1 |
+
+Each listed claim is revision 1. Keep the policy on every link.
+Inspection also traces the source obligations. Traversal requires
+only the link premises. No reverse link or target obligation follows.
+Preserve all issuer conditions and the [temporal limits](PI-003.md).
+The [link tests](../tests/test_link_evidence.py) check the evidence
+ledgers and each missing premise. For the common cases reconstruct
+links from the table and registry IDs, preserving all other fields.
+Only two inspection and three traversal value hashes change.
+
+Keep commit `a838d90d876c38d36a6f1045a772cda4707044d4`, its 1.3.0
+adapter and rules, cases and original document
+`6ea23ff15fa2fc88e250d5a3969a8c44b864ec2fea0dc5773b3f0fa7442a7f0c`
+together for replay. The [successor](../docs/offline.md#comparison-links-in-131)
+uses the same internal RC4 selection and Engine. It needs independent
+review and fresh checks on its own bytes. No approval transfers.
 
 ## Discovery and disagreements
 
