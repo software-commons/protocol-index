@@ -17,7 +17,7 @@ from the kit. From a POSIX shell run
 
 ```sh
 python -m pip install --no-index --no-deps wheels/*.whl
-python -I -m protocol_index knowledge a3395dc17979b9b3991fef166dd8da85cbda4d65a883fd9e96ce78ed94d02911 < examples/fallback.json
+python -I -m protocol_index knowledge 6ea23ff15fa2fc88e250d5a3969a8c44b864ec2fea0dc5773b3f0fa7442a7f0c < examples/fallback.json
 ```
 
 PowerShell users can pipe `Get-Content -Raw examples/fallback.json` into
@@ -198,6 +198,34 @@ with CSV (header present). See domain.json peers for the complete
 inventory, pins and record IDs. Uninstalled packages withhold only
 peer answers. Withdraw one peer record or claim with its exact dataset
 name followed by / and the record ID, claim key or source key. These lookups cannot confer current trust.
+
+#### Reading a peer attribution in adapter 1.3.0
+
+Earlier adapters returned a complete peer response in `value.record`.
+It could include other records after their withdrawal. Discard those
+peer responses and query again with the matching 1.3.0 package.
+The local protocol operations and their deadlines are unchanged.
+
+For example, install the pinned Specification package separately, pass
+`--peer specification-index PATH` and submit this request.
+
+```json
+{"operation":"peer","as_of":"2026-12-31","inputs":{"dataset":"specification-index","label":"RFC 9110"},"withdrawn":["specification-index/c-http7230-0"]}
+```
+
+On success, read `value.record.id`, `label` and `row_sha256` for the
+original row and `facts` for the attributed fields. A `document-identity`
+result gives issuer, designation and edition. A `format-profile` result
+gives the profile facts. Null values remain in the facts and their names
+appear in `unknown_fields`. Follow the row and field evidence keys to
+`claims` for revisions. The `sources` map lists this row's source keys
+and deadlines. These keys are local to the named peer.
+
+There is no nested Engine trace, exclusion list or relationship to
+another row. The request above can still identify RFC 9110. Withdrawing
+`specification-index/c-http9110-0` instead withholds the record.
+An unavailable answer has no record. Read `value.reason` and the
+top-level `temporal` object before using an answer.
 
 Bound requests to 1 MiB including whitespace, 1024 events, 64
 alternatives, offers, denials, ranges, protocol offers, feature names or
