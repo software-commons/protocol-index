@@ -1,10 +1,13 @@
 """Developer checks for the opt-in invoice trace proposal and archived reader."""
+from collections import OrderedDict
+from enum import IntEnum
 from itertools import product
 from pathlib import Path
 import unittest
 
-from commons_engine import encode, parse
-from protocol_index import Index
+from commons_engine import DataError, digest, encode, parse
+from protocol_index import LIMIT, Index
+from protocol_index.validation import Limited
 from research.stream_order import DOCUMENT, RULE, OpeningCheck
 
 
@@ -86,6 +89,41 @@ class StreamOrder(unittest.TestCase):
                     self.assertEqual(local["prerequisites"], [gate])
                     self.assertIn(gate, result["archived"]["temporal"]["premises"])
         self.assertEqual(len(seen), 117)
+
+    def test_same_json_same_fingerprints_and_assessment(self):
+        class Stream(IntEnum):
+            FIVE = 5
+
+        for method in METHODS:
+            events = [opening(method, n) for n in (5, None, 3)]
+            plain = request(method, events)
+            expected = self.assess(plain)
+            self.assertEqual(expected["status"], "invalid")
+            variants = [
+                request(method, [OrderedDict(events[0]), *events[1:]]),
+                request(method, [opening(method, Stream.FIVE), *events[1:]]),
+                OrderedDict(plain),
+                parse(encode(plain)),
+            ]
+            for variant in variants:
+                result = self.assess(variant)
+                self.assertEqual(encode(variant), encode(plain))
+                self.assertEqual(result["archived"]["input_sha256"], digest(encode(plain)))
+                self.assertEqual(result, expected)
+                self.assertEqual(digest(encode(result)), digest(encode(expected)))
+
+    def test_reader_input_limits(self):
+        req = request("PUT", [opening("PUT", 5)])
+        event = req["inputs"]["events"][0]
+        event["connection"] += "X" * (LIMIT - len(encode(req)))
+        self.assertEqual(len(encode(req)), LIMIT)
+        self.assertEqual(self.assess(req)["status"], "incomplete")
+        event["connection"] += "X"
+        for evaluate in (self.reader.query, self.check.assess):
+            with self.assertRaisesRegex(Limited, "request byte limit"):
+                evaluate(req)
+            with self.assertRaises(DataError):
+                evaluate(request("PUT", [opening("PUT", 5.0)]))
 
     def test_capacity_and_mixed_methods(self):
         for method in METHODS:

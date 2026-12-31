@@ -1,11 +1,12 @@
 """Private negative check for H2/W2 transcripts. No adapter or package changes."""
 
-from protocol_index import Index
-from protocol_index.validation import token
+from commons_engine import encode, parse
+from protocol_index import LIMIT, Index
+from protocol_index.validation import Limited, token
 
 
 DOCUMENT = "2daa2b4ecf0dc881d3b8ca852cf57280006a5b99e1825910b945af6d6a904232"
-RULE = "client-opening-order/1.0.0-draft.2"
+RULE = "client-opening-order/1.0.0-draft.3"
 PROFILES = {
     "H2": ("h2-4", ("C.PUT.headers", "C.POST.headers")),
     "W2": ("w2-3", ("C.extConnect",)),
@@ -57,6 +58,11 @@ class OpeningCheck:
         self.reader = Index(directory, pin)
 
     def assess(self, request):
+        # Read the caller's object once. Both paths use its bounded JSON value.
+        raw = encode(request)
+        if len(raw) > LIMIT:
+            raise Limited("request byte limit")
+        request = parse(raw)
         if type(request) is not dict or request.get("operation") != "trace":
             raise ValueError("expected a trace")
         archived = self.reader.query(request)

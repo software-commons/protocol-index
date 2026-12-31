@@ -38,7 +38,7 @@ Preserve original answers as observations of the earlier reader.
 
 ## Local rule and prerequisites
 
-`client-opening-order/1.0.0-draft.2` uses only the role prerequisite
+`client-opening-order/1.0.0-draft.3` uses only the role prerequisite
 present in the archived answer for this request. Follow it through the
 evidence and temporal ledgers. Missing, withheld, withdrawn and expired
 prerequisites suppress the added finding. The identity gate and all
@@ -72,7 +72,14 @@ fails at 3. A server assignment fails at the middle event. An explicitly
 contradictory actor remains a separate archived error. No actor is
 filled in and no later step is certified here.
 
-## Changes after the first experiment
+## Changes after the earlier experiments
+
+Draft 2 could produce different findings for the same JSON fingerprint
+when Python callers supplied an ordered mapping or integer enumeration.
+Draft 3 encodes the caller's request once, enforces the reader's byte
+limit and parses that snapshot before either path inspects the fields.
+The regression compares complete answers and input and output digests
+for openings 5, unknown, 3 in all three methods.
 
 The earlier private draft could weaken the archived decision and add
 steps by replacing the reader's handling of first-seen labels. This
