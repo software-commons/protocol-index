@@ -1,6 +1,6 @@
 # Offline consumer guide
 
-Use Python 3.12 or 3.13. Pair rules and adapter 1.3.1 with the matching
+Use Python 3.12 or 3.13. Pair rules and adapter 1.3.2 with the matching
 document below. The correction is an internal candidate. Existing kits
 retain their original readers and document pins for replay.
 
@@ -21,7 +21,7 @@ from the kit. From a POSIX shell run
 
 ```sh
 python -m pip install --no-index --no-deps wheels/*.whl
-python -I -m protocol_index knowledge 1d9c0f4729c88fa08a46d38a3c04e3236c75ff647fdcc816ce6735bc4d3af432 < examples/fallback.json
+python -I -m protocol_index knowledge 2daa2b4ecf0dc881d3b8ca852cf57280006a5b99e1825910b945af6d6a904232 < examples/fallback.json
 ```
 
 PowerShell users can pipe `Get-Content -Raw examples/fallback.json` into
@@ -102,6 +102,32 @@ withheld map and reasons identify gaps. Comparisons use null equality
 when a side is incomplete. An unavailable identity blocks the dependent
 record. Inventory membership and caller declarations do not imply
 successful negotiation. Every returned clause has its own citations.
+
+### MQTT 3.1.1 reconnects in adapter 1.3.2
+
+Suppose the publisher loses its connection with a QoS 1 or QoS 2
+exchange pending. It retained the session and reconnects with
+`clean` false. The server reports a new session (`S.cleanNew`).
+The trace cannot certify continuation across that boundary.
+
+Read the issue on that event. An `unsupported` recovery explanation
+cites `m3-9` in its evidence list. With `"withdrawn":["m3-9"]`, the
+same check reports `unavailable` and identifies the missing premise.
+Other independent issues can still determine the overall trace status.
+Neither response directs the publisher to resend a packet. Use `recover`
+with the observed phase and session facts for a separate assessment.
+
+For example, start with the first three events in `examples/M3.json`.
+Append these events to the same array and submit the trace with and
+without that withdrawal.
+
+```json
+[
+  {"event":"loss","connection":"X","session":"S"},
+  {"event":"C.reconnect","connection":"Y","session":"S","clean":false,"user":false,"password":false},
+  {"event":"S.cleanNew","connection":"Y","session":"S","present":false}
+]
+```
 
 ### Comparison links in 1.3.1
 
