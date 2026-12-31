@@ -1,8 +1,9 @@
 # Offline consumer guide
 
-Use Python 3.12 or 3.13. Pair rules and adapter 1.3.2 with the matching
-document below. The correction is an internal candidate. Existing kits
-retain their original readers and document pins for replay.
+Use Python 3.12 or 3.13. Package 1.3.3 corrects command-line handling
+of peer directories. The rules and adapter remain at 1.3.2 and require
+the matching document below. This is an internal candidate. Keep earlier
+kits with their original readers and document pins for replay.
 
 The private kit includes the two wheels, engine
 notices, candidate bytes and an isolated replay script. From its root run
@@ -244,8 +245,16 @@ MQTT uses the last confirmed publish, puback, pubrec, pubrel or pubcomp
 applicable to the operation. Declare clean, retained and present when
 known. Acknowledgement is scoped to the broker.
 
-Optional --peer DATASET DIRECTORY arguments point at independently
-obtained packages. The 2026-12-29 historical snapshot remains
+Supply one optional `--peer DATASET DIRECTORY` pair per independently
+obtained package. To provide both peers, append
+`--peer specification-index SPEC_PATH --peer format-index FORMAT_PATH`
+to the command before redirecting stdin. Replace each path with the
+corresponding local directory. Use exact dataset names. Repeating a
+dataset, even with the same path, exits with code 2 and a diagnostic on
+stderr before reading stdin or opening any package. No JSON is written.
+Earlier clients kept the last directory for a repeated dataset.
+
+The 2026-12-29 historical snapshot remains
 available. Later conditional-attribution answers identify only that
 pinned record, with its separate acquisition timestamp. Specification
 and Format claims and their sources are due March 29 and June 29,
