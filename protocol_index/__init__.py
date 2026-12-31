@@ -11,7 +11,7 @@ from .peer import lookup
 from .trace import evaluate
 from .recovery import assess
 
-ADAPTER = "1.3.0"
+ADAPTER = "1.3.1"
 LIMIT = 1048576
 
 
