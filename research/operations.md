@@ -10,7 +10,7 @@ does not claim every lawful sequence is represented.
 | Review field | All operation editions |
 |---|---|
 | Owner and selection | software-commons/protocol-index, invoice-v1-rc4, frozen 264ca4a3547118251c7bab44dbc6878cd4bc47ec |
-| Versions | Dataset 1.0.2, schema 1.0.0, rules and adapter 1.3.1. Engine 1.1.1. See AGENTS.md and README.md for pins |
+| Versions | Dataset 1.0.2, schema 1.0.0, rules and adapter 1.3.2. Engine 1.1.1. See AGENTS.md and README.md for pins |
 | Scope and typed result | See the operation entry and [offline contract](../docs/offline.md). Only declared profiles, normalized events and selected clauses |
 | Context and priorities | Caller order only when explicitly requested. A known mandatory failure defeats a path. One proven complete tuple suffices. No inferred fallback |
 | Mapping | Resolve each registered claim ID through domain.json ledger and sources. Link type compare-with is an editorial navigation aid. P1 names profile inventory, P8 supplies comparison context. Protocol facts retain issuer authority |
@@ -61,6 +61,35 @@ claims. Retain nulls. Reject a changed digest or incomplete binding.
 See [the response guide](../docs/offline.md#reading-a-peer-attribution-in-adapter-130)
 and [the focused tests](../tests/test_peer_isolation.py). Keep 1.2.1
 with its original data for historical replay.
+
+## Pending MQTT 3.1.1 exchange in 1.3.2
+
+Review `trace` on a retained publisher session with CleanSession zero
+at reconnect. In 1.3.1, the unsupported explanation at `S.cleanNew`
+asserted a resend obligation even when the recovery premise had been
+withdrawn. Recheck any use of this explanation. The trace never
+issued a recovery action.
+
+For the new check use M3-P7, claim `m3-9` revision 1. Resolve it with
+the same date, edition and withdrawal limits as the other event checks.
+A usable premise supports identifying a recovery boundary. The profile
+does not model the continuation here. Give no instruction to resend.
+In particular, receipt of PUBREC and sending PUBREL are distinct phases.
+An unavailable premise cannot support an explanation about recovery.
+Retain independent failures and the usual status priority.
+
+Test [all four pending phases](../tests/test_new_session.py), a clean
+reconnect, an uninterrupted exchange, a contradictory Session Present
+flag, unrelated withdrawal, source withdrawal and the June 2027 cutoff.
+The [consumer example](../docs/offline.md#mqtt-311-reconnects-in-adapter-132)
+illustrates the new diagnostic. No change to `recover`, the six profile
+tables, common operation values, selection or research cutoff is proposed.
+
+Keep 1.3.1 at `5f364767c6a60536b3abc3dc25353fe47fa29a14` with
+document `1d9c0f4729c88fa08a46d38a3c04e3236c75ff647fdcc816ce6735bc4d3af432`
+for historical replay. Pair the revised rules and adapter only with their
+own document. Recheck the new bytes independently. The recorded SCES
+selection alone cannot authorize distribution or certify a current result.
 
 ## Comparison link correction in 1.3.1
 

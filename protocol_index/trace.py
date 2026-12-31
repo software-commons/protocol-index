@@ -30,14 +30,19 @@ class Event:
         except ValueError as exc:
             self.issue("invalid", f"{key} {exc}")
 
-    def require(self, condition, reason, *numbers):
+    def supporting(self, *numbers):
         refs = self.proof.select(self.row, *numbers)
         self.refs.update(refs)
         if len(refs) != len(numbers):
             missing = [f"{self.code.lower()}-{n}" for n in numbers
                        if f"{self.code.lower()}-{n}" not in refs]
             self.issue("unavailable", "missing evidence " + ", ".join(missing), refs)
-        elif condition is False:
+            return None
+        return refs
+
+    def require(self, condition, reason, *numbers):
+        refs = self.supporting(*numbers)
+        if refs is not None and condition is False:
             self.issue("invalid", reason, refs)
 
     def expect(self, value, wanted, reason, *numbers):
@@ -176,7 +181,9 @@ def mqtt(e, state, name):
         if name == "S.cleanNew":
             e.expect(present, False, "unexpected resumed session")
             if not v5 and state.get("clean") is False and state.get("resumable"):
-                e.issue("unsupported", "CleanSession=0 retains client resend obligation")
+                refs = e.supporting(9)
+                if refs is not None:
+                    e.issue("unsupported", "CleanSession=0 recovery outside trace profile", refs)
         if v5:
             state["maximum"] = e.read("maximum", lambda v: 2 if v == "omitted" else integer(v, 0, 1))
     if name.startswith(("C.publish", "C.dup")):

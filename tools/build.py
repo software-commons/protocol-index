@@ -155,7 +155,7 @@ def compile_index(root=ROOT):
     for record in records:
         for link in record["links"]:
             link["evidence"].extend(identities[link["id"]])
-    data = dict(peers=read(root / "registry/peer-pins.json"), profiles=entities, ledger=ledger, sources=sources, adapter="1.3.1",
+    data = dict(peers=read(root / "registry/peer-pins.json"), profiles=entities, ledger=ledger, sources=sources, adapter="1.3.2",
                 coverage=read(root / "registry/coverage/current.json"))
     if chosen:
         report = root / "sces/releases" / selected["release"] / "qualification.json"
@@ -194,7 +194,7 @@ def compile_index(root=ROOT):
                              exclusions={"rank": "No empirical costs or preference weights",
                                          "compose": "No payload translation"}),
                schema=dict(id="protocol-index/profile", edition="1.0.0", fields=FIELDS),
-               rules=dict(edition="1.3.1", operations=operations), evidence=evidence,
+               rules=dict(edition="1.3.2", operations=operations), evidence=evidence,
                attachments={"domain.json": digest(content)}, records=records)
     Engine(doc)
     return {"knowledge.json": encode(doc), "domain.json": content}
